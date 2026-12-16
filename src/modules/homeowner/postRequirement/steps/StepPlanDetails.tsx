@@ -1,0 +1,195 @@
+"use client";
+
+import * as React from "react";
+
+import { MapPin, Coins, Clock } from "@phosphor-icons/react";
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
+import {
+  BUDGET_TIER_OPTIONS,
+  TIMELINE_OPTIONS,
+} from "@/modules/homeowner/postRequirement/data/PostRequirementOptions";
+import type { PostRequirementFormState } from "@/modules/homeowner/postRequirement/types";
+
+import { Icon } from "@/components/shared/icon/icon";
+import { Input, Select, Typography } from "@/components/ui";
+
+export interface StepPlanDetailsProps {
+  form: PostRequirementFormState;
+  onChange: (patch: Partial<PostRequirementFormState>) => void;
+}
+
+const MAP_IMAGE =
+  "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=600&fit=crop&q=80";
+
+function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
+  return (
+    <div className="flex flex-col gap-6">
+      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+        <div className="flex items-center gap-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffdbd0]">
+            <Icon
+              icon={MapPin}
+              size="md"
+              className="text-primary"
+              weight="bold"
+            />
+          </div>
+          <Typography
+            variant="headline3"
+            className="text-balance text-slate-900"
+            as="h2"
+          >
+            Where is the project located?
+          </Typography>
+        </div>
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <div className="flex flex-col gap-3">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              Project City or Neighborhood
+            </label>
+            <Input
+              value={form.location}
+              onChange={(e) => onChange({ location: e.target.value })}
+              placeholder="e.g. West Village, New York"
+              className="rounded-xl border-0 bg-[#f1eeee] px-4 py-4 text-base"
+            />
+            <Typography
+              variant="bodySmall"
+              color="muted"
+              className="text-pretty text-slate-500"
+              as="p"
+            >
+              Knowing the location helps us match you with local designers
+              familiar with regional building codes and material sourcing.
+            </Typography>
+          </div>
+          <div
+            className={cn(
+              "relative min-h-[192px] overflow-hidden rounded-xl shadow-sm",
+              "ring-1 ring-black/5",
+            )}
+          >
+            <Image
+              src={MAP_IMAGE}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 40vw, 100vw"
+            />
+            <div
+              className="absolute inset-0 bg-primary/10 mix-blend-multiply"
+              aria-hidden
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="rounded-full bg-white/90 p-4 shadow-lg">
+                <Icon
+                  icon={MapPin}
+                  size="lg"
+                  className="text-primary"
+                  weight="fill"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+        <div className="flex items-center gap-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffdbd0]">
+            <Icon
+              icon={Coins}
+              size="md"
+              className="text-primary"
+              weight="bold"
+            />
+          </div>
+          <Typography
+            variant="headline3"
+            className="text-balance text-slate-900"
+            as="h2"
+          >
+            What is your estimated investment?
+          </Typography>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {BUDGET_TIER_OPTIONS.map((opt) => {
+            const selected = form.budgetTierId === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChange({ budgetTierId: opt.id })}
+                className={cn(
+                  "flex flex-col items-center gap-1 rounded-xl border-2 p-6 text-center shadow-sm transition-colors",
+                  selected
+                    ? "border-primary bg-[rgba(255,219,208,0.05)]"
+                    : "border-transparent bg-white ring-1 ring-black/5",
+                )}
+              >
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                  {opt.tierLabel}
+                </span>
+                <span className="text-lg font-bold text-slate-900">
+                  {opt.rangeLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+        <div className="flex items-center gap-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffdbd0]">
+            <Icon
+              icon={Clock}
+              size="md"
+              className="text-primary"
+              weight="bold"
+            />
+          </div>
+          <Typography
+            variant="headline3"
+            className="text-balance text-slate-900"
+            as="h2"
+          >
+            Anticipated timeline for completion?
+          </Typography>
+        </div>
+        <div className="mt-8 max-w-md">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            Desired Project Duration
+          </label>
+          <div className="mt-2">
+            <Select
+              options={TIMELINE_OPTIONS.map((t) => ({
+                value: t.id,
+                label: t.label,
+              }))}
+              value={form.timelineId ?? undefined}
+              onValueChange={(id) => onChange({ timelineId: id })}
+              placeholder="Select duration"
+              triggerClassName="h-14 rounded-xl border-0 bg-[#f1eeee] px-4 text-base"
+            />
+          </div>
+          <Typography
+            variant="bodySmall"
+            color="muted"
+            className="mt-4 text-pretty text-slate-500"
+            as="p"
+          >
+            Timelines are estimates only. Your designer will provide a formal
+            project schedule after the initial site survey.
+          </Typography>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+StepPlanDetails.displayName = "StepPlanDetails";
+
+export { StepPlanDetails };

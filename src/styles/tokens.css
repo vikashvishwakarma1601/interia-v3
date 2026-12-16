@@ -1,0 +1,31 @@
+/**
+ * Interia design tokens — single source of truth for semantic colors and surfaces.
+ * Tailwind @theme in globals.css maps utility classes to these variables.
+ */
+:root {
+  --bg-primary: oklch(1 0 0);
+  --bg-secondary: oklch(0.97 0 0);
+  --text-primary: oklch(0.145 0 0);
+  --text-muted: oklch(0.556 0 0);
+  --brand-primary: #ee5f2f;
+  --border-default: oklch(0.922 0 0);
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-default);
+  --primary: var(--brand-primary);
+}
+
+.dark {
+  --bg-primary: oklch(0.145 0 0);
+  --bg-secondary: oklch(0.269 0 0);
+  --text-primary: oklch(0.985 0 0);
+  --text-muted: oklch(0.708 0 0);
+  --border-default: oklch(1 0 0 / 10%);
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-default);
+}

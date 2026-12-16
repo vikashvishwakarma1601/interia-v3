@@ -1,0 +1,132 @@
+"use client";
+
+import * as React from "react";
+
+import { Search } from "lucide-react";
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
+import type { HomeownerChatThread } from "@/mocks/homeowner-messages";
+
+import { Icon } from "@/components/shared/icon/icon";
+import { Input, Typography } from "@/components/ui";
+
+type MessagesInboxColumnProps = {
+  query: string;
+  onQueryChange: (value: string) => void;
+  threads: HomeownerChatThread[];
+  activeId: string;
+  onSelect: (id: string) => void;
+};
+
+function MessagesInboxColumn({
+  query,
+  onQueryChange,
+  threads,
+  activeId,
+  onSelect,
+}: MessagesInboxColumnProps) {
+  return (
+    <div className="flex w-full flex-col border-slate-100 bg-canvas lg:w-96 lg:max-w-md lg:border-r">
+      <div className="border-b border-slate-200 px-6 py-6">
+        <div className="relative mt-4">
+          <Icon
+            icon={Search}
+            iconVariant="lucide"
+            size="sm"
+            color="inherit"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+          />
+          <Input
+            name="search"
+            type="search"
+            placeholder="Search conversations…"
+            autoComplete="email"
+            aria-label="Search conversations"
+            onChange={(e) => onQueryChange(e.target.value)}
+          />
+        </div>
+      </div>
+      <ul className="flex-1 overflow-y-auto p-3">
+        {threads.map((t) => {
+          const isActive = t.id === activeId;
+          return (
+            <li key={t.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(t.id)}
+                className={cn(
+                  "flex w-full gap-4 rounded-xl p-4 text-left transition-colors",
+                  isActive
+                    ? "border border-slate-100/80 bg-white shadow-sm ring-1 ring-slate-100"
+                    : "hover:bg-white/60",
+                )}
+              >
+                <div className="relative shrink-0">
+                  {t.avatar ? (
+                    <div className="relative size-12 overflow-hidden rounded-xl">
+                      <Image
+                        src={t.avatar}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="48px"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-sm font-bold text-primary">
+                      {t.initials ?? t.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
+                  {t.online ? (
+                    <span className="absolute -bottom-1 -right-1 size-3 rounded-full border-2 border-white bg-emerald-500" />
+                  ) : null}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <Typography
+                      variant="bodySmallBold"
+                      className={cn(
+                        isActive ? "text-slate-900" : "text-slate-800",
+                      )}
+                      as="span"
+                    >
+                      {t.name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      className={cn(
+                        "shrink-0 text-xs font-bold",
+                        isActive ? "text-primary" : "text-slate-400",
+                      )}
+                      as="span"
+                    >
+                      {t.timeLabel}
+                    </Typography>
+                  </div>
+                  <Typography
+                    variant="bodySmall"
+                    className="mt-1 line-clamp-2 text-slate-600"
+                    as="p"
+                  >
+                    {t.lastPreview}
+                  </Typography>
+                </div>
+                {t.unread ? (
+                  <span
+                    className="mt-2 size-2 shrink-0 rounded-full bg-primary"
+                    aria-hidden
+                  />
+                ) : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+MessagesInboxColumn.displayName = "MessagesInboxColumn";
+
+export { MessagesInboxColumn };

@@ -1,0 +1,61 @@
+"use client";
+
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+import { Typography } from "@/components/ui";
+
+interface OnboardingFormFieldProps {
+  label: string;
+  hint?: string;
+  htmlFor?: string;
+  className?: string;
+  children: React.ReactNode;
+}
+
+function OnboardingFormField({
+  label,
+  hint,
+  htmlFor,
+  className,
+  children,
+}: OnboardingFormFieldProps) {
+  const generatedId = React.useId();
+  const controlId = htmlFor ?? generatedId;
+
+  const labeledChild =
+    React.isValidElement(children) && htmlFor === undefined
+      ? React.cloneElement(children as React.ReactElement<{ id?: string }>, {
+          id:
+            (children as React.ReactElement<{ id?: string }>).props.id ??
+            controlId,
+        })
+      : children;
+
+  return (
+    <div className={cn("flex flex-col gap-2", className)}>
+      <label htmlFor={controlId} className="block">
+        <Typography
+          variant="bodySmallBold"
+          color="default"
+          className="text-slate-700"
+          as="span"
+        >
+          {label}
+        </Typography>
+      </label>
+      {labeledChild}
+      {hint ? (
+        <Typography variant="caption" color="muted" className="text-slate-400">
+          {hint}
+        </Typography>
+      ) : null}
+    </div>
+  );
+}
+
+OnboardingFormField.displayName = "OnboardingFormField";
+
+export { OnboardingFormField };
+export type { OnboardingFormFieldProps };

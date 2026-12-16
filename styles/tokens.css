@@ -1,0 +1,4 @@
+/**
+ * Root-level re-export path for legacy `app/globals.css` (prefer deleting `app/` and using `src/app` only).
+ */
+@import "../src/styles/tokens.css";
