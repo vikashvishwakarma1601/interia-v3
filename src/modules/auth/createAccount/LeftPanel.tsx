@@ -1,6 +1,7 @@
 import { Handshake, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Icon } from "@/components/shared/icon/icon";
 import { Typography } from "@/components/ui/typography/typography";
 
@@ -11,18 +12,8 @@ export const CreateAccountLeftPanel = () => {
         <div className="absolute inset-0 bg-linear-to-br from-foreground via-foreground/85 to-primary/20" />
       </div>
 
-      <Link href="/">
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
-            <span className="text-xs font-black tracking-tight text-white">
-              I
-            </span>
-          </div>
-
-          <Typography variant="headline4" className="text-white tracking-tight">
-            Interia
-          </Typography>
-        </div>
+      <Link href="/" aria-label="Interia home" className="relative z-10 w-fit">
+        <BrandLogo tone="onDark" className="h-20 w-auto" />
       </Link>
 
       <div className="relative z-10 flex flex-col gap-2">

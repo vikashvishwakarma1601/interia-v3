@@ -2,10 +2,11 @@
 
 import * as React from "react";
 
-import { Bell, HouseLine, User, X } from "@phosphor-icons/react";
+import { Bell, User, X } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Icon } from "@/components/shared/icon/icon";
 import { Typography } from "@/components/ui";
 
@@ -34,29 +35,7 @@ function BudgetEstimatorAppHeader({
       )}
     >
       <div className="w-full max-w-4xl mx-auto flex items-center justify-between ">
-        <div className="flex items-center gap-3">
-          <div
-            className={cn(
-              "flex size-8 items-center justify-center rounded-lg",
-              mode === "results" ? "bg-primary" : "bg-primary/10",
-            )}
-          >
-            <Icon
-              icon={HouseLine}
-              size="sm"
-              color="inherit"
-              className={mode === "results" ? "text-white" : "text-primary"}
-            />
-          </div>
-          <Typography
-            variant="headline3"
-            color="default"
-            className="font-normal tracking-tight text-foreground"
-            as="span"
-          >
-            Interia
-          </Typography>
-        </div>
+        <BrandLogo className="h-12 w-auto" />
 
         {mode === "questions" ? (
           <div className="flex items-center gap-4">

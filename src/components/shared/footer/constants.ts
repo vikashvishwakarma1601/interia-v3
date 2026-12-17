@@ -1,5 +1,4 @@
 export const HOMEPAGE_FOOTER = {
-  brand: "The Interia",
   description:
     "Connecting the world's most talented professionals and making elite design accessible to everyone.",
   columns: [

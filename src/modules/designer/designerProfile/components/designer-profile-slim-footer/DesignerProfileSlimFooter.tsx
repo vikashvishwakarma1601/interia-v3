@@ -7,8 +7,8 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
 
 interface DesignerProfileSlimFooterProps {
   className?: string;
@@ -25,17 +25,7 @@ function DesignerProfileSlimFooter({
       )}
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <span className="size-6 rounded bg-primary" aria-hidden />
-          <Typography
-            variant="bodyBold"
-            color="default"
-            className="font-bold text-foreground"
-            as="span"
-          >
-            Interia
-          </Typography>
-        </div>
+        <BrandLogo className="h-16 w-auto" />
         <nav className="flex flex-wrap gap-6 opacity-60" aria-label="Legal">
           <Link
             href="/privacy"

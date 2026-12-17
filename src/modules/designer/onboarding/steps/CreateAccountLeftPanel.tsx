@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Typography } from "@/components/ui";
 
 export function CreateAccountLeftPanel() {
@@ -13,26 +14,7 @@ export function CreateAccountLeftPanel() {
       />
 
       <div className="relative z-10 flex flex-col gap-2 p-10 pt-12">
-        <div className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
-            <Typography
-              variant="overline"
-              color="inherit"
-              className="text-white"
-              as="span"
-            >
-              A
-            </Typography>
-          </div>
-          <Typography
-            variant="subtitle2"
-            color="inherit"
-            className="text-white"
-            as="span"
-          >
-            Interia
-          </Typography>
-        </div>
+        <BrandLogo tone="onDark" className="h-16 w-auto" />
       </div>
 
       <div className="relative z-10 flex flex-col gap-4 p-10 pb-12">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Typography } from "@/components/ui/typography/typography";
 
 export const LoginLeftPanel = () => {
@@ -9,22 +10,8 @@ export const LoginLeftPanel = () => {
         <div className="absolute inset-0 bg-linear-to-t from-background/90 via-transparent to-transparent" />
       </div>
 
-      <Link href="/">
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
-            <span className="text-xs font-black tracking-tight text-white">
-              I
-            </span>
-          </div>
-
-          <Typography
-            variant="headline4"
-            color="default"
-            className="tracking-tight"
-          >
-            Interia
-          </Typography>
-        </div>
+      <Link href="/" aria-label="Interia home" className="relative z-10 w-fit">
+        <BrandLogo className="h-20 w-auto" />
       </Link>
 
       <div className="relative z-10 flex flex-col gap-6">

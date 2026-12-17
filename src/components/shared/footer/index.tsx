@@ -9,6 +9,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { HOMEPAGE_FOOTER } from "@/components/shared/footer/constants";
 import { Icon } from "@/components/shared/icon/icon";
 import { Typography } from "@/components/ui";
@@ -28,7 +29,7 @@ const socialLinkClassName =
 function Footer({ layout = "default" }: FooterProps) {
   const isEditorial = layout === "editorial";
 
-  const { brand, description, columns, copyright } = HOMEPAGE_FOOTER;
+  const { description, columns, copyright } = HOMEPAGE_FOOTER;
 
   return (
     <footer className="border-t border-border bg-background text-foreground">
@@ -46,9 +47,9 @@ function Footer({ layout = "default" }: FooterProps) {
             isEditorial ? "justify-self-stretch" : "md:col-span-2 lg:col-span-2",
           )}
         >
-          <Typography as="p" variant="headline2">
-            {brand}
-          </Typography>
+          <Link href="/" aria-label="Interia home" className="inline-flex w-fit">
+            <BrandLogo className="h-24 w-auto sm:h-28" />
+          </Link>
           <Typography
             as="p"
             variant="bodySmall"

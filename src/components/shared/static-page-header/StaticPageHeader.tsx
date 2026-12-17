@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { STATIC_PAGE_HEADER } from "@/components/shared/static-page-header/constants";
 import { Typography } from "@/components/ui";
 
@@ -19,21 +19,8 @@ function StaticPageHeader({ className }: StaticPageHeaderProps) {
       )}
     >
       <div className="mx-auto flex h-24 w-full max-w-4xl items-center justify-between px-6 lg:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src={STATIC_PAGE_HEADER.logoSrc}
-            alt=""
-            width={28}
-            height={28}
-            aria-hidden
-          />
-          <Typography
-            as="span"
-            variant="headline3"
-            className="text-foreground"
-          >
-            Interia
-          </Typography>
+        <Link href="/" aria-label="Interia home" className="flex items-center">
+          <BrandLogo className="h-16 w-auto" />
         </Link>
 
         <Typography

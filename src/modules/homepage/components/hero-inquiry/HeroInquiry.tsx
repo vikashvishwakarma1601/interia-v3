@@ -68,8 +68,8 @@ function HeroInquiry() {
   return (
     <>
       <form
-        className="motion-rise mt-8 w-full max-w-6xl rounded-[28px] bg-background/92 p-4 text-left shadow-soft backdrop-blur-md sm:p-5"
-        style={{ animationDelay: "640ms" }}
+        className="hero-fade mt-9 w-full max-w-6xl rounded-[28px] border border-primary-foreground/15 bg-background/88 p-4 text-left shadow-lift backdrop-blur-md sm:p-5"
+        style={{ animationDelay: "1680ms" }}
         noValidate
         onSubmit={(event) => {
           event.preventDefault();

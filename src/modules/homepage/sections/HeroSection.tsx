@@ -20,35 +20,45 @@ function HeroSection() {
           alt=""
           fill
           priority
-          className="object-cover opacity-40"
+          className="hero-still object-cover object-[center_40%]"
           sizes="100vw"
         />
+        <div className="hero-image-grade absolute inset-0" aria-hidden />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-primary/25 via-primary/10 to-primary/50"
+          className="hero-mat pointer-events-none absolute inset-3 rounded-[20px] border border-primary-foreground/25 md:inset-5 md:rounded-[22px]"
           aria-hidden
         />
 
-        <div className="relative z-10 flex min-h-[78vh] flex-col items-center justify-center px-4 py-24 text-center text-primary-foreground sm:px-6 md:min-h-[86vh] md:py-28">
+        <div className="relative z-10 flex min-h-[78vh] flex-col items-center justify-center px-6 py-24 text-center text-primary-foreground sm:px-8 md:min-h-[86vh] md:py-28">
           <p
-            className="motion-rise rounded-full border border-primary-foreground/25 px-5 py-[9px] text-[0.8125rem] font-medium tracking-[0.04em] uppercase"
-            style={{ animationDelay: "80ms" }}
+            className="hero-fade text-[0.6875rem] font-medium tracking-[0.32em] uppercase"
+            style={{ animationDelay: "360ms" }}
           >
             {badge}
           </p>
-          <h1 className="font-display mt-7 text-[2.5rem] leading-[0.95] font-normal tracking-[-0.02em] sm:text-[3.15rem] md:mt-8 md:text-[4rem] lg:text-[5rem] lg:leading-[0.92] xl:text-[5.75rem]">
-            {titleLines.map((line, i) => (
-              <span
-                key={line}
-                className="motion-rise block"
-                style={{ animationDelay: `${180 + i * 90}ms` }}
-              >
-                <span className="hero-vision-line block">{line}</span>
-              </span>
-            ))}
+          <span
+            className="hero-rule mt-5"
+            style={{ animationDelay: "620ms" }}
+            aria-hidden
+          />
+          <h1 className="hero-copy font-display mt-6 text-[2.75rem] leading-[0.96] font-normal tracking-[-0.025em] text-primary-foreground sm:text-[3.4rem] md:mt-7 md:text-[4.25rem] lg:text-[5.15rem] lg:leading-[0.94] xl:text-[5.75rem]">
+            {titleLines.map((line, i) => {
+              const isLast = i === titleLines.length - 1;
+              return (
+                <span key={line} className="hero-line block">
+                  <span
+                    className={isLast ? "block italic" : "block"}
+                    style={{ animationDelay: `${780 + i * 160}ms` }}
+                  >
+                    {line}
+                  </span>
+                </span>
+              );
+            })}
           </h1>
           <p
-            className="motion-rise mt-5 max-w-md text-base leading-[1.6] text-primary-foreground/85 md:text-[1.0625rem]"
-            style={{ animationDelay: "520ms" }}
+            className="hero-copy hero-fade mt-6 max-w-lg text-[0.9375rem] leading-[1.7] text-primary-foreground md:text-base"
+            style={{ animationDelay: "1380ms" }}
           >
             {description}
           </p>

@@ -11,8 +11,8 @@ import {
   type HomepageAudience,
 } from "@/modules/homepage/components/homepage-audience-pill-toggle/HomepageAudiencePillToggle";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
 
 export interface HomepageStickyNavItem {
   label: string;
@@ -20,7 +20,6 @@ export interface HomepageStickyNavItem {
 }
 
 interface HomepageStickyHeaderProps {
-  brand: string;
   navItems: HomepageStickyNavItem[];
   activeHref?: string;
   audience: HomepageAudience;
@@ -29,7 +28,6 @@ interface HomepageStickyHeaderProps {
 }
 
 function HomepageStickyHeader({
-  brand,
   navItems,
   activeHref,
   audience,
@@ -46,14 +44,8 @@ function HomepageStickyHeader({
       )}
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-8">
-        <Link href="/" className="shrink-0">
-          <Typography
-            as="span"
-            variant="headline4"
-            className="font-bold tracking-tight text-foreground"
-          >
-            {brand}
-          </Typography>
+        <Link href="/" aria-label="Interia home" className="shrink-0">
+          <BrandLogo className="h-14 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">

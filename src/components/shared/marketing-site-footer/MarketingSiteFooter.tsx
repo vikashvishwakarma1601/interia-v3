@@ -11,6 +11,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Icon } from "@/components/shared/icon/icon";
 import { Typography } from "@/components/ui";
 
@@ -46,26 +47,7 @@ function MarketingSiteFooter({
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-6 md:px-0">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-6 md:col-span-2">
-            <div className="flex items-center gap-3">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary">
-                <Typography
-                  variant="caption"
-                  color="inherit"
-                  className="font-normal text-white"
-                  as="span"
-                >
-                  I
-                </Typography>
-              </span>
-              <Typography
-                variant="headline4"
-                color="default"
-                className="font-normal tracking-tight"
-                as="span"
-              >
-                Interia
-              </Typography>
-            </div>
+            <BrandLogo className="h-24 w-auto" />
             <Typography
               variant="body"
               color="muted"

@@ -7,11 +7,11 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
+import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { CharSwap } from "@/components/shared/char-swap/CharSwap";
 import { Icon } from "@/components/shared/icon/icon";
 import UserDropdown from "@/components/shared/navbar/UserDropdown";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
-import { Typography } from "@/components/ui";
 
 import { useAuth } from "@/hooks/useAuth";
 
@@ -39,7 +39,6 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
   const { isAuthenticated } = useAuth();
 
   const isDark = variant === "dark";
-  const textClass = isDark ? "text-primary-foreground" : "text-foreground";
   const mutedText = isDark
     ? "text-primary-foreground/70"
     : "text-foreground/75";
@@ -58,16 +57,17 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
         className,
       )}
     >
-      <div className="flex h-[72px] w-full items-center justify-between gap-6 px-5 sm:px-6 lg:px-12">
-        <Link href="/" className="flex shrink-0 items-center">
-          <Typography
-            variant="headline3"
-            color="inherit"
-            className={textClass}
-            as="span"
-          >
-            Interia
-          </Typography>
+      <div className="flex h-20 w-full items-center justify-between gap-6 px-5 sm:px-6 lg:px-12">
+        <Link
+          href="/"
+          aria-label="Interia home"
+          className="flex shrink-0 items-center"
+        >
+          <BrandLogo
+            priority
+            tone={isDark ? "onDark" : "default"}
+            className="h-14 w-auto sm:h-16"
+          />
         </Link>
 
         <div className="flex items-center justify-end gap-3 lg:gap-6">
