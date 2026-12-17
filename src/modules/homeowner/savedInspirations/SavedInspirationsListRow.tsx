@@ -46,7 +46,7 @@ function SavedInspirationsListRow({
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-xl bg-white p-4 shadow-md sm:flex-row sm:items-stretch",
+        "flex flex-col gap-4 rounded-xl bg-card p-4 shadow-md sm:flex-row sm:items-stretch",
         className,
       )}
     >
@@ -75,10 +75,10 @@ function SavedInspirationsListRow({
             </Typography>
           </span>
           {secondaryTag ? (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5">
+            <span className="rounded-full bg-muted px-2 py-0.5">
               <Typography
                 variant="caption"
-                className="text-[10px] font-bold uppercase text-slate-600"
+                className="text-[10px] font-bold uppercase text-muted-foreground"
                 as="span"
               >
                 {secondaryTag}
@@ -88,14 +88,14 @@ function SavedInspirationsListRow({
         </div>
         <Typography
           variant="headline4"
-          className="text-lg font-bold text-cta-dark"
+          className="text-lg font-bold text-foreground"
           as="h3"
         >
           {title}
         </Typography>
-        <p className="text-sm text-slate-500">
-          <span className="font-semibold text-slate-700">{roomLabel}</span>
-          <span className="mx-2 text-slate-300">·</span>
+        <p className="text-sm text-muted-foreground">
+          <span className="font-semibold text-foreground">{roomLabel}</span>
+          <span className="mx-2 text-muted-foreground/60">·</span>
           {designerName}
         </p>
       </div>
@@ -113,7 +113,7 @@ function SavedInspirationsListRow({
           variant="ghost"
           size="sm"
           type="button"
-          className="w-full rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700"
+          className="w-full rounded-lg border border-border bg-muted text-xs text-foreground"
           onClick={share}
         >
           <Icon icon={Share2} iconVariant="lucide" size="sm" />

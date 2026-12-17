@@ -43,6 +43,17 @@ export const teamMembers = pgTable('team_members', {
   joinedAt: timestamp('joined_at').notNull().defaultNow(),
 });
 
+export const clientLeads = pgTable('client_leads', {
+  id: serial('id').primaryKey(),
+  name: varchar('name', { length: 80 }).notNull(),
+  mobile: varchar('mobile', { length: 20 }).notNull(),
+  lookingFor: varchar('looking_for', { length: 80 }).notNull(),
+  location: varchar('location', { length: 120 }).notNull(),
+  projectType: varchar('project_type', { length: 80 }).notNull(),
+  budget: varchar('budget', { length: 80 }).notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
 export const activityLogs = pgTable('activity_logs', {
   id: serial('id').primaryKey(),
   teamId: integer('team_id')
@@ -120,6 +131,8 @@ export type TeamMember = typeof teamMembers.$inferSelect;
 export type NewTeamMember = typeof teamMembers.$inferInsert;
 export type ActivityLog = typeof activityLogs.$inferSelect;
 export type NewActivityLog = typeof activityLogs.$inferInsert;
+export type ClientLead = typeof clientLeads.$inferSelect;
+export type NewClientLead = typeof clientLeads.$inferInsert;
 export type Invitation = typeof invitations.$inferSelect;
 export type NewInvitation = typeof invitations.$inferInsert;
 export type TeamDataWithMembers = Team & {

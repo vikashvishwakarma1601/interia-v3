@@ -8,7 +8,7 @@ import { Button, Typography } from "@/components/ui";
 export function HelpAndVideoSection() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="rounded-xl border border-border bg-card p-5">
         <Typography variant="bodySmallBold" color="default" className="mb-2">
           Need help?
         </Typography>
@@ -21,10 +21,10 @@ export function HelpAndVideoSection() {
         </Button>
       </div>
 
-      <div className="relative overflow-hidden rounded-xl bg-slate-800">
+      <div className="relative overflow-hidden rounded-xl bg-foreground">
         <div className="flex h-full min-h-40 items-center justify-center">
           <div className="flex flex-col items-center gap-2 text-center">
-            <div className="flex size-12 items-center justify-center rounded-full bg-white/20">
+            <div className="flex size-12 items-center justify-center rounded-full bg-card/20">
               <Icon
                 icon={Play}
                 size="lg"

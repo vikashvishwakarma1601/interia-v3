@@ -67,23 +67,23 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
       <div className="min-w-0 flex-1 space-y-6">
-        <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+        <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
           <div className="flex flex-col gap-2">
             <Typography
               variant="overline"
               color="muted"
-              className="text-[10px] font-bold uppercase tracking-widest text-slate-400"
+              className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground"
               as="p"
             >
               Visual Direction
             </Typography>
-            <Typography variant="headline2" className="text-cta-dark" as="h2">
+            <Typography variant="headline2" className="text-foreground" as="h2">
               Upload Inspiration
             </Typography>
             <Typography
               variant="body"
               color="muted"
-              className="max-w-xl text-slate-600"
+              className="max-w-xl text-muted-foreground"
               as="p"
             >
               Help designers understand your aesthetic by uploading moodboards,
@@ -104,8 +104,8 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                 addFiles(e.dataTransfer.files);
               }}
               className={cn(
-                "flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#ebe7e6] px-6 py-12 text-center transition-colors",
-                "hover:border-primary/40 hover:bg-canvas/50",
+                "flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border px-6 py-12 text-center transition-colors",
+                "hover:border-primary/40 hover:bg-background/50",
               )}
             >
               <div className="mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
@@ -116,13 +116,13 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                   weight="bold"
                 />
               </div>
-              <p className="text-sm font-bold text-cta-dark">
+              <p className="text-sm font-bold text-foreground">
                 Drag and drop images or{" "}
                 <span className="text-primary underline-offset-2 hover:underline">
                   browse
                 </span>
               </p>
-              <p className="mt-2 text-xs uppercase tracking-tight text-slate-400">
+              <p className="mt-2 text-xs uppercase tracking-tight text-muted-foreground">
                 JPG, PNG up to 10MB each
               </p>
               <input
@@ -145,7 +145,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
               {form.inspirationItems.map((item) => (
                 <div
                   key={item.id}
-                  className="group relative aspect-square overflow-hidden rounded-lg bg-slate-100 shadow-sm"
+                  className="group relative aspect-square overflow-hidden rounded-lg bg-muted shadow-sm"
                 >
                   <Image
                     src={item.previewUrl}
@@ -169,23 +169,23 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
           ) : null}
         </section>
 
-        <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+        <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
           <div className="flex flex-col gap-2">
             <Typography
               variant="overline"
               color="muted"
-              className="text-[10px] font-bold uppercase tracking-widest text-slate-400"
+              className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground"
               as="p"
             >
               Project Brief
             </Typography>
-            <Typography variant="headline2" className="text-cta-dark" as="h2">
+            <Typography variant="headline2" className="text-foreground" as="h2">
               Describe your vision
             </Typography>
             <Typography
               variant="body"
               color="muted"
-              className="text-slate-600"
+              className="text-muted-foreground"
               as="p"
             >
               The more details you provide, the more accurate the bids will be.
@@ -194,22 +194,22 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
 
           <div className="mt-8 flex flex-col gap-6">
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                 Project Title
               </label>
               <Input
-                className="mt-2 rounded-lg border-0 bg-canvas px-6 py-4"
+                className="mt-2 rounded-lg border-0 bg-background px-6 py-4"
                 value={form.projectTitle}
                 onChange={(e) => onChange({ projectTitle: e.target.value })}
                 placeholder="e.g. Modern Minimalist Master Suite Renovation"
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                 Detailed Description
               </label>
               <Textarea
-                className="mt-2 min-h-36 rounded-lg border-0 bg-canvas px-6 py-4"
+                className="mt-2 min-h-36 rounded-lg border-0 bg-background px-6 py-4"
                 value={form.projectDescription}
                 onChange={(e) =>
                   onChange({ projectDescription: e.target.value })
@@ -221,13 +221,13 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
         </section>
       </div>
 
-      <aside className="w-full shrink-0 rounded-xl bg-white p-8 shadow-sm lg:max-w-sm lg:p-8">
+      <aside className="w-full shrink-0 rounded-xl bg-card p-8 shadow-sm lg:max-w-sm lg:p-8">
         <div className="flex flex-col gap-10">
           <div>
             <Typography
               variant="overline"
               color="muted"
-              className="mb-3 text-[10px] font-extrabold uppercase tracking-widest text-slate-400"
+              className="mb-3 text-[10px] font-normal uppercase tracking-widest text-muted-foreground"
               as="p"
             >
               Investment Scale
@@ -240,14 +240,14 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
               value={form.investmentBandId ?? undefined}
               onValueChange={(id) => onChange({ investmentBandId: id })}
               placeholder="Define Range"
-              triggerClassName="h-12 rounded-lg border-slate-200 bg-white"
+              triggerClassName="h-12 rounded-lg border-border bg-card"
             />
           </div>
           <div>
             <Typography
               variant="overline"
               color="muted"
-              className="mb-3 text-[10px] font-extrabold uppercase tracking-widest text-slate-400"
+              className="mb-3 text-[10px] font-normal uppercase tracking-widest text-muted-foreground"
               as="p"
             >
               Aesthetic Pivot
@@ -260,14 +260,14 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
               value={form.aestheticId ?? undefined}
               onValueChange={(id) => onChange({ aestheticId: id })}
               placeholder="Select Aesthetic"
-              triggerClassName="h-12 rounded-lg border-slate-200 bg-white"
+              triggerClassName="h-12 rounded-lg border-border bg-card"
             />
           </div>
           <div>
             <Typography
               variant="overline"
               color="muted"
-              className="mb-3 text-[10px] font-extrabold uppercase tracking-widest text-slate-400"
+              className="mb-3 text-[10px] font-normal uppercase tracking-widest text-muted-foreground"
               as="p"
             >
               Material Library
@@ -284,7 +284,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                       "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-bold transition-colors",
                       on
                         ? "border-primary/30 bg-primary/5 text-primary"
-                        : "border-slate-200 bg-slate-50 text-slate-600",
+                        : "border-border bg-muted text-muted-foreground",
                     )}
                   >
                     {m}

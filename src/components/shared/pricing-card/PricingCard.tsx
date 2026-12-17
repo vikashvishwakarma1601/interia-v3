@@ -37,8 +37,8 @@ function PricingCard({
       className={cn(
         "relative flex flex-col gap-5 rounded-2xl border p-6",
         isPopular
-          ? "border-2 border-emerald-400 bg-white shadow-lg"
-          : "border-slate-200 bg-white",
+          ? "border-2 border-success bg-card shadow-lg"
+          : "border-border bg-card",
         className,
       )}
     >
@@ -74,7 +74,7 @@ function PricingCard({
         <button
           type="button"
           onClick={onSelect}
-          className="w-full cursor-pointer rounded-lg bg-emerald-500 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-600"
+          className="w-full cursor-pointer rounded-lg bg-success px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover"
         >
           {buttonLabel}
         </button>
@@ -93,7 +93,7 @@ function PricingCard({
               color="inherit"
               className={cn(
                 "mt-0.5",
-                isPopular ? "text-emerald-600" : "text-slate-400",
+                isPopular ? "text-success" : "text-muted-foreground",
               )}
             />
             <Typography variant="bodySmall" color="default">

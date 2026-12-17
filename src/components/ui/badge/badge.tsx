@@ -17,8 +17,8 @@ const badgeVariants = cva(
         default: "border-foreground/10 bg-foreground/5 text-foreground/70",
         primary: "border-primary/20 bg-primary/10 text-primary",
         success: cn(
-          "border-emerald-200 bg-emerald-50 text-emerald-700",
-          "dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+          "border-success/30 bg-success/10 text-success",
+          "dark:border-success/40 dark:bg-success/15 dark:text-success",
         ),
         warning: cn(
           "border-amber-200 bg-amber-50 text-amber-700",
@@ -50,7 +50,7 @@ const badgeVariants = cva(
 const dotColorMap = {
   default: "bg-foreground/40",
   primary: "bg-primary",
-  success: "bg-emerald-500",
+  success: "bg-success",
   warning: "bg-amber-500",
   destructive: "bg-red-500",
   outline: "bg-foreground/40",

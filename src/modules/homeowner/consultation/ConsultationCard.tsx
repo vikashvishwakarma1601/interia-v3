@@ -35,14 +35,14 @@ function ConsultationCard({ item }: ConsultationCardProps) {
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm",
+        "relative overflow-hidden rounded-2xl bg-card p-6 shadow-sm",
         variant === "rescheduled" && "shadow-sm",
         isCompleted &&
-          "opacity-60 border border-dashed border-slate-200 bg-slate-50/50 p-6",
+          "opacity-60 border border-dashed border-border bg-muted/50 p-6",
       )}
     >
       <div className="relative flex flex-col gap-6 sm:flex-row">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-muted">
           <Avatar
             src={item.designerAvatar}
             alt=""
@@ -56,7 +56,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
               <Typography
                 variant="body"
                 color="default"
-                className="font-medium text-slate-900"
+                className="font-medium text-foreground"
                 as="h3"
               >
                 {item.designerName}
@@ -64,7 +64,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
               <Typography
                 variant="bodySmallMedium"
                 color="muted"
-                className="mt-0.5 text-slate-500"
+                className="mt-0.5 text-muted-foreground"
                 as="p"
               >
                 {item.designerTitle}
@@ -75,11 +75,11 @@ function ConsultationCard({ item }: ConsultationCardProps) {
                 Confirmed
               </span>
             ) : isRescheduled ? (
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Rescheduled
               </span>
             ) : (
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Completed
               </span>
             )}
@@ -92,49 +92,49 @@ function ConsultationCard({ item }: ConsultationCardProps) {
                 variant === "rescheduled" && "opacity-75",
               )}
             >
-              <span className="inline-flex items-center gap-2 text-slate-600">
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
                 <Icon
                   icon={Calendar}
                   iconVariant="lucide"
                   size="sm"
                   color="inherit"
-                  className="text-slate-500"
+                  className="text-muted-foreground"
                 />
                 <Typography
                   variant="label"
-                  className="font-bold text-slate-600"
+                  className="font-bold text-muted-foreground"
                   as="span"
                 >
                   {item.dateLabel}
                 </Typography>
               </span>
-              <span className="inline-flex items-center gap-2 text-slate-600">
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
                 <Icon
                   icon={Clock}
                   iconVariant="lucide"
                   size="sm"
                   color="inherit"
-                  className="text-slate-500"
+                  className="text-muted-foreground"
                 />
                 <Typography
                   variant="label"
-                  className="font-bold text-slate-600"
+                  className="font-bold text-muted-foreground"
                   as="span"
                 >
                   {item.timeLabel}
                 </Typography>
               </span>
-              <span className="inline-flex items-center gap-2 text-slate-600">
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
                 <Icon
                   icon={ModeIc}
                   iconVariant="lucide"
                   size="sm"
                   color="inherit"
-                  className="text-slate-500"
+                  className="text-muted-foreground"
                 />
                 <Typography
                   variant="label"
-                  className="font-bold text-slate-600"
+                  className="font-bold text-muted-foreground"
                   as="span"
                 >
                   {item.modeLabel}
@@ -152,49 +152,49 @@ function ConsultationCard({ item }: ConsultationCardProps) {
             variant === "rescheduled" && "opacity-75",
           )}
         >
-          <span className="inline-flex items-center gap-2 text-slate-600">
+          <span className="inline-flex items-center gap-2 text-muted-foreground">
             <Icon
               icon={Calendar}
               iconVariant="lucide"
               size="sm"
               color="inherit"
-              className="text-slate-500"
+              className="text-muted-foreground"
             />
             <Typography
               variant="label"
-              className="font-bold text-slate-600"
+              className="font-bold text-muted-foreground"
               as="span"
             >
               {item.dateLabel}
             </Typography>
           </span>
-          <span className="inline-flex items-center gap-2 text-slate-600">
+          <span className="inline-flex items-center gap-2 text-muted-foreground">
             <Icon
               icon={Clock}
               iconVariant="lucide"
               size="sm"
               color="inherit"
-              className="text-slate-500"
+              className="text-muted-foreground"
             />
             <Typography
               variant="label"
-              className="font-bold text-slate-600"
+              className="font-bold text-muted-foreground"
               as="span"
             >
               {item.timeLabel}
             </Typography>
           </span>
-          <span className="inline-flex items-center gap-2 text-slate-600">
+          <span className="inline-flex items-center gap-2 text-muted-foreground">
             <Icon
               icon={ModeIc}
               iconVariant="lucide"
               size="sm"
               color="inherit"
-              className="text-slate-500"
+              className="text-muted-foreground"
             />
             <Typography
               variant="label"
-              className="font-bold text-slate-600"
+              className="font-bold text-muted-foreground"
               as="span"
             >
               {item.modeLabel}
@@ -203,7 +203,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
         </div>
       )}
 
-      <div className="relative mt-6 flex flex-wrap items-center gap-3 border-t border-slate-50 pt-6">
+      <div className="relative mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-6">
         {isConfirmed ? (
           <>
             <Button
@@ -217,7 +217,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
             <Button
               variant="outline"
               size="sm"
-              className="rounded-md border-slate-200 text-slate-700"
+              className="rounded-md border-border text-foreground"
               type="button"
             >
               Reschedule
@@ -225,7 +225,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="ml-auto rounded-md font-bold text-red-600 hover:bg-red-50 hover:text-red-700"
+              className="ml-auto rounded-md font-bold text-destructive hover:bg-destructive/10 hover:text-destructive"
               type="button"
             >
               Cancel
@@ -244,7 +244,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
             <Button
               variant="outline"
               size="sm"
-              className="ml-auto rounded-md border-slate-200 text-slate-700"
+              className="ml-auto rounded-md border-border text-foreground"
               type="button"
             >
               Cancel Request
@@ -254,14 +254,14 @@ function ConsultationCard({ item }: ConsultationCardProps) {
           <>
             <button
               type="button"
-              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100"
+              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-muted-foreground transition-colors hover:bg-muted"
             >
               <Icon icon={Star} iconVariant="lucide" size="sm" />
               Leave a Review
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100"
+              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-muted-foreground transition-colors hover:bg-muted"
             >
               <Icon icon={Calendar} iconVariant="lucide" size="sm" />
               View Notes

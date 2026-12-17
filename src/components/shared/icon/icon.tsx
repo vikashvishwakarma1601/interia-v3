@@ -30,8 +30,8 @@ const colorMap = {
   default: "text-zinc-900 dark:text-zinc-100",
   muted: "text-zinc-400 dark:text-zinc-500",
   primary: "text-violet-600 dark:text-violet-400",
-  destructive: "text-red-600 dark:text-red-400",
-  success: "text-emerald-600 dark:text-emerald-400",
+  destructive: "text-destructive dark:text-red-400",
+  success: "text-success dark:text-success",
   warning: "text-amber-600 dark:text-amber-400",
   inherit: "text-current",
 } as const;

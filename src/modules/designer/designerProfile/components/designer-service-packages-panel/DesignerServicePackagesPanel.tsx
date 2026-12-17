@@ -37,14 +37,14 @@ function DesignerServicePackagesPanel({
   return (
     <div
       className={cn(
-        "flex flex-col gap-6 rounded-3xl border border-primary/10 bg-white p-8",
+        "flex flex-col gap-6 rounded-3xl border border-primary/10 bg-card p-8",
         className,
       )}
     >
       <Typography
         variant="headline3"
         color="default"
-        className="font-bold text-slate-900"
+        className="font-bold text-foreground"
         as="h2"
       >
         Service Packages
@@ -66,7 +66,7 @@ function DesignerServicePackagesPanel({
                 <Typography
                   variant="caption"
                   color="inherit"
-                  className="font-extrabold uppercase tracking-tight text-white"
+                  className="font-normal uppercase tracking-tight text-white"
                   as="span"
                 >
                   {pkg.badge}
@@ -77,7 +77,7 @@ function DesignerServicePackagesPanel({
               <Typography
                 variant="bodyBold"
                 color="default"
-                className="font-bold text-slate-900"
+                className="font-bold text-foreground"
                 as="p"
               >
                 {pkg.title}
@@ -85,7 +85,7 @@ function DesignerServicePackagesPanel({
               <Typography
                 variant="bodyBold"
                 color="primary"
-                className="font-extrabold text-primary"
+                className="font-normal text-primary"
                 as="p"
               >
                 {pkg.priceLabel}
@@ -94,7 +94,7 @@ function DesignerServicePackagesPanel({
             <Typography
               variant="caption"
               color="muted"
-              className="text-slate-500"
+              className="text-muted-foreground"
               as="div"
             >
               {pkg.descriptionLines.map((line) => (
@@ -130,12 +130,12 @@ function DesignerServicePackagesPanel({
         <Typography
           variant="bodySmallBold"
           color="default"
-          className="uppercase opacity-60 tracking-widest text-slate-900"
+          className="uppercase opacity-60 tracking-widest text-foreground"
           as="h3"
         >
           Service Area
         </Typography>
-        <div className="relative h-40 overflow-hidden rounded-xl bg-slate-200">
+        <div className="relative h-40 overflow-hidden rounded-xl bg-muted">
           <Image
             src={mapImageUrl}
             alt=""
@@ -147,7 +147,7 @@ function DesignerServicePackagesPanel({
         <Typography
           variant="caption"
           color="default"
-          className="opacity-70 text-slate-900"
+          className="opacity-70 text-foreground"
           as="div"
         >
           {serviceAreaLines.map((line) => (

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { SWRConfig } from "swr";
 import { Toaster } from "sonner";
 
@@ -12,12 +12,17 @@ import { QueryProvider } from "@/providers/QueryProvider";
 
 import "@/app/globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const manrope = Manrope({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-instrument-sans",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
@@ -45,10 +50,9 @@ export default async function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
-        manrope.variable,
-        manrope.className,
-        "font-sans",
-        inter.variable,
+        instrumentSans.variable,
+        instrumentSerif.variable,
+        instrumentSans.className,
       )}
     >
       <body className="flex min-h-full flex-col">

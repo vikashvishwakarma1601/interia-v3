@@ -43,7 +43,7 @@ function DesignerListingFilterDrawer({
         type="button"
         aria-hidden={!open}
         className={cn(
-          "fixed inset-0 z-40 bg-cta-dark/35 transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-primary/35 transition-opacity duration-300 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={onClose}
@@ -55,7 +55,7 @@ function DesignerListingFilterDrawer({
         aria-modal="true"
         aria-label="Designer filters"
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-canvas p-4 shadow-2xl transition-transform duration-300 ease-out lg:hidden",
+          "fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-background p-4 shadow-2xl transition-transform duration-300 ease-out lg:hidden",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >
@@ -63,7 +63,7 @@ function DesignerListingFilterDrawer({
           <Typography
             variant="headline4"
             color="default"
-            className="text-cta-dark"
+            className="text-foreground"
             as="h2"
           >
             Filter Designers
@@ -72,11 +72,11 @@ function DesignerListingFilterDrawer({
             type="button"
             variant="ghost"
             size="icon-sm"
-            className="text-contact-body hover:bg-canvas"
+            className="text-muted-foreground hover:bg-background"
             onClick={onClose}
             aria-label="Close filters"
           >
-            <Icon icon={X} size="sm" className="text-contact-body" />
+            <Icon icon={X} size="sm" className="text-muted-foreground" />
           </Button>
         </div>
 

@@ -13,7 +13,7 @@ const guidelines = [
 
 export function PortfolioGuidelines() {
   return (
-    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+    <div className="rounded-xl border border-success/30 bg-success/10 p-4">
       <Typography variant="bodySmallBold" color="success" className="mb-3">
         Portfolio Guidelines
       </Typography>
@@ -24,7 +24,7 @@ export function PortfolioGuidelines() {
               icon={Check}
               size="sm"
               color="inherit"
-              className="mt-0.5 text-emerald-600"
+              className="mt-0.5 text-success"
             />
             <Typography variant="caption" color="default">
               {guideline}

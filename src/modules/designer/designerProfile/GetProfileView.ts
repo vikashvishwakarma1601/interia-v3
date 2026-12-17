@@ -4,6 +4,7 @@ import {
   MOCK_REVIEWS,
   RATING_BREAKDOWN,
 } from "@/mocks/designers";
+import { formatBudgetLabel } from "@/modules/designer/designerListing/lib/utils";
 import type {
   DesignerProfileViewModel,
   DesignerRatingBreakdownRow,
@@ -16,8 +17,44 @@ function formatPortfolioCategory(category: string): string {
   return category;
 }
 
+function buildGallery(cover: string, extras: string[]): string[] {
+  const seen = new Set<string>();
+  const urls: string[] = [];
+
+  for (const url of [cover, ...extras]) {
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    urls.push(url);
+    if (urls.length === 5) break;
+  }
+
+  return urls;
+}
+
+function unsplash(photoId: string): string {
+  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=1600&q=80`;
+}
+
+const GALLERY = {
+  living: unsplash("photo-1618221195710-dd6b41faaea6"),
+  dining: unsplash("photo-1616486338812-3dadae4b4ace"),
+  coast: unsplash("photo-1600210492486-724fe5c67fb0"),
+  wood: unsplash("photo-1631679706909-1844bbd07221"),
+  lounge: unsplash("photo-1586023492125-27b2c045efd7"),
+  house: unsplash("photo-1600585154340-be6161a56a0c"),
+  livingRoom: unsplash("photo-1600607687939-ce8a6c25118c"),
+  kitchen: unsplash("photo-1600566753190-17f0baa2a6c3"),
+  loungeDetail: unsplash("photo-1600210491892-03d54c0aaf87"),
+  studio: unsplash("photo-1497366216548-37526070297c"),
+} as const;
+
 function buildPortfolioItems(): DesignerProfileViewModel["portfolioItems"] {
+  const pool = MOCK_PROJECTS.flatMap((project) => [
+    project.imageUrl,
+    ...project.images,
+  ]);
   const projects = MOCK_PROJECTS.slice(0, 6);
+
   return projects.map((p) => ({
     id: p.id,
     title: p.title,
@@ -27,6 +64,8 @@ function buildPortfolioItems(): DesignerProfileViewModel["portfolioItems"] {
     priceLabel: p.price,
     materials: p.materials,
     style: p.style,
+    summary: `${p.location} · ${p.year}`,
+    galleryUrls: buildGallery(p.imageUrl, [...p.images, ...pool]),
   }));
 }
 
@@ -56,17 +95,99 @@ function buildReviewsSummary(
   };
 }
 
-const FIGMA_ABOUT = [
-  "Founded by lead designer Elena Vance, Interia has spent over a decade redefining modern interiors.",
-  "We believe that a well-designed space is not just about aesthetics, but about the emotional resonance it creates for those who inhabit it.",
-  "Our specialty lies in high-end residential renovations and boutique commercial spaces. We blend sustainable materials with cutting-edge technology to create environments that are as smart as they are beautiful.",
+const SHOWCASE_TAGLINE =
+  "Architectural residential interiors grounded in natural travertine, warm European oak, and quiet Mediterranean light.";
+
+const SHOWCASE_STYLES = ["Modern", "Minimalist", "Residential"];
+
+const SHOWCASE_SERVICES = [
+  "Full-home interior architecture & spatial planning",
+  "Custom millwork, stone, and artisan sourcing",
+  "3D lighting & material visualization",
+  "End-to-end contractor coordination & styling",
 ];
 
-const FIGMA_TAGS = [
-  "Mid-Century Modern",
-  "Sustainable Design",
-  "Space Planning",
-  "Custom Furniture",
+const SHOWCASE_PORTFOLIO: DesignerProfileViewModel["portfolioItems"] = [
+  {
+    id: "eixample",
+    title: "Eixample Penthouse",
+    imageUrl: MOCK_PROJECTS[2]?.imageUrl ?? "",
+    imageAlt: "Eixample Penthouse sunlit dining room",
+    category: "Residential",
+    location: "Barcelona",
+    priceLabel: "",
+    materials: "",
+    style: "Modern",
+    summary: "Barcelona · 2,100 sq ft · 2025",
+    galleryUrls: [
+      GALLERY.coast,
+      GALLERY.kitchen,
+      GALLERY.livingRoom,
+      GALLERY.dining,
+      GALLERY.lounge,
+    ],
+  },
+  {
+    id: "sarria",
+    title: "Sarrià Residence",
+    imageUrl: MOCK_PROJECTS[0]?.imageUrl ?? "",
+    imageAlt: "Sarrià Residence limestone kitchen",
+    category: "Residential",
+    location: "Barcelona",
+    priceLabel: "",
+    materials: "",
+    style: "Minimalist",
+    summary: "Barcelona · 1,650 sq ft · 2025",
+    galleryUrls: [
+      GALLERY.living,
+      GALLERY.wood,
+      GALLERY.house,
+      GALLERY.loungeDetail,
+      GALLERY.kitchen,
+    ],
+  },
+  {
+    id: "gracia",
+    title: "Gràcia Townhouse",
+    imageUrl: MOCK_PROJECTS[1]?.imageUrl ?? "",
+    imageAlt: "Gràcia Townhouse primary suite",
+    category: "Residential",
+    location: "Barcelona",
+    priceLabel: "",
+    materials: "",
+    style: "Residential",
+    summary: "Barcelona · 1,400 sq ft · 2024",
+    galleryUrls: [
+      GALLERY.dining,
+      GALLERY.studio,
+      GALLERY.livingRoom,
+      GALLERY.lounge,
+      GALLERY.house,
+    ],
+  },
+];
+
+const SHOWCASE_REVIEWS: DesignerProfileViewModel["reviews"] = [
+  {
+    id: "clara",
+    reviewerName: "Clara M.",
+    reviewerInitials: "CM",
+    rating: 5,
+    dateLabel: "",
+    projectName: "Full Apartment",
+    comment:
+      "They transformed our Eixample apartment into a calm, sunlit home while staying transparent on every budget milestone.",
+  },
+  {
+    id: "daniel",
+    reviewerName: "Daniel R.",
+    reviewerInitials: "DR",
+    rating: 4.9,
+    dateLabel: "",
+    projectName: "Kitchen & Living",
+    comment:
+      "Exceptional attention to natural stone and oak joinery. The timeline was respected down to the final styling week.",
+  },
 ];
 
 const DEFAULT_PACKAGES: DesignerProfileViewModel["packages"] = [
@@ -166,37 +287,64 @@ export function getDesignerProfileView(
     };
   });
 
-  const yearsExp = new Date().getFullYear() - designer.yearsFounded;
+  const yearsExp = Math.max(
+    1,
+    new Date().getFullYear() - designer.yearsFounded,
+  );
 
   const isShowcase =
     designerId === "1" || designer.studioName.includes("Interia");
 
+  const tagline = isShowcase ? SHOWCASE_TAGLINE : designer.bio;
+  const styleTags = isShowcase
+    ? SHOWCASE_STYLES
+    : designer.specialties.slice(0, 3);
+  const portfolioItems = isShowcase
+    ? SHOWCASE_PORTFOLIO
+    : buildPortfolioItems().slice(0, 3);
+  const reviews = isShowcase ? SHOWCASE_REVIEWS : reviewsFromMock;
+  const city = designer.location.split(",")[0] ?? designer.location;
+
   return {
     studioName: designer.studioName,
-    taglineLines: isShowcase
-      ? ["Transforming spaces through minimalist luxury &", "functional art."]
-      : [designer.specialty],
+    taglineLines: [tagline],
     avatarUrl: designer.avatarUrl,
-    locationLabel: isShowcase ? "New York, NY" : designer.location,
-    experienceLabel: isShowcase ? "12 Years Exp." : `${yearsExp} Years Exp.`,
-    focusLabel:
-      designer.specialties.slice(0, 2).join(" & ") ||
-      "Residential & Commercial",
+    locationLabel: designer.location,
+    experienceLabel: isShowcase ? "12+ Yrs" : `${yearsExp}+ Yrs`,
+    focusLabel: styleTags.join(" & ") || "Residential",
+    isVerified: designer.isVerified,
+    heroImageUrl: designer.coverImageUrl,
+    heroImageAlt: isShowcase
+      ? "Interia Design Studio signature living room in Barcelona"
+      : `${designer.studioName} signature project`,
+    services: isShowcase ? SHOWCASE_SERVICES : designer.services,
+    portfolioDescription: isShowcase
+      ? "Recent residential commissions completed across Barcelona."
+      : `Recent commissions completed in ${city}.`,
+    reviewsAverageLabel: isShowcase
+      ? "4.9 Average (48)"
+      : `${designer.rating.toFixed(1)} Average (${designer.reviewCount})`,
     stats: [
-      { value: `${designer.projectCount}+`, label: "Projects" },
-      { value: designer.rating.toFixed(1), label: "Rating" },
-      { value: "2h", label: "Response" },
-      { value: "15", label: "Awards" },
+      {
+        value: isShowcase ? "12+ Yrs" : `${yearsExp}+ Yrs`,
+        label: "Experience",
+      },
+      { value: designer.rating.toFixed(1), label: "Rating", showStar: true },
+      {
+        value: isShowcase ? formatBudgetLabel(38000) : "Custom",
+        label: "Starting",
+      },
+      { value: isShowcase ? "8–12 Wks" : "6–10 Wks", label: "Timeline" },
     ],
-    aboutParagraphs: isShowcase ? FIGMA_ABOUT : [designer.bio],
-    skillTags: isShowcase ? FIGMA_TAGS : designer.specialties.slice(0, 4),
-    portfolioItems: buildPortfolioItems(),
-    reviews: reviewsFromMock,
-    reviewsSummary: buildReviewsSummary(designer.rating, designer.reviewCount),
+    aboutParagraphs: [tagline],
+    skillTags: styleTags,
+    portfolioItems,
+    reviews,
+    reviewsSummary: buildReviewsSummary(
+      designer.rating,
+      isShowcase ? 48 : designer.reviewCount,
+    ),
     packages: DEFAULT_PACKAGES,
-    serviceAreaCaptionLines: [
-      "Serving Manhattan, Brooklyn, and the Tri-State",
-      "area.",
-    ],
+    serviceAreaCaptionLines: [`Serving ${designer.location}.`],
   };
 }

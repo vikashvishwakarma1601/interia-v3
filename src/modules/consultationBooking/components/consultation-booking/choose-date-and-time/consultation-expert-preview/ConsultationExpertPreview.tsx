@@ -47,7 +47,7 @@ function ConsultationExpertPreview({
         <Typography
           variant="bodySmallBold"
           color="default"
-          className="truncate text-cta-dark"
+          className="truncate text-foreground"
           as="span"
         >
           {name}
@@ -55,7 +55,7 @@ function ConsultationExpertPreview({
         <Typography
           variant="caption"
           color="muted"
-          className="line-clamp-2 text-slate-600"
+          className="line-clamp-2 text-muted-foreground"
           as="span"
         >
           {title}

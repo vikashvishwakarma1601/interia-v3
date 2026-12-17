@@ -54,7 +54,7 @@ export function CreateAccountLeftPanel() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="flex size-8 items-center justify-center rounded-full border-2 border-white bg-slate-300 text-xs font-bold text-slate-600"
+                className="flex size-8 items-center justify-center rounded-full border-2 border-background bg-muted text-xs font-bold text-muted-foreground"
               >
                 {String.fromCharCode(64 + i)}
               </div>

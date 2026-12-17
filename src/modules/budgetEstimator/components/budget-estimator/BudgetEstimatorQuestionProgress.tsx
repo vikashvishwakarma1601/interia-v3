@@ -34,7 +34,7 @@ function BudgetEstimatorQuestionProgress({
           <Typography
             variant="headline3"
             color="default"
-            className="font-bold leading-none tracking-tight text-slate-900 "
+            className="font-bold leading-none tracking-tight text-foreground "
             as="h1"
           >
             {title}
@@ -43,7 +43,7 @@ function BudgetEstimatorQuestionProgress({
         <Typography
           variant="subtitle1"
           color="muted"
-          className="shrink-0 text-lg text-slate-500"
+          className="shrink-0 text-lg text-muted-foreground"
           as="span"
         >
           {percentLabel}

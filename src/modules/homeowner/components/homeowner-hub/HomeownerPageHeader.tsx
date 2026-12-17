@@ -55,14 +55,14 @@ function HomeownerPageHeader({
         <button
           type="button"
           onClick={() => toast.info("You have no new notifications.")}
-          className="relative flex size-10 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          className="relative flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           aria-label="Notifications"
         >
           <Icon
             icon={Bell}
             iconVariant="lucide"
             size="md"
-            className="text-slate-600"
+            className="text-muted-foreground"
           />
           <span
             className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary"

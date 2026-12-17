@@ -51,7 +51,7 @@ function ReviewAndPay({
         <Typography
           variant="headline2"
           color="default"
-          className="text-cta-dark"
+          className="text-foreground"
           as="h1"
         >
           {CONSULTATION_SCREEN_PHASES[2]}
@@ -59,7 +59,7 @@ function ReviewAndPay({
         <Typography
           variant="body"
           color="muted"
-          className="max-w-2xl text-slate-600"
+          className="max-w-2xl text-muted-foreground"
           as="p"
         >
           Review your booking and complete payment to confirm your slot.
@@ -161,7 +161,7 @@ function ReviewAndPay({
           <Typography
             variant="caption"
             color="muted"
-            className="text-center text-slate-500"
+            className="text-center text-muted-foreground"
             as="p"
           >
             By confirming, you agree to our cancellation policy. Service charges

@@ -7,7 +7,8 @@ import { Star } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Card } from "@/components/ui/card";
+import { Typography } from "@/components/ui/typography/typography";
 
 interface DesignerReviewCardProps {
   reviewerName: string;
@@ -17,8 +18,8 @@ interface DesignerReviewCardProps {
   /** Shown as `date • project` when set (Figma review meta). */
   projectName?: string;
   comment: string;
-  /** `about` = profile About-tab preview: avatar, name, stars under name, date right-aligned. */
-  variant?: "default" | "about";
+  /** `about` = profile About-tab preview. `quote` = short public review. */
+  variant?: "default" | "about" | "quote";
   className?: string;
 }
 
@@ -34,11 +35,30 @@ function DesignerReviewCard({
 }: DesignerReviewCardProps) {
   const stars = Array.from({ length: 5 }, (_, i) => i < Math.round(rating));
 
+  if (variant === "quote") {
+    return (
+      <Card className={cn("h-full gap-3 bg-secondary p-4 shadow-none", className)}>
+        <div className="flex items-center gap-1 text-primary">
+          <Icon icon={Star} size="sm" weight="fill" color="primary" />
+          <Typography variant="label" as="span" className="tabular-nums">
+            {rating.toFixed(1)}
+          </Typography>
+        </div>
+        <Typography as="p" variant="bodySmall" className="text-pretty">
+          “{comment}”
+        </Typography>
+        <Typography as="span" variant="caption" color="muted" className="mt-auto">
+          {projectName ? `${reviewerName} · ${projectName}` : reviewerName}
+        </Typography>
+      </Card>
+    );
+  }
+
   if (variant === "about") {
     return (
       <article
         className={cn(
-          "flex flex-col gap-4 rounded-2xl border border-primary/5 bg-white p-6",
+          "flex flex-col gap-4 rounded-2xl border border-primary/5 bg-card p-6",
           className,
         )}
       >
@@ -57,7 +77,7 @@ function DesignerReviewCard({
             <Typography
               variant="bodyBold"
               color="default"
-              className="font-bold text-slate-900"
+              className="font-bold text-foreground"
               as="p"
             >
               {reviewerName}
@@ -78,7 +98,7 @@ function DesignerReviewCard({
           <Typography
             variant="caption"
             color="default"
-            className="shrink-0 text-slate-900 opacity-50"
+            className="shrink-0 text-foreground opacity-50"
             as="p"
           >
             {dateLabel}
@@ -87,7 +107,7 @@ function DesignerReviewCard({
         <Typography
           variant="body"
           color="muted"
-          className="text-base leading-6 text-slate-600"
+          className="text-base leading-6 text-muted-foreground"
           as="p"
         >
           {comment}
@@ -99,7 +119,7 @@ function DesignerReviewCard({
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-2xl border border-primary/5 bg-white p-6",
+        "flex flex-col gap-4 rounded-2xl border border-primary/5 bg-card p-6",
         className,
       )}
     >
@@ -118,7 +138,7 @@ function DesignerReviewCard({
           <Typography
             variant="bodyBold"
             color="default"
-            className="font-bold text-slate-900"
+            className="font-bold text-foreground"
             as="p"
           >
             {reviewerName}
@@ -126,7 +146,7 @@ function DesignerReviewCard({
           <Typography
             variant="caption"
             color="muted"
-            className="mt-0.5 text-slate-500"
+            className="mt-0.5 text-muted-foreground"
             as="p"
           >
             {projectName ? `${dateLabel} • ${projectName}` : dateLabel}
@@ -148,7 +168,7 @@ function DesignerReviewCard({
       <Typography
         variant="body"
         color="muted"
-        className="text-slate-600"
+        className="text-muted-foreground"
         as="p"
       >
         {comment}

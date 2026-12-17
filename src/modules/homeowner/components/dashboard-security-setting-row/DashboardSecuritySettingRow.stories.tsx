@@ -13,7 +13,7 @@ const meta = {
   tags: ["autodocs"],
   args: {
     icon: (
-      <Icon icon={Lock} size="md" color="inherit" className="text-cta-dark" />
+      <Icon icon={Lock} size="md" color="inherit" className="text-primary-foreground" />
     ),
     title: "Password",
     subtitle: "Last changed 4 months ago",

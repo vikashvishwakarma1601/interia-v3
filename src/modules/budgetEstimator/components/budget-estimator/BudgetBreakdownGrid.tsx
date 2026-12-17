@@ -14,7 +14,7 @@ const ICONS: Record<BreakdownKey, typeof PaintBrush> = {
 };
 
 const ICON_BG: Record<BreakdownKey, string> = {
-  materials: "bg-orange-100",
+  materials: "bg-accent",
   furniture: "bg-blue-100",
   labor: "bg-green-100",
 };
@@ -37,7 +37,7 @@ function BudgetBreakdownGrid({ items, className }: BudgetBreakdownGridProps) {
       {items.map((item) => (
         <article
           key={item.key}
-          className="rounded-xl border border-primary/10 bg-white p-6 shadow-sm"
+          className="rounded-xl border border-primary/10 bg-card p-6 shadow-sm"
         >
           <div
             className={cn(
@@ -49,13 +49,13 @@ function BudgetBreakdownGrid({ items, className }: BudgetBreakdownGridProps) {
               icon={ICONS[item.key]}
               size="md"
               color="default"
-              className="text-slate-900"
+              className="text-foreground"
             />
           </div>
           <Typography
             variant="headline4"
             color="default"
-            className="mb-1 text-slate-900"
+            className="mb-1 text-foreground"
             as="h4"
           >
             {item.label}
@@ -71,7 +71,7 @@ function BudgetBreakdownGrid({ items, className }: BudgetBreakdownGridProps) {
           <Typography
             variant="bodySmall"
             color="muted"
-            className="text-slate-500"
+            className="text-muted-foreground"
             as="p"
           >
             {item.description}

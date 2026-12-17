@@ -24,7 +24,7 @@ function OverviewInspirationsAndDesignersRow() {
             <Typography
               variant="overline"
               color="muted"
-              className="tracking-widest text-slate-400"
+              className="tracking-widest text-muted-foreground"
               as="p"
             >
               Curated Boards
@@ -32,7 +32,7 @@ function OverviewInspirationsAndDesignersRow() {
             <Typography
               variant="headline4"
               color="default"
-              className="mt-1 text-slate-900"
+              className="mt-1 text-foreground"
               as="h2"
             >
               Saved Inspirations
@@ -50,7 +50,7 @@ function OverviewInspirationsAndDesignersRow() {
             <Link
               key={img.id}
               href="/homeowner/saved-inspirations"
-              className="group relative aspect-square overflow-hidden rounded-xl bg-slate-100"
+              className="group relative aspect-square overflow-hidden rounded-xl bg-muted"
             >
               <Image
                 src={img.src}
@@ -71,7 +71,7 @@ function OverviewInspirationsAndDesignersRow() {
           ))}
           <Link
             href="/inspiration"
-            className="group flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 bg-canvas text-slate-500 transition-colors hover:border-primary/30 hover:text-primary"
+            className="group flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-background text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
           >
             <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Icon
@@ -88,11 +88,11 @@ function OverviewInspirationsAndDesignersRow() {
         </div>
       </section>
 
-      <section className="flex flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+      <section className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
         <Typography
           variant="headline4"
           color="default"
-          className="text-slate-900"
+          className="text-foreground"
           as="h2"
         >
           Saved Designers
@@ -102,7 +102,7 @@ function OverviewInspirationsAndDesignersRow() {
             <li key={d.id}>
               <Link
                 href="/homeowner/saved-designers"
-                className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-slate-50"
+                className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-muted"
               >
                 <Avatar
                   src={d.avatar}
@@ -113,7 +113,7 @@ function OverviewInspirationsAndDesignersRow() {
                 <div className="min-w-0 flex-1">
                   <Typography
                     variant="bodySmallBold"
-                    className="text-slate-900"
+                    className="text-foreground"
                     as="p"
                   >
                     {d.name}

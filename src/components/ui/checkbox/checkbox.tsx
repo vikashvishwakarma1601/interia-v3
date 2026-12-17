@@ -57,17 +57,17 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           required={required}
           className={cn(
             "flex size-5 shrink-0 items-center justify-center rounded",
-            "border-2 border-transparent bg-[#ebe7e6]",
+            "border-2 border-transparent bg-muted",
             "transition-all duration-200 ease-in-out",
             "outline-none cursor-pointer",
-            "hover:bg-[#e0dbda]",
+            "hover:bg-accent",
             "focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2",
             "data-[state=checked]:bg-primary data-[state=checked]:border-primary",
             "disabled:pointer-events-none disabled:opacity-40",
             rootClassName,
           )}
         >
-          <RadixCheckbox.Indicator className="text-white">
+          <RadixCheckbox.Indicator className="text-primary-foreground">
             <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
               <path
                 d="M1 3.5L4 6.5L10 0.5"
@@ -84,7 +84,7 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           <label
             htmlFor={checkboxId}
             className={cn(
-              "text-sm font-medium text-[#221510] cursor-pointer select-none",
+              "text-sm font-medium text-foreground cursor-pointer select-none",
               disabled && "opacity-40 pointer-events-none",
             )}
           >

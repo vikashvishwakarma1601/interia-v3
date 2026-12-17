@@ -14,7 +14,7 @@ function StaticPageHeader({ className }: StaticPageHeaderProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 bg-canvas/20 backdrop-blur-sm shadow-sm",
+        "sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md",
         className,
       )}
     >
@@ -29,8 +29,8 @@ function StaticPageHeader({ className }: StaticPageHeaderProps) {
           />
           <Typography
             as="span"
-            variant="headline4"
-            className="font-bold tracking-tight text-cta-dark"
+            variant="headline3"
+            className="text-foreground"
           >
             Interia
           </Typography>
@@ -39,7 +39,7 @@ function StaticPageHeader({ className }: StaticPageHeaderProps) {
         <Typography
           asChild
           variant="bodySmallMedium"
-          className="text-contact-body transition-colors hover:text-primary"
+          className="text-muted-foreground transition-colors hover:text-primary"
         >
           <Link href={STATIC_PAGE_HEADER.returnHref}>
             {STATIC_PAGE_HEADER.returnLabel}

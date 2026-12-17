@@ -77,7 +77,7 @@ function DesignerActiveFilterChips({
         type="button"
         variant="ghost"
         size="sm"
-        className="h-7 rounded-full px-3 text-xs font-bold normal-case tracking-normal text-slate-500 hover:text-slate-700"
+        className="h-7 rounded-full px-3 text-xs font-bold normal-case tracking-normal text-muted-foreground hover:text-foreground"
         onClick={onClearAll}
       >
         Clear all

@@ -32,11 +32,11 @@ function BudgetAreaSliderCard({
     <div className={cn("flex flex-col gap-6", className)}>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <Icon icon={Ruler} size="md" className="text-slate-900" />
+          <Icon icon={Ruler} size="md" className="text-foreground" />
           <Typography
             variant="headline4"
             color="default"
-            className=" text-slate-900"
+            className=" text-foreground"
             as="h4"
           >
             {title}
@@ -45,18 +45,18 @@ function BudgetAreaSliderCard({
         <Typography
           variant="body"
           color="muted"
-          className="text-slate-500"
+          className="text-muted-foreground"
           as="p"
         >
           {description}
         </Typography>
       </div>
-      <div className="flex flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-8">
+      <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-8">
         <div className="flex items-center justify-between gap-4">
           <Typography
             variant="bodyBold"
             color="muted"
-            className="text-slate-400"
+            className="text-muted-foreground"
             as="span"
           >
             {min} sq ft
@@ -82,7 +82,7 @@ function BudgetAreaSliderCard({
           <Typography
             variant="bodyBold"
             color="muted"
-            className="text-right text-slate-400"
+            className="text-right text-muted-foreground"
             as="span"
           >
             {max}+ sq ft

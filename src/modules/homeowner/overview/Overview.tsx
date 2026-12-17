@@ -14,7 +14,7 @@ function Overview() {
   const h = HOMEOWNER_HUB_HEADER.overview;
   return (
     <>
-      <div className="relative flex-1 overflow-y-auto bg-canvas">
+      <div className="relative flex-1 overflow-y-auto bg-background">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-6 lg:gap-8 lg:px-10 lg:py-8">
           <HomeownerPageHeader
             eyebrow={h.eyebrow}

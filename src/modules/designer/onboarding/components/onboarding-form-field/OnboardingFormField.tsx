@@ -39,7 +39,7 @@ function OnboardingFormField({
         <Typography
           variant="bodySmallBold"
           color="default"
-          className="text-slate-700"
+          className="text-foreground"
           as="span"
         >
           {label}
@@ -47,7 +47,7 @@ function OnboardingFormField({
       </label>
       {labeledChild}
       {hint ? (
-        <Typography variant="caption" color="muted" className="text-slate-400">
+        <Typography variant="caption" color="muted" className="text-muted-foreground">
           {hint}
         </Typography>
       ) : null}

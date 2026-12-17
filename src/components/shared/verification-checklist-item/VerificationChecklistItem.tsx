@@ -14,7 +14,7 @@ type VerificationStatus = "approved" | "pending" | "not_started";
 const statusConfig = {
   approved: {
     icon: CheckCircle,
-    iconColor: "text-emerald-500" as const,
+    iconColor: "text-success" as const,
     badgeVariant: "success" as const,
     label: "APPROVED",
   },
@@ -26,7 +26,7 @@ const statusConfig = {
   },
   not_started: {
     icon: Circle,
-    iconColor: "text-slate-300" as const,
+    iconColor: "text-muted-foreground/60" as const,
     badgeVariant: "default" as const,
     label: "NOT STARTED",
   },
@@ -48,7 +48,7 @@ function VerificationChecklistItem({
   return (
     <div
       className={cn(
-        "flex items-center justify-between rounded-xl border border-slate-100 bg-white px-4 py-3",
+        "flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3",
         className,
       )}
     >

@@ -52,14 +52,14 @@ export function BusinessInfoStep({ onNext, onBack, onClose }: StepProps) {
           <Typography
             variant="headline2"
             color="default"
-            className="text-3xl font-extrabold leading-9 tracking-tight text-slate-900 md:text-3xl md:leading-9"
+            className="text-3xl font-normal leading-9 tracking-tight text-foreground md:text-3xl md:leading-9"
           >
             Tell us about your business
           </Typography>
           <Typography
             variant="body"
             color="muted"
-            className="max-w-4xl text-base leading-relaxed text-slate-500"
+            className="max-w-4xl text-base leading-relaxed text-muted-foreground"
           >
             We use this information to personalize your designer dashboard and
             match you with relevant projects.
@@ -109,7 +109,7 @@ export function BusinessInfoStep({ onNext, onBack, onClose }: StepProps) {
                   icon={GlobeSimple}
                   size="md"
                   color="inherit"
-                  className="text-slate-500"
+                  className="text-muted-foreground"
                 />
               }
             />

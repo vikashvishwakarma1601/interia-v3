@@ -17,7 +17,7 @@ function NeedHelpCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-100 bg-slate-100/50 p-5 my-4",
+        "rounded-2xl border border-border bg-muted/50 p-5 my-4",
         className,
       )}
     >

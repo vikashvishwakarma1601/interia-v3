@@ -2,23 +2,25 @@
 
 import * as React from "react";
 
-import { FunnelSimple, MagnifyingGlass } from "@phosphor-icons/react";
+import { ArrowRight, MagnifyingGlass, Sparkle } from "@phosphor-icons/react";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import {
   DESIGNER_LISTING_META,
   DESIGNER_QUICK_FILTER_PILLS,
+  FEATURED_STUDIOS,
 } from "@/mocks/designer-listing";
 
 import { Icon } from "@/components/shared/icon/icon";
-import { Button, Typography } from "@/components/ui";
+import { Button, Input } from "@/components/ui";
 
 interface DesignerListingHeroProps {
   searchQuery: string;
   activeQuickFilter: string;
   onSearchQueryChange: (value: string) => void;
   onQuickFilterChange: (filterId: string) => void;
-  onOpenMoreFilters: () => void;
+  onFeaturedStudioSelect: (studioName: string) => void;
   className?: string;
 }
 
@@ -27,75 +29,141 @@ function DesignerListingHero({
   activeQuickFilter,
   onSearchQueryChange,
   onQuickFilterChange,
-  onOpenMoreFilters,
+  onFeaturedStudioSelect,
   className,
 }: DesignerListingHeroProps) {
   return (
     <section
+      aria-labelledby="page-title"
       className={cn(
-        "flex flex-col items-center rounded-xl gap-8 px-4 pb-4 pt-8 mb-12 text-center bg-canvas",
+        "flex w-full min-w-0 max-w-full flex-col items-center gap-7 text-center",
         className,
       )}
     >
-      <Typography
-        as="h1"
-        variant="display"
-        className="max-w-4xl font-extralight tracking-tight text-cta-dark md:text-6xl md:leading-none"
+      <h1
+        id="page-title"
+        className="max-w-4xl text-balance font-display text-[2rem] leading-[2.375rem] font-normal tracking-[-0.015em] text-foreground md:text-[3.5rem] md:leading-[3.875rem] md:tracking-[-0.009em]"
       >
         Find Your Designer
-      </Typography>
+      </h1>
 
-      <div className="relative z-10 flex w-full max-w-2xl items-center gap-3 rounded-2xl bg-white/80 p-2 shadow-xl backdrop-blur-md">
-        <Icon
-          icon={MagnifyingGlass}
-          size="md"
-          className="ml-2 shrink-0 text-contact-body"
-        />
-        <input
+      <div
+        aria-label="Featured studios"
+        className="flex w-full min-w-0 max-w-5xl flex-col items-center gap-4"
+      >
+        <div className="flex w-full flex-wrap items-center justify-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 font-sans text-[11px] font-semibold tracking-[0.06em] text-foreground uppercase">
+            <Icon icon={Sparkle} size="xs" className="text-primary" />
+            Featured Studios
+          </span>
+          <span className="font-sans text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+            Sponsored Spotlight
+          </span>
+        </div>
+
+        <div className="grid w-full min-w-0 grid-cols-2 items-stretch gap-3.5 lg:grid-cols-4">
+          {FEATURED_STUDIOS.map((studio) => (
+            <button
+              key={studio.id}
+              type="button"
+              onClick={() => onFeaturedStudioSelect(studio.name)}
+              className="group flex h-full min-w-0 flex-col rounded-[20px] border border-border bg-card p-2 text-left shadow-sm transition-[border-color,box-shadow] duration-150 hover:border-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-muted">
+                <Image
+                  src={studio.imageSrc}
+                  alt={studio.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 50vw, 240px"
+                />
+                <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 font-sans text-[11px] font-semibold tracking-[0.06em] text-primary-foreground uppercase">
+                  <Icon
+                    icon={Sparkle}
+                    size="xs"
+                    className="text-primary-foreground"
+                  />
+                  Featured
+                </span>
+              </div>
+              <span className="flex flex-1 flex-col justify-between gap-1 px-1.5 pt-2.5 pb-1">
+                <span className="font-sans text-[15px] leading-5 font-semibold tracking-[0.01em] text-foreground">
+                  {studio.shortName}
+                </span>
+                <span className="flex items-center justify-between gap-2 tabular-nums">
+                  <span className="font-sans text-[13px] leading-[18px] text-muted-foreground">
+                    {studio.city} · ★ {studio.rating.toFixed(1)}
+                  </span>
+                  <Icon
+                    icon={ArrowRight}
+                    size="sm"
+                    className="text-muted-foreground transition-colors duration-150 group-hover:text-primary"
+                  />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <form
+        role="search"
+        className="w-full min-w-0 max-w-2xl"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <Input
+          type="search"
           value={searchQuery}
           onChange={(event) => onSearchQueryChange(event.target.value)}
           placeholder={DESIGNER_LISTING_META.searchPlaceholder}
-          aria-label="Search designers"
-          className="min-w-0 flex-1 border-0 bg-transparent py-3 text-lg text-cta-dark outline-none placeholder:text-contact-body/60"
+          aria-label="Search by name, style, or location"
+          leftElement={
+            <Icon
+              icon={MagnifyingGlass}
+              size="md"
+              className="text-muted-foreground"
+            />
+          }
+          rightElement={
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              className="h-9 px-5 text-xs"
+            >
+              Search
+            </Button>
+          }
+          className="h-14 rounded-full border-border bg-card pr-32 text-sm shadow-sm focus:border-primary"
         />
-        <Button
-          type="button"
-          variant="primary"
-          className="h-11 shrink-0 rounded-xl px-8 text-sm font-bold uppercase tracking-wide"
-        >
-          Search
-        </Button>
-      </div>
+      </form>
 
-      <div className="flex w-full max-w-4xl flex-wrap items-center justify-center gap-3 overflow-x-auto px-4 py-2">
+      <div
+        role="group"
+        aria-label="Filter by design style"
+        className="flex w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-2.5"
+      >
         {DESIGNER_QUICK_FILTER_PILLS.map((pill) => {
           const isActive = activeQuickFilter === pill.id;
 
           return (
-            <button
+            <Button
               key={pill.id}
               type="button"
+              variant={isActive ? "primary" : "outline"}
+              size="sm"
+              aria-pressed={isActive}
               onClick={() => onQuickFilterChange(pill.id)}
               className={cn(
-                "rounded-full px-5 py-2 text-xs font-bold uppercase tracking-widest whitespace-nowrap transition-colors",
-                isActive
-                  ? "bg-primary/10 text-primary"
-                  : "bg-white text-cta-dark shadow-sm hover:shadow-md",
+                "h-9 shrink-0 px-4 text-xs tracking-[0.05em]",
+                !isActive &&
+                "border-border bg-card text-foreground hover:bg-muted",
               )}
             >
               {pill.label}
-            </button>
+            </Button>
           );
         })}
-
-        <button
-          type="button"
-          onClick={onOpenMoreFilters}
-          className="inline-flex items-center gap-1 rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-widest whitespace-nowrap text-cta-dark shadow-sm transition-all hover:shadow-md lg:hidden"
-        >
-          <Icon icon={FunnelSimple} size="sm" className="text-primary" />
-          More Filters
-        </button>
       </div>
     </section>
   );

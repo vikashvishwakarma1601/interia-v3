@@ -18,7 +18,7 @@ function HomepageTrustStrip({ items, className }: HomepageTrustStripProps) {
   return (
     <div
       className={cn(
-        "flex flex-col gap-8 border-t border-atelier-border pt-8 md:flex-row md:gap-0",
+        "grid gap-8 border-t border-border pt-8 sm:grid-cols-3 sm:gap-0",
         className,
       )}
     >
@@ -26,21 +26,17 @@ function HomepageTrustStrip({ items, className }: HomepageTrustStripProps) {
         <div
           key={item.label}
           className={cn(
-            "flex min-w-0 flex-1 flex-col gap-1",
-            i > 0 && "md:border-l md:border-atelier-border md:pl-8",
+            "flex min-w-0 flex-col gap-2",
+            i > 0 && "sm:border-l sm:border-border sm:pl-8",
           )}
         >
-          <Typography
-            as="p"
-            variant="headline3"
-            className="font-semibold tracking-tight text-atelier-ink"
-          >
+          <Typography as="p" variant="headline2" className="text-foreground">
             {item.value}
           </Typography>
           <Typography
             as="p"
-            variant="caption"
-            className="font-medium uppercase tracking-wide text-atelier-body"
+            variant="overline"
+            className="text-muted-foreground"
           >
             {item.label}
           </Typography>

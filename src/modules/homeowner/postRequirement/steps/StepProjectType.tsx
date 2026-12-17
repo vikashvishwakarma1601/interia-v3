@@ -21,17 +21,17 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <Typography
           variant="overline"
           color="primary"
-          className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-primary"
+          className="text-[11px] font-normal uppercase tracking-[0.3em] text-primary"
           as="p"
         >
           The Digital Atelier
         </Typography>
         <div className="mt-6 max-w-3xl">
-          <h2 className="font-sans text-4xl font-light leading-tight tracking-tight text-slate-900 md:text-6xl md:leading-none md:tracking-[-0.04em]">
+          <h2 className="font-sans text-4xl font-light leading-tight tracking-tight text-foreground md:text-6xl md:leading-none md:tracking-[-0.04em]">
             What are we{" "}
             <span className="font-serif italic text-primary/90">
               envisioning
@@ -42,7 +42,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
         <Typography
           variant="body"
           color="muted"
-          className="mt-6 max-w-xl text-lg font-light leading-relaxed text-slate-500 md:text-xl md:leading-relaxed"
+          className="mt-6 max-w-xl text-lg font-light leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed"
           as="p"
         >
           Every masterpiece begins with a single intention. Select the scope of
@@ -50,7 +50,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
         </Typography>
       </section>
 
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <div className="grid gap-6 md:grid-cols-12 md:gap-8">
           <button
             type="button"
@@ -69,7 +69,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
               className="object-cover transition duration-300 group-hover:scale-[1.02]"
               sizes="(min-width: 768px) 60vw, 100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
             <div className="absolute bottom-0 left-0 flex max-w-md flex-col gap-2 p-8 text-white">
               <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">
                 {hero.eyebrow}
@@ -97,7 +97,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
               className="object-cover"
               sizes="(min-width: 768px) 30vw, 100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
             <div className="absolute bottom-0 left-0 p-8 text-white">
               <p className="text-xl font-bold tracking-tight md:text-2xl">
                 {rest[0].title}
@@ -124,7 +124,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
                 className="object-cover"
                 sizes="(min-width: 768px) 30vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8 text-white">
                 <p className="text-xl font-bold tracking-tight md:text-2xl">
                   {opt.title}

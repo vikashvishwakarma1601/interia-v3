@@ -56,7 +56,7 @@ function PreferencesSection() {
     >
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
-          <span className="px-1 text-xs font-bold uppercase tracking-wide text-slate-600">
+          <span className="px-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             Aesthetic Styles
           </span>
           <div className="flex flex-wrap gap-2">
@@ -89,7 +89,7 @@ function PreferencesSection() {
             ))}
             <button
               type="button"
-              className="rounded-full bg-slate-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 transition-colors hover:bg-slate-200"
+              className="rounded-full bg-muted px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-muted"
               onClick={addStyle}
             >
               + Add Style

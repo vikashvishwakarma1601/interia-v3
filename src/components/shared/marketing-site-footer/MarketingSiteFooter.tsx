@@ -39,7 +39,7 @@ function MarketingSiteFooter({
   return (
     <footer
       className={cn(
-        "border-t border-primary/10 bg-white pt-12 pb-12 md:px-12 lg:px-20",
+        "border-t border-primary/10 bg-card pt-12 pb-12 md:px-12 lg:px-20",
         className,
       )}
     >
@@ -51,7 +51,7 @@ function MarketingSiteFooter({
                 <Typography
                   variant="caption"
                   color="inherit"
-                  className="font-extrabold text-white"
+                  className="font-normal text-white"
                   as="span"
                 >
                   I
@@ -60,7 +60,7 @@ function MarketingSiteFooter({
               <Typography
                 variant="headline4"
                 color="default"
-                className="font-extrabold tracking-tight"
+                className="font-normal tracking-tight"
                 as="span"
               >
                 Interia
@@ -69,7 +69,7 @@ function MarketingSiteFooter({
             <Typography
               variant="body"
               color="muted"
-              className="max-w-sm text-slate-500"
+              className="max-w-sm text-muted-foreground"
             >
               {brandDescription}
             </Typography>
@@ -127,7 +127,7 @@ function MarketingSiteFooter({
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-primary"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {l.label}
                   </Link>
@@ -144,7 +144,7 @@ function MarketingSiteFooter({
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-primary"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {l.label}
                   </Link>
@@ -153,11 +153,11 @@ function MarketingSiteFooter({
             </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-6 border-t border-slate-200 pt-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
           <Typography
             variant="bodySmall"
             color="muted"
-            className="text-slate-400"
+            className="text-muted-foreground"
             as="p"
           >
             {copyright}
@@ -167,7 +167,7 @@ function MarketingSiteFooter({
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-sm text-slate-400 transition-colors hover:text-primary"
+                className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 {l.label}
               </Link>

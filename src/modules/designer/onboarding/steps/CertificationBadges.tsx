@@ -3,11 +3,11 @@
 const badges = [
   {
     label: "BIDA LEVEL DESIGNER",
-    color: "bg-slate-100 text-slate-600 border-slate-200",
+    color: "bg-muted text-muted-foreground border-border",
   },
   {
     label: "ASME COMPLIANT",
-    color: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    color: "bg-success/10 text-success border-success/30",
   },
   {
     label: "CPR ART MASTERPIECE",

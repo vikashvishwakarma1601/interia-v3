@@ -36,7 +36,7 @@ function SelectType({
         <Typography
           variant="headline2"
           color="default"
-          className="text-cta-dark"
+          className="text-foreground"
           as="h1"
         >
           {CONSULTATION_SCREEN_PHASES[0]}
@@ -44,7 +44,7 @@ function SelectType({
         <Typography
           variant="body"
           color="muted"
-          className="max-w-2xl text-slate-600"
+          className="max-w-2xl text-muted-foreground"
           as="p"
         >
           Choose how you would like to meet your designer. You can change this

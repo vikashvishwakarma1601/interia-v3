@@ -1,99 +1,59 @@
-import * as React from "react";
-
 import Image from "next/image";
-import Link from "next/link";
 
-import { HomepageTrustStrip } from "@/modules/homepage/components/homepage-trust-strip/HomepageTrustStrip";
+import { HeroInquiry } from "@/modules/homepage/components/hero-inquiry/HeroInquiry";
 import {
   HOMEPAGE_HERO,
   HOMEPAGE_SECTION_IDS,
-  HOMEPAGE_TRUST_STRIP,
 } from "@/modules/homepage/data/HomepageConstants";
 
-import { Typography } from "@/components/ui";
-
 function HeroSection() {
-  const { badge, titleLines, description, primaryCta, secondaryCta, collage } =
-    HOMEPAGE_HERO;
+  const { badge, titleLines, description, collage } = HOMEPAGE_HERO;
 
   return (
     <section
       id={HOMEPAGE_SECTION_IDS.hero}
-      className="scroll-mt-28 px-6 pb-16 pt-12 lg:px-12 lg:pb-24"
+      className="scroll-mt-24 px-3 pb-8 pt-2 sm:px-4 lg:px-6"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
-        <div className="flex max-w-xl flex-1 flex-col gap-6">
-          <div className="w-fit rounded-full bg-atelier-badge/15 px-4 py-1">
-            <Typography
-              as="span"
-              variant="caption"
-              className="font-semibold uppercase tracking-widest text-atelier-badge"
-            >
-              {badge}
-            </Typography>
-          </div>
-          <Typography
-            as="h1"
-            variant="display"
-            className="text-balance text-atelier-ink"
+      <div className="relative mx-auto min-h-[78vh] overflow-hidden rounded-[28px] bg-primary md:min-h-[86vh] md:rounded-[32px]">
+        <Image
+          src={collage.mainImage}
+          alt=""
+          fill
+          priority
+          className="object-cover opacity-40"
+          sizes="100vw"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-primary/25 via-primary/10 to-primary/50"
+          aria-hidden
+        />
+
+        <div className="relative z-10 flex min-h-[78vh] flex-col items-center justify-center px-4 py-24 text-center text-primary-foreground sm:px-6 md:min-h-[86vh] md:py-28">
+          <p
+            className="motion-rise rounded-full border border-primary-foreground/25 px-5 py-[9px] text-[0.8125rem] font-medium tracking-[0.04em] uppercase"
+            style={{ animationDelay: "80ms" }}
           >
+            {badge}
+          </p>
+          <h1 className="font-display mt-7 text-[2.5rem] leading-[0.95] font-normal tracking-[-0.02em] sm:text-[3.15rem] md:mt-8 md:text-[4rem] lg:text-[5rem] lg:leading-[0.92] xl:text-[5.75rem]">
             {titleLines.map((line, i) => (
-              <React.Fragment key={line}>
-                {i > 0 ? <br /> : null}
-                {line}
-              </React.Fragment>
+              <span
+                key={line}
+                className="motion-rise block"
+                style={{ animationDelay: `${180 + i * 90}ms` }}
+              >
+                <span className="hero-vision-line block">{line}</span>
+              </span>
             ))}
-          </Typography>
-          <Typography
-            as="p"
-            variant="subtitle1"
-            className="max-w-md font-normal leading-relaxed text-atelier-body"
+          </h1>
+          <p
+            className="motion-rise mt-5 max-w-md text-base leading-[1.6] text-primary-foreground/85 md:text-[1.0625rem]"
+            style={{ animationDelay: "520ms" }}
           >
             {description}
-          </Typography>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link
-              href={primaryCta.href}
-              className="inline-flex items-center justify-center rounded-3xl bg-atelier-accent px-8 py-4 text-base font-semibold text-white shadow-xl transition-transform hover:scale-[1.02]"
-            >
-              {primaryCta.label}
-            </Link>
-            <Link
-              href={secondaryCta.href}
-              className="inline-flex items-center justify-center rounded-3xl border border-atelier-border bg-atelier-surface px-8 py-4 text-base font-semibold text-atelier-ink transition-colors hover:bg-white"
-            >
-              {secondaryCta.label}
-            </Link>
-          </div>
+          </p>
+          <HeroInquiry />
         </div>
-
-        <div className="relative flex min-h-[22rem] flex-1 flex-col gap-6 lg:min-h-[28rem]">
-          <div className="relative ml-0 aspect-[4/3] w-full max-w-xl lg:absolute lg:right-0 lg:top-0 lg:aspect-auto lg:h-96 lg:w-[28rem]">
-            <div className="relative h-full min-h-64 overflow-hidden rounded-3xl shadow-2xl">
-              <Image
-                src={collage.mainImage}
-                alt=""
-                fill
-                priority
-                className="object-cover"
-                sizes="(min-width: 1024px) 28rem, 100vw"
-              />
-            </div>
-          </div>
-          <div className="relative -mt-8 aspect-square w-4/5 max-w-xs overflow-hidden rounded-3xl border-8 border-white shadow-xl lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-72">
-            <Image
-              src={collage.detailImage}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="288px"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-16 max-w-7xl">
-        <HomepageTrustStrip items={HOMEPAGE_TRUST_STRIP} />
       </div>
     </section>
   );

@@ -49,7 +49,7 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
         type="button"
         aria-hidden={!open}
         className={cn(
-          "fixed inset-0 z-40 bg-slate-900/40 transition-opacity duration-300 lg:bg-slate-900/20",
+          "fixed inset-0 z-40 bg-foreground/40 transition-opacity duration-300 lg:bg-foreground/20",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={onClose}
@@ -61,22 +61,22 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
         aria-modal="true"
         aria-labelledby="files-drawer-title"
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-slate-100 bg-white shadow-2xl transition-transform duration-300 ease-out",
+          "fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-border bg-card shadow-2xl transition-transform duration-300 ease-out",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <Typography
             id="files-drawer-title"
             variant="bodySmallBold"
-            className="text-slate-900"
+            className="text-foreground"
             as="h2"
           >
             Shared files
           </Typography>
           <button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100"
+            className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
             onClick={onClose}
             aria-label="Close files"
           >
@@ -84,8 +84,8 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
           </button>
         </div>
 
-        <div className="border-b border-slate-100 px-3 pb-3 pt-3">
-          <div className="flex gap-1 rounded-xl bg-slate-100 p-1">
+        <div className="border-b border-border px-3 pb-3 pt-3">
+          <div className="flex gap-1 rounded-xl bg-muted p-1">
             {TABS.map((t) => {
               const active = tab === t.id;
               return (
@@ -96,8 +96,8 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                   className={cn(
                     "flex-1 rounded-lg py-2 text-center text-xs font-semibold transition-colors",
                     active
-                      ? "bg-white text-primary shadow-sm"
-                      : "text-slate-500 hover:text-slate-700",
+                      ? "bg-card text-primary shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {t.label}
@@ -124,7 +124,7 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
               <div className="mb-3 flex items-center justify-between">
                 <Typography
                   variant="caption"
-                  className="text-xs font-semibold uppercase tracking-wider text-slate-400"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                   as="h3"
                 >
                   Images
@@ -140,7 +140,7 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                 {MESSAGE_SHARED_IMAGES.map((img) => (
                   <div
                     key={img.id}
-                    className="relative aspect-square overflow-hidden rounded-xl bg-slate-200"
+                    className="relative aspect-square overflow-hidden rounded-xl bg-muted"
                   >
                     <Image
                       src={img.src}
@@ -151,8 +151,8 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                     />
                   </div>
                 ))}
-                <div className="flex aspect-square items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50">
-                  <span className="text-xs font-medium text-slate-400">
+                <div className="flex aspect-square items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted">
+                  <span className="text-xs font-medium text-muted-foreground">
                     +12 more
                   </span>
                 </div>
@@ -163,13 +163,13 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
           {!draftsOnly && showDocs ? (
             <section
               className={cn(
-                "border-t border-slate-100 pt-6",
+                "border-t border-border pt-6",
                 !showImages && "pt-0 border-0",
               )}
             >
               <Typography
                 variant="caption"
-                className="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-400"
+                className="mb-3 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                 as="h3"
               >
                 Documents
@@ -178,7 +178,7 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                 {MESSAGE_SHARED_DOCUMENTS.map((doc) => (
                   <li
                     key={doc.id}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-slate-100 p-3"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-muted p-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <div
@@ -187,28 +187,28 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                           doc.variant === "pdf" ? "bg-red-100" : "bg-blue-100",
                         )}
                       >
-                        <span className="text-xs font-bold uppercase text-slate-700">
+                        <span className="text-xs font-bold uppercase text-foreground">
                           {doc.variant}
                         </span>
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">
+                        <p className="truncate text-sm font-semibold text-foreground">
                           {doc.name}
                         </p>
-                        <p className="text-xs text-slate-500">{doc.meta}</p>
+                        <p className="text-xs text-muted-foreground">{doc.meta}</p>
                       </div>
                     </div>
                     <div className="flex shrink-0 gap-1">
                       <button
                         type="button"
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-white"
+                        className="rounded-lg p-1.5 text-muted-foreground hover:bg-card"
                         aria-label="Download"
                       >
                         <Icon icon={Download} iconVariant="lucide" size="sm" />
                       </button>
                       <button
                         type="button"
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-white"
+                        className="rounded-lg p-1.5 text-muted-foreground hover:bg-card"
                         aria-label="More"
                       >
                         <Icon

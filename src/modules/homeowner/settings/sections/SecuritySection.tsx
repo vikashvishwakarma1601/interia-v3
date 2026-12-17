@@ -25,7 +25,7 @@ function SecuritySection() {
               iconVariant="lucide"
               size="md"
               color="inherit"
-              className="text-cta-dark"
+              className="text-foreground"
             />
           }
           title="Password"
@@ -52,7 +52,7 @@ function SecuritySection() {
               <Typography
                 variant="overline"
                 color="muted"
-                className="tracking-widest text-slate-400"
+                className="tracking-widest text-muted-foreground"
                 as="span"
               >
                 Disconnect

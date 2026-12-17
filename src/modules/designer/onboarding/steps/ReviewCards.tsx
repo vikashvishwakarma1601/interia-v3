@@ -17,7 +17,7 @@ export function ReviewCards() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
       <div className="rounded-xl bg-teal-600 p-6 text-white lg:col-span-3">
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/20">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-card/20">
             <Icon
               icon={Clock}
               size="md"

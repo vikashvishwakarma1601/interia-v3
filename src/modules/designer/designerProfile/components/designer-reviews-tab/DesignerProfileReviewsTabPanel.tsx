@@ -71,7 +71,7 @@ function DesignerProfileReviewsTabPanel({
         <Typography
           variant="headline3"
           color="default"
-          className="text-xl font-bold text-slate-900"
+          className="text-xl font-bold text-foreground"
           as="h2"
         >
           Client Feedback
@@ -105,7 +105,7 @@ function DesignerProfileReviewsTabPanel({
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             aria-label="Previous page"
           >
-            <Icon icon={CaretLeft} size="sm" className="text-slate-900" />
+            <Icon icon={CaretLeft} size="sm" className="text-foreground" />
           </Button>
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
             <Button
@@ -116,7 +116,7 @@ function DesignerProfileReviewsTabPanel({
               className={cn(
                 "size-10 min-w-10",
                 n !== safePage &&
-                  "border-primary/10 font-normal text-slate-900",
+                  "border-primary/10 font-normal text-foreground",
               )}
               onClick={() => setPage(n)}
               aria-current={n === safePage ? "page" : undefined}
@@ -133,7 +133,7 @@ function DesignerProfileReviewsTabPanel({
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             aria-label="Next page"
           >
-            <Icon icon={CaretRight} size="sm" className="text-slate-900" />
+            <Icon icon={CaretRight} size="sm" className="text-foreground" />
           </Button>
         </nav>
       ) : null}

@@ -31,7 +31,7 @@ function ConsultationScheduleSummaryCard({
       <Typography
         variant="bodySmallBold"
         color="default"
-        className="text-cta-dark"
+        className="text-foreground"
         as="p"
       >
         Booking summary

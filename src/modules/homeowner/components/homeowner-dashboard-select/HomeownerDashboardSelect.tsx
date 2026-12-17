@@ -39,7 +39,7 @@ function HomeownerDashboardSelect({
         value={value}
         onValueChange={onValueChange}
         triggerClassName={cn(
-          "h-10 min-h-0 rounded-xl px-4 text-sm font-bold text-slate-700",
+          "h-10 min-h-0 rounded-xl px-4 text-sm font-bold text-foreground",
           minWidthClass,
         )}
       />

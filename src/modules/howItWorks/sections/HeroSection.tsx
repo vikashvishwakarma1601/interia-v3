@@ -3,12 +3,9 @@
 import * as React from "react";
 
 import Image from "next/image";
-import Link from "next/link";
 
-import { cn } from "@/lib/utils";
-
+import { SplitLink } from "@/components/shared/split-link/SplitLink";
 import { Typography } from "@/components/ui";
-import { buttonVariants } from "@/components/ui/button/button";
 
 interface HeroCopy {
   badge: string;
@@ -50,7 +47,7 @@ function HeroSection({
         <Typography
           as="h1"
           variant="headline1"
-          className="text-balance font-extralight tracking-tight text-slate-900 md:text-6xl md:leading-none md:tracking-tighter"
+          className="text-balance font-normal tracking-[-0.02em] text-foreground md:text-6xl md:leading-none"
         >
           {hero.titleLines.map((line, i) => (
             <React.Fragment key={`${line}-${i}`}>
@@ -63,28 +60,22 @@ function HeroSection({
           as="p"
           variant="subtitle1"
           color="muted"
-          className="max-w-lg font-extralight text-slate-600 md:text-lg md:leading-8"
+          className="max-w-lg font-normal text-muted-foreground md:text-lg md:leading-8"
         >
           {hero.description}
         </Typography>
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href={hero.primaryCta.href}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }))}
-          >
-            {hero.primaryCta.label}
-          </Link>
-          <Link
+        <div className="flex flex-wrap items-center gap-4">
+          <SplitLink href={hero.primaryCta.href} label={hero.primaryCta.label} />
+          <SplitLink
             href={hero.secondaryCta.href}
-            className={cn(buttonVariants({ variant: "outline", size: "md" }))}
-          >
-            {hero.secondaryCta.label}
-          </Link>
+            label={hero.secondaryCta.label}
+            variant="outline"
+          />
         </div>
       </div>
 
       <div className="relative mt-4 w-full max-w-xl flex-1 lg:mt-0">
-        <div className="relative aspect-square overflow-hidden rounded-xl shadow-2xl lg:aspect-auto lg:h-96 lg:w-full">
+        <div className="relative aspect-square overflow-hidden rounded-[28px] lg:aspect-auto lg:h-96 lg:w-full">
           <Image
             src={workspaceImageSrc}
             alt=""
@@ -94,16 +85,16 @@ function HeroSection({
             priority
           />
         </div>
-        <div className="absolute bottom-4 left-4 right-4 rounded-lg border border-white/20 bg-white/90 p-6 shadow-xl backdrop-blur-sm">
+        <div className="absolute bottom-4 left-4 right-4 rounded-lg border border-background/20 bg-card/90 p-6 shadow-xl backdrop-blur-sm">
           <div className="flex items-center gap-4">
             <div className="flex -space-x-3">
-              <span className="inline-flex size-10 rounded-full border-2 border-white bg-slate-300" />
-              <span className="inline-flex size-10 rounded-full border-2 border-white bg-slate-400" />
-              <span className="inline-flex size-10 rounded-full border-2 border-white bg-slate-500" />
+              <span className="inline-flex size-10 rounded-full border-2 border-background bg-muted" />
+              <span className="inline-flex size-10 rounded-full border-2 border-background bg-muted-foreground/40" />
+              <span className="inline-flex size-10 rounded-full border-2 border-background bg-muted" />
             </div>
             <Typography
               variant="bodySmall"
-              className="font-extralight text-slate-800"
+              className="font-normal text-foreground"
             >
               {hero.overlayLine1}
               <br />

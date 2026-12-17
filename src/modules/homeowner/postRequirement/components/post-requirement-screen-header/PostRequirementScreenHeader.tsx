@@ -31,7 +31,7 @@ function PostRequirementScreenHeader({
       </Typography>
       <Typography
         as="h1"
-        className="text-4xl font-semibold leading-none tracking-tight text-cta-dark md:text-5xl md:leading-none md:tracking-[-0.025em]"
+        className="text-4xl font-semibold leading-none tracking-tight text-foreground md:text-5xl md:leading-none md:tracking-[-0.025em]"
       >
         {title}
       </Typography>

@@ -29,7 +29,7 @@ function DesignerListingToolbar({
       <Typography
         variant="headline3"
         color="default"
-        className="text-cta-dark"
+        className="text-foreground"
         as="h2"
       >
         {totalResults} Designers Found
@@ -52,7 +52,7 @@ function DesignerListingToolbar({
             variant="bodySmallMedium"
             color="muted"
             as="span"
-            className="text-contact-body"
+            className="text-muted-foreground"
           >
             Sort by:
           </Typography>
@@ -63,7 +63,7 @@ function DesignerListingToolbar({
               onSortChange(value as DesignerListingSortValue)
             }
             className="w-44 sm:w-52"
-            triggerClassName="h-9 min-h-9 rounded-lg border-0 bg-transparent px-1 text-sm font-bold uppercase tracking-wider text-cta-dark shadow-none hover:bg-transparent focus:border-0 focus:bg-transparent focus:shadow-none data-[state=open]:border-0 data-[state=open]:bg-transparent data-[state=open]:shadow-none"
+            triggerClassName="h-9 min-h-9 rounded-lg border-0 bg-transparent px-1 text-sm font-bold uppercase tracking-wider text-foreground shadow-none hover:bg-transparent focus:border-0 focus:bg-transparent focus:shadow-none data-[state=open]:border-0 data-[state=open]:bg-transparent data-[state=open]:shadow-none"
           />
         </div>
       </div>

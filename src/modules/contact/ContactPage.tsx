@@ -1,11 +1,11 @@
 import { ConnectionHubContent } from "@/modules/contact/components/ConnectionHubContent";
 
-import { StaticPageHeader } from "@/components/shared/static-page-header/StaticPageHeader";
+import { Navbar } from "@/components/shared/navbar/navbar";
 
 function ContactPage() {
   return (
-    <div className="min-h-screen bg-white text-contact-ink">
-      <StaticPageHeader />
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
       <main>
         <ConnectionHubContent />
       </main>

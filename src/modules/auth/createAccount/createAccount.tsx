@@ -174,7 +174,7 @@ export default function CreateAccount() {
                           <button
                             type="button"
                             onClick={() => setShowPassword((v) => !v)}
-                            className="flex items-center cursor-pointer text-slate-400 hover:text-slate-600"
+                            className="flex items-center cursor-pointer text-muted-foreground hover:text-muted-foreground"
                             aria-label={
                               showPassword ? "Hide password" : "Show password"
                             }

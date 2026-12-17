@@ -25,7 +25,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(signIn);
   }
 
-  let response = NextResponse.next();
+  const response = NextResponse.next();
 
   if (sessionCookie && request.method === "GET") {
     try {

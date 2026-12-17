@@ -42,7 +42,7 @@ const meta = {
     (Story) => (
       <div
         style={{ width: 320 }}
-        className="rounded-xl border border-[#f1f5f9] bg-white p-6 shadow-sm"
+        className="rounded-xl border border-border bg-card p-6 shadow-sm"
       >
         <Story />
       </div>
@@ -102,7 +102,7 @@ export const WithCustomIcons: Story = {
 export const Showcase: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
-      <h3 className="text-lg font-bold text-[#221510]">Grouped Categories</h3>
+      <h3 className="text-lg font-bold text-foreground">Grouped Categories</h3>
       <DropdownMenu groups={groupedOptions} value="private-archive" />
     </div>
   ),

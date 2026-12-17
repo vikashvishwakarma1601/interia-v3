@@ -22,14 +22,14 @@ export interface DesignerListingResultMeta {
 export type DesignerListingSortValue =
   "recommended" | "rating" | "experience" | "budget-low" | "budget-high";
 
-/** Matches Stitch "Desktop - Active Filters" frame defaults */
+/** Open directory: every studio visible until the visitor narrows it. */
 export const DEFAULT_DESIGNER_LISTING_FILTERS: DesignerListingFilters = {
   searchQuery: "",
-  location: "barcelona",
-  budget: [15000, 45000],
-  projectTypes: ["residential"],
+  location: "all",
+  budget: [BUDGET_MIN, BUDGET_MAX],
+  projectTypes: [],
   designStyle: [],
-  minimumRating: 4.5,
+  minimumRating: 0,
   sort: "recommended",
   page: 1,
 };
@@ -40,7 +40,7 @@ export const CLEARED_DESIGNER_LISTING_FILTERS: DesignerListingFilters = {
   budget: [BUDGET_MIN, BUDGET_MAX],
   projectTypes: [],
   designStyle: [],
-  minimumRating: 4,
+  minimumRating: 0,
   sort: "recommended",
   page: 1,
 };

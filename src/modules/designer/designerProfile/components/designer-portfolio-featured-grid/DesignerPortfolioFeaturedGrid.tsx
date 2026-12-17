@@ -2,49 +2,73 @@
 
 import * as React from "react";
 
-import Link from "next/link";
-
 import { cn } from "@/lib/utils";
+import { DesignerPortfolioLightbox } from "@/modules/designer/designerProfile/components/designer-portfolio-lightbox/DesignerPortfolioLightbox";
 import { DesignerPortfolioProjectCard } from "@/modules/designer/designerProfile/components/designer-portfolio-project-card/DesignerPortfolioProjectCard";
 import type { DesignerProfilePortfolioItem } from "@/modules/designer/designerProfile/types";
 
-import { Typography } from "@/components/ui";
+import { Typography } from "@/components/ui/typography/typography";
 
 interface DesignerPortfolioFeaturedGridProps {
   items: DesignerProfilePortfolioItem[];
-  viewAllHref?: string;
+  title?: string;
+  description?: string;
+  countLabel?: string;
   className?: string;
 }
 
 function DesignerPortfolioFeaturedGrid({
   items,
-  viewAllHref = "#",
+  title = "Selected Work",
+  description,
+  countLabel,
   className,
 }: DesignerPortfolioFeaturedGridProps) {
+  const [activeProject, setActiveProject] =
+    React.useState<DesignerProfilePortfolioItem | null>(null);
+
   return (
-    <div className={cn("flex flex-col gap-6", className)}>
-      <div className="flex items-center justify-between gap-4">
-        <Typography
-          variant="headline2"
-          color="default"
-          className="text-2xl font-bold leading-8 text-slate-900"
-          as="h2"
-        >
-          Featured Portfolio
-        </Typography>
-        <Link
-          href={viewAllHref}
-          className="text-base font-bold text-primary transition-colors hover:text-primary/80"
-        >
-          View All
-        </Link>
+    <section
+      aria-labelledby="portfolio-heading"
+      className={cn(
+        "flex flex-col gap-6 border-t border-border pt-4",
+        className,
+      )}
+    >
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <Typography id="portfolio-heading" as="h2" variant="headline2">
+            {title}
+          </Typography>
+          {description ? (
+            <Typography as="p" variant="bodySmall" color="muted">
+              {description}
+            </Typography>
+          ) : null}
+        </div>
+        {countLabel ? (
+          <Typography variant="label" color="muted" className="tabular-nums">
+            {countLabel}
+          </Typography>
+        ) : null}
       </div>
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
         {items.map((project) => (
-          <DesignerPortfolioProjectCard key={project.id} project={project} />
+          <DesignerPortfolioProjectCard
+            key={project.id}
+            project={project}
+            onSelect={() => setActiveProject(project)}
+          />
         ))}
       </div>
-    </div>
+      <DesignerPortfolioLightbox
+        project={activeProject}
+        open={activeProject !== null}
+        onOpenChange={(open) => {
+          if (!open) setActiveProject(null);
+        }}
+      />
+    </section>
   );
 }
 

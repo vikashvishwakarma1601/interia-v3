@@ -40,14 +40,14 @@ function SecureAuthLayout({
             <button
               type="button"
               onClick={onBack}
-              className="flex size-10 items-center justify-center rounded-full bg-slate-100 transition-colors hover:bg-slate-200"
+              className="flex size-10 items-center justify-center rounded-full bg-muted transition-colors hover:bg-muted"
               aria-label="Go back"
             >
               <Icon
                 icon={ArrowLeft}
                 size="md"
                 color="inherit"
-                className="text-slate-600"
+                className="text-muted-foreground"
               />
             </button>
 
@@ -77,13 +77,13 @@ function SecureAuthLayout({
       </main>
 
       <footer className="flex flex-col items-center gap-4 px-4 pb-6 pt-4">
-        <div className="flex items-center gap-6 rounded-xl bg-white/40 px-6 py-3">
+        <div className="flex items-center gap-6 rounded-xl bg-card/40 px-6 py-3">
           <div className="flex items-center gap-2">
             <Icon
               icon={Lock}
               size="sm"
               color="inherit"
-              className="text-slate-400"
+              className="text-muted-foreground"
             />
             <Typography variant="caption" color="muted">
               End-to-End Encrypted
@@ -94,7 +94,7 @@ function SecureAuthLayout({
               icon={Certificate}
               size="sm"
               color="inherit"
-              className="text-slate-400"
+              className="text-muted-foreground"
             />
             <Typography variant="caption" color="muted">
               ISO 27001 Certified

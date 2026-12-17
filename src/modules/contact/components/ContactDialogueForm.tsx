@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { CONTACT_INQUIRY_TYPES } from "@/modules/contact/constants";
 
-import { Button, Typography } from "@/components/ui";
+import { SplitLink } from "@/components/shared/split-link/SplitLink";
 
 interface ContactDialogueFormProps {
   className?: string;
@@ -35,7 +35,7 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
           type="text"
           autoComplete="name"
           placeholder="Jane Doe"
-          className="w-full bg-transparent py-2.5 text-base font-light leading-normal text-contact-ink placeholder:text-contact-placeholder focus:outline-none"
+          className="h-12 w-full rounded-2xl border border-foreground/15 bg-background px-5 text-base text-foreground placeholder:text-foreground/40 focus:border-foreground focus:outline-none"
         />
       </ContactField>
 
@@ -46,7 +46,7 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
           type="email"
           autoComplete="email"
           placeholder="jane@example.com"
-          className="w-full bg-transparent py-2.5 text-base font-light leading-normal text-contact-ink placeholder:text-contact-placeholder focus:outline-none"
+          className="h-12 w-full rounded-2xl border border-foreground/15 bg-background px-5 text-base text-foreground placeholder:text-foreground/40 focus:border-foreground focus:outline-none"
         />
       </ContactField>
 
@@ -56,7 +56,7 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
             id="contact-inquiry-type"
             name="inquiryType"
             defaultValue={CONTACT_INQUIRY_TYPES[0]}
-            className="w-full appearance-none bg-transparent py-2 text-base font-light leading-6 text-contact-ink focus:outline-none"
+            className="h-12 w-full appearance-none rounded-2xl border border-foreground/15 bg-background px-5 text-base text-foreground focus:border-foreground focus:outline-none"
           >
             {CONTACT_INQUIRY_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -65,9 +65,8 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
             ))}
           </select>
           <ChevronDown
-            size="md"
-            color="inherit"
-            className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-contact-body"
+            size={16}
+            className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-foreground/60"
             aria-hidden
           />
         </div>
@@ -79,25 +78,16 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
           name="message"
           rows={4}
           placeholder="Briefly describe your intent..."
-          className="min-h-28 w-full resize-none bg-transparent py-2 text-base font-light leading-6 text-contact-ink placeholder:text-contact-placeholder focus:outline-none"
+          className="min-h-28 w-full resize-none rounded-2xl border border-foreground/15 bg-background px-5 py-4 text-base text-foreground placeholder:text-foreground/40 focus:border-foreground focus:outline-none"
         />
       </ContactField>
 
-      <Button
+      <SplitLink
         type="submit"
         disabled={isSubmitting}
-        size="md"
-        className="w-sm self-center"
-      >
-        <Typography
-          as="span"
-          variant="bodySmallMedium"
-          className="uppercase tracking-widest text-contact-cream"
-        >
-          {isSubmitting ? "SUBMITTING..." : "SUBMIT INQUIRY"}
-        </Typography>
-        <ArrowRight size="sm" color="inherit" aria-hidden />
-      </Button>
+        label={isSubmitting ? "Submitting..." : "Submit Inquiry"}
+        className="self-start"
+      />
     </form>
   );
 }
@@ -111,16 +101,13 @@ interface ContactFieldProps {
 function ContactField({ label, id, children }: ContactFieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id}>
-        <Typography
-          as="span"
-          variant="bodySmall"
-          className="font-normal uppercase leading-none tracking-widest text-contact-body"
-        >
-          {label}
-        </Typography>
+      <label
+        htmlFor={id}
+        className="text-[0.8125rem] font-semibold tracking-[0.04em] text-foreground"
+      >
+        {label}
       </label>
-      <div className="border-b border-contact-border-input">{children}</div>
+      {children}
     </div>
   );
 }

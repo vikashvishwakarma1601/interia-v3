@@ -92,7 +92,7 @@ export const BUDGET_ALLOCATION_SLICES: Omit<
   BudgetAllocationSlice,
   "percent"
 >[] = [
-  { key: "materials", label: "Materials", colorClass: "bg-orange-500" },
+  { key: "materials", label: "Materials", colorClass: "bg-primary" },
   { key: "furniture", label: "Furniture", colorClass: "bg-blue-500" },
   { key: "labor", label: "Labor", colorClass: "bg-green-500" },
 ];

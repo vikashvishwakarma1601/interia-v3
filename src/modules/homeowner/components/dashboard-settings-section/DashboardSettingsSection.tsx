@@ -30,7 +30,7 @@ function DashboardSettingsSection({
         <Typography
           variant="headline4"
           color="default"
-          className="text-slate-900"
+          className="text-foreground"
           as="h2"
         >
           {title}
@@ -38,7 +38,7 @@ function DashboardSettingsSection({
         <Typography
           variant="bodySmall"
           color="muted"
-          className="text-slate-500"
+          className="text-muted-foreground"
         >
           {description}
         </Typography>

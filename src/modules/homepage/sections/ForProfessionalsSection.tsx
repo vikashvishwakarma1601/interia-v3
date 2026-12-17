@@ -1,14 +1,13 @@
-import { CheckCircle } from "@phosphor-icons/react";
 import Image from "next/image";
-import Link from "next/link";
 
 import {
+  HOMEPAGE_HERO,
   HOMEPAGE_PROFESSIONALS,
   HOMEPAGE_SECTION_IDS,
 } from "@/modules/homepage/data/HomepageConstants";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Reveal } from "@/components/shared/motion/Reveal";
+import { SplitLink } from "@/components/shared/split-link/SplitLink";
 
 function ForProfessionalsSection() {
   const s = HOMEPAGE_PROFESSIONALS;
@@ -16,101 +15,88 @@ function ForProfessionalsSection() {
   return (
     <section
       id={HOMEPAGE_SECTION_IDS.professionals}
-      className="scroll-mt-28 bg-atelier-pro px-6 py-24 text-white lg:px-12"
+      className="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:items-center">
-        <div className="flex flex-col gap-8">
-          <Typography
-            as="p"
-            variant="overline"
-            className="font-bold tracking-[0.1em] text-atelier-pro-muted"
-          >
-            {s.eyebrow}
-          </Typography>
-          <Typography
-            as="h2"
-            variant="headline1"
-            className="text-balance text-4xl font-extrabold leading-tight lg:text-5xl"
-          >
-            {s.title.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </Typography>
-          <ul className="flex flex-col gap-6">
-            {s.bullets.map((b) => (
-              <li key={b.title} className="flex gap-4">
-                <Icon
-                  icon={CheckCircle}
-                  size="lg"
-                  color="success"
-                  className="mt-0.5 shrink-0 text-emerald-400"
-                />
-                <div>
-                  <Typography as="p" variant="bodyBold" className="text-white">
-                    {b.title}
-                  </Typography>
-                  <Typography
-                    as="p"
-                    variant="bodySmall"
-                    className="mt-1 text-white/70"
-                  >
-                    {b.body}
-                  </Typography>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={s.cta.href}
-            className="inline-flex w-fit items-center justify-center rounded-2xl bg-atelier-accent px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-95"
-          >
-            {s.cta.label}
-          </Link>
-
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-            <Typography as="p" variant="body" className="text-white/90">
-              {s.quote.text}
-            </Typography>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="relative size-12 overflow-hidden rounded-full bg-atelier-accent">
-                <Image
-                  src={s.quote.avatar}
-                  alt=""
-                  fill
-                  className="object-cover"
-                  sizes="48px"
-                />
-              </div>
-              <div>
-                <Typography
-                  as="p"
-                  variant="bodySmallBold"
-                  className="text-white"
-                >
-                  {s.quote.firm}
-                </Typography>
-                <Typography as="p" variant="caption" className="text-white/60">
-                  {s.quote.meta}
-                </Typography>
-              </div>
-            </div>
-          </div>
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="inline-flex rounded-full border border-border px-5 py-[9px] text-[0.8125rem] font-medium tracking-[0.04em] uppercase">
+              {s.eyebrow}
+            </p>
+          </Reveal>
+          <Reveal className="lg:col-span-8" delayMs={80}>
+            <h2 className="font-display text-[2.5rem] leading-[0.95] font-normal tracking-[-0.02em] md:text-[3.5rem] lg:text-[4.5rem]">
+              {s.title.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </h2>
+          </Reveal>
         </div>
 
-        <div className="relative min-h-80 overflow-hidden rounded-3xl lg:min-h-[32rem]">
-          <Image
-            src={s.image}
-            alt=""
-            fill
-            className="object-cover opacity-60"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-atelier-pro via-atelier-pro/40 to-transparent"
-            aria-hidden
-          />
+        <div className="grid gap-4 md:grid-cols-2">
+          <Reveal className="relative min-h-80 overflow-hidden rounded-[28px] md:min-h-[32rem]">
+            <Image
+              src={s.image}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </Reveal>
+          <Reveal
+            className="relative min-h-80 overflow-hidden rounded-[28px] md:min-h-[32rem]"
+            delayMs={100}
+          >
+            <Image
+              src={HOMEPAGE_HERO.collage.detailImage}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </Reveal>
+        </div>
+
+        <div className="grid items-start gap-12 lg:grid-cols-12">
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            {s.bullets.map((bullet) => (
+              <div key={bullet.title} className="border-t border-border pt-6">
+                <h3 className="font-sans text-[1.25rem] font-semibold tracking-[-0.02em]">
+                  {bullet.title}
+                </h3>
+                <p className="mt-2 max-w-xl text-base leading-[1.6] text-muted-foreground">
+                  {bullet.body}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col items-start gap-8 lg:col-span-5">
+            <SplitLink href={s.cta.href} label={s.cta.label} />
+            <figure className="rounded-[28px] bg-card p-8">
+              <blockquote className="font-display text-[1.5rem] leading-[1.25] tracking-[-0.02em]">
+                {s.quote.text}
+              </blockquote>
+              <figcaption className="mt-6 flex items-center gap-4">
+                <span className="relative size-12 overflow-hidden rounded-full">
+                  <Image
+                    src={s.quote.avatar}
+                    alt=""
+                    fill
+                    className="object-cover"
+                    sizes="48px"
+                  />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold">{s.quote.firm}</span>
+                  <span className="block text-sm text-muted-foreground">
+                    {s.quote.meta}
+                  </span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

@@ -34,7 +34,7 @@ export const professionalHero = {
   description:
     "Join an elite community of vetted interior designers. We handle the heavy lifting—lead generation, vetting, and secure payments—so you can focus on creating stunning spaces.",
   primaryCta: { label: "Apply to join", href: "/designer/onboarding" },
-  secondaryCta: { label: "View case studies", href: "/inspiration" },
+  secondaryCta: { label: "View case studies", href: "/services" },
   overlayLine1: "Join 1,200+ top-rated designers",
   overlayLine2: "globally",
 };

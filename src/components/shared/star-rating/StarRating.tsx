@@ -43,7 +43,7 @@ function StarRating({
             weight={filled || halfFilled ? "fill" : "regular"}
             color="inherit"
             className={cn(
-              filled || halfFilled ? "text-amber-400" : "text-slate-300",
+              filled || halfFilled ? "text-amber-400" : "text-muted-foreground/60",
             )}
           />
         );

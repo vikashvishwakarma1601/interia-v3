@@ -72,19 +72,19 @@ function SavedInspirations() {
   const hub = HOMEOWNER_HUB_HEADER.savedInspirations;
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col bg-canvas">
+    <div className="relative flex min-h-0 flex-1 flex-col bg-background">
       <div className="flex-1 overflow-y-auto px-6 pb-28 pt-4 lg:px-10">
         <div className="mx-auto max-w-6xl space-y-8 lg:space-y-12">
           <HomeownerPageHeader eyebrow={hub.eyebrow} title={hub.title} />
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Typography
               variant="bodyMedium"
-              className="w-full text-pretty text-lg font-normal leading-relaxed text-slate-500"
+              className="w-full text-pretty text-lg font-normal leading-relaxed text-muted-foreground"
               as="p"
             >
               {HOMEOWNER_SAVED_INSPIRATIONS_COPY.description}
             </Typography>
-            {/* <div className="flex shrink-0 gap-3 rounded-xl bg-white p-1.5 shadow-sm">
+            {/* <div className="flex shrink-0 gap-3 rounded-xl bg-card p-1.5 shadow-sm">
               <Button
                 variant="primary"
                 size="md"
@@ -102,7 +102,7 @@ function SavedInspirations() {
                 variant="ghost"
                 size="md"
                 type="button"
-                className="rounded-lg bg-slate-50 px-6 font-bold text-slate-600 hover:bg-slate-100"
+                className="rounded-lg bg-muted px-6 font-bold text-muted-foreground hover:bg-muted"
                 onClick={() => {
                   window.print();
                 }}
@@ -114,9 +114,9 @@ function SavedInspirations() {
 
           <section
             className={cn(
-              "flex flex-col gap-6 rounded-2xl border border-white/50 px-4 py-6 backdrop-blur-sm",
+              "flex flex-col gap-6 rounded-2xl border border-background/50 px-4 py-6 backdrop-blur-sm",
               "sm:px-6 sm:py-6 lg:flex-row items-start lg:justify-between",
-              "bg-slate-100/50",
+              "bg-muted/50",
             )}
             aria-label="Filter saved inspirations"
           >
@@ -148,18 +148,18 @@ function SavedInspirations() {
             </div>
 
             <div className="flex items-center gap-4 lg:justify-end">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 View Mode
               </span>
-              <div className="flex rounded-lg bg-slate-200/50 p-1">
+              <div className="flex rounded-lg bg-muted/50 p-1">
                 <button
                   type="button"
                   onClick={() => setView("grid")}
                   className={cn(
                     "rounded p-2 transition-colors",
                     view === "grid"
-                      ? "bg-white text-primary shadow-sm"
-                      : "text-slate-500 hover:text-slate-700",
+                      ? "bg-card text-primary shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                   aria-pressed={view === "grid"}
                   aria-label="Grid view"
@@ -177,8 +177,8 @@ function SavedInspirations() {
                   className={cn(
                     "rounded p-2 transition-colors",
                     view === "list"
-                      ? "bg-white text-primary shadow-sm"
-                      : "text-slate-500 hover:text-slate-700",
+                      ? "bg-card text-primary shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                   aria-pressed={view === "list"}
                   aria-label="List view"
@@ -220,7 +220,7 @@ function SavedInspirations() {
           </div>
 
           {filtered.length > 0 ? (
-            <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-6 sm:flex-row">
+            <div className="flex flex-col items-center justify-between gap-4 border-t border-border/80 pt-6 sm:flex-row">
               <Typography variant="bodySmall" color="muted" as="p">
                 Showing {rangeStart}–{rangeEnd} of {filtered.length} saved
                 inspirations
@@ -228,7 +228,7 @@ function SavedInspirations() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  className="flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-40"
+                  className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted disabled:opacity-40"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   aria-label="Previous page"
@@ -244,7 +244,7 @@ function SavedInspirations() {
                       "flex size-9 items-center justify-center rounded-lg text-sm font-bold transition-colors",
                       n === page
                         ? "bg-primary text-white shadow-sm"
-                        : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
+                        : "border border-border bg-card text-muted-foreground hover:bg-muted",
                     )}
                   >
                     {n}
@@ -252,7 +252,7 @@ function SavedInspirations() {
                 ))}
                 <button
                   type="button"
-                  className="flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-40"
+                  className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted disabled:opacity-40"
                   disabled={page >= pageCount}
                   onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
                   aria-label="Next page"

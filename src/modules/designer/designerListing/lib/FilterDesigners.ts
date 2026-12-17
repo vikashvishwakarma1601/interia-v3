@@ -27,6 +27,7 @@ export function filterDesigners({
         const matchesSearch =
           designer.name.toLowerCase().includes(normalizedQuery) ||
           designer.location.toLowerCase().includes(normalizedQuery) ||
+          designer.styleKeywords.toLowerCase().includes(normalizedQuery) ||
           designer.styles.some((style) =>
             style.toLowerCase().includes(normalizedQuery),
           );
@@ -52,11 +53,14 @@ export function filterDesigners({
       )
         return false;
 
-      if (
-        filters.designStyle.length > 0 &&
-        !filters.designStyle.some((style) => designer.styles.includes(style))
-      )
-        return false;
+      if (filters.designStyle.length > 0) {
+        const haystack = designer.styleKeywords.toLowerCase();
+        const matchesStyle = filters.designStyle.every((style) =>
+          haystack.includes(style.toLowerCase()),
+        );
+
+        if (!matchesStyle) return false;
+      }
 
       return true;
     })

@@ -44,7 +44,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           <label
             htmlFor={switchId}
             className={cn(
-              "text-sm font-medium text-[#221510] cursor-pointer select-none",
+              "text-sm font-medium text-foreground cursor-pointer select-none",
               disabled && "opacity-40 pointer-events-none",
             )}
           >
@@ -64,7 +64,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           required={required}
           className={cn(
             "relative inline-flex h-6 w-12 shrink-0 cursor-pointer items-center rounded-full",
-            "bg-[#59413a]/20",
+            "bg-muted-foreground/20",
             "transition-colors duration-200 ease-in-out",
             "outline-none",
             "focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2",
@@ -74,7 +74,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         >
           <RadixSwitch.Thumb
             className={cn(
-              "pointer-events-none block size-4 rounded-full bg-white",
+              "pointer-events-none block size-4 rounded-full bg-card",
               "shadow-sm",
               "transition-transform duration-200 ease-in-out",
               "translate-x-1 data-[state=checked]:translate-x-7",

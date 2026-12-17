@@ -31,10 +31,10 @@ function OnboardingLayout({
 }: OnboardingLayoutProps) {
   return (
     <div
-      className={cn("flex flex-col min-h-screen w-full bg-canvas", className)}
+      className={cn("flex flex-col min-h-screen w-full bg-background", className)}
     >
       <div className="flex flex-col w-full xl:max-w-2/3 mx-auto">
-        <header className="flex w-full items-center justify-between border-b border-primary/10 bg-canvas/80 px-10 py-4 backdrop-blur-sm lg:px-20">
+        <header className="flex w-full items-center justify-between border-b border-primary/10 bg-background/80 px-10 py-4 backdrop-blur-sm lg:px-20">
           <div className="flex items-center gap-3">
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
               <Icon
@@ -44,7 +44,7 @@ function OnboardingLayout({
                 className="text-white"
               />
             </div>
-            <div className="flex items-end gap-0 font-extrabold tracking-tight">
+            <div className="flex items-end gap-0 font-normal tracking-tight">
               <Typography
                 variant="headline4"
                 color="default"

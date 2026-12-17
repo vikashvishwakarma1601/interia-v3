@@ -2,17 +2,16 @@
 
 import * as React from "react";
 
+import { Star } from "@phosphor-icons/react";
+
 import { cn } from "@/lib/utils";
+import type { DesignerProfileStatBlock } from "@/modules/designer/designerProfile/types";
 
-import { Typography } from "@/components/ui";
-
-interface DesignerProfileQuickStat {
-  value: string;
-  label: string;
-}
+import { Icon } from "@/components/shared/icon/icon";
+import { Typography } from "@/components/ui/typography/typography";
 
 interface DesignerProfileQuickStatsProps {
-  stats: DesignerProfileQuickStat[];
+  stats: DesignerProfileStatBlock[];
   className?: string;
 }
 
@@ -22,28 +21,25 @@ function DesignerProfileQuickStats({
 }: DesignerProfileQuickStatsProps) {
   return (
     <div
-      className={cn("grid grid-cols-2 gap-4 py-8 lg:grid-cols-4", className)}
+      className={cn(
+        "grid grid-cols-2 gap-4 border-y border-border py-5 tabular-nums sm:grid-cols-4",
+        className,
+      )}
     >
-      {stats.map((s) => (
-        <div
-          key={s.label}
-          className="flex flex-col items-center justify-center rounded-2xl border border-primary/5 bg-white p-6 text-center"
-        >
-          <Typography
-            variant="headline2"
-            color="primary"
-            className="font-extrabold text-3xl leading-9 text-primary"
-            as="p"
-          >
-            {s.value}
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex flex-col gap-1">
+          <Typography variant="overline" color="muted" as="span">
+            {stat.label}
           </Typography>
           <Typography
-            variant="bodySmallMedium"
-            color="default"
-            className="mt-1 uppercase opacity-60 tracking-widest text-slate-900"
-            as="p"
+            variant="headline4"
+            as="span"
+            className="inline-flex items-center gap-1"
           >
-            {s.label}
+            {stat.showStar ? (
+              <Icon icon={Star} size="sm" weight="fill" color="primary" />
+            ) : null}
+            {stat.value}
           </Typography>
         </div>
       ))}
@@ -52,6 +48,8 @@ function DesignerProfileQuickStats({
 }
 
 DesignerProfileQuickStats.displayName = "DesignerProfileQuickStats";
+
+type DesignerProfileQuickStat = DesignerProfileStatBlock;
 
 export { DesignerProfileQuickStats };
 export type { DesignerProfileQuickStat };

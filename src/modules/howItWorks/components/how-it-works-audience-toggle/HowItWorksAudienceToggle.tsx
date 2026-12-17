@@ -30,7 +30,7 @@ function HowItWorksAudienceToggle({
   return (
     <div
       className={cn(
-        "flex w-full justify-center border-b border-primary/10 bg-canvas",
+        "flex w-full justify-center border-b border-primary/10 bg-background",
         className,
       )}
       role="tablist"
@@ -52,14 +52,14 @@ function HowItWorksAudienceToggle({
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
                 selected
                   ? "text-primary"
-                  : "text-slate-500 hover:text-slate-800",
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon
                 icon={opt.icon}
                 size="md"
                 color="inherit"
-                className={selected ? "text-primary" : "text-slate-400"}
+                className={selected ? "text-primary" : "text-muted-foreground"}
               />
               {opt.label}
               {selected ? (

@@ -83,7 +83,7 @@ export const AllComponents: Story = {
     ];
 
     return (
-      <div className="min-h-screen bg-canvas">
+      <div className="min-h-screen bg-background">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-10 md:px-10">
           <ConsultationBookingStepHeader
             currentStep={2}
@@ -96,7 +96,7 @@ export const AllComponents: Story = {
               <Typography
                 variant="headline2"
                 color="default"
-                className="text-cta-dark"
+                className="text-foreground"
                 as="h1"
               >
                 {CONSULTATION_SCREEN_PHASES[1]}
@@ -104,7 +104,7 @@ export const AllComponents: Story = {
               <Typography
                 variant="body"
                 color="muted"
-                className="text-slate-600"
+                className="text-muted-foreground"
                 as="p"
               >
                 Pick a day and time that works for you. Popular slots fill

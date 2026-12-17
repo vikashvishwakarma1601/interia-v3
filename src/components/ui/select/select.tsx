@@ -31,6 +31,8 @@ interface SelectProps {
   className?: string;
   /** Merged into the trigger for layout-specific styling (e.g. onboarding). */
   triggerClassName?: string;
+  /** Merged into the label so a layout can match sibling fields. */
+  labelClassName?: string;
   /** When set, used for the trigger id (e.g. external label association). */
   id?: string;
 }
@@ -52,6 +54,7 @@ function Select({
   required,
   className,
   triggerClassName,
+  labelClassName,
   id: idProp,
 }: SelectProps) {
   const generatedId = React.useId();
@@ -72,7 +75,10 @@ function Select({
       {label && (
         <label
           htmlFor={id}
-          className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-[#59413a]"
+          className={cn(
+            "px-1 text-[10px] font-bold uppercase tracking-[1px] text-muted-foreground",
+            labelClassName,
+          )}
         >
           {label}
         </label>
@@ -93,11 +99,11 @@ function Select({
           className={cn(
             "group relative inline-flex h-12 items-center justify-between gap-2",
             "rounded-lg border-2 border-transparent px-[14px]",
-            "bg-[#f1eeee] text-base font-normal text-[#221510]",
+            "bg-input text-base font-normal text-foreground",
             "cursor-pointer outline-none transition-all duration-200",
-            "hover:bg-[#ebe7e6] hover:shadow-[0px_0px_0px_1px_rgba(238,95,47,0.2)]",
-            "focus:border-primary focus:bg-white focus:shadow-none",
-            "data-[state=open]:border-primary data-[state=open]:bg-white data-[state=open]:shadow-none",
+            "hover:bg-muted hover:shadow-soft",
+            "focus:border-primary focus:bg-card focus:shadow-none",
+            "data-[state=open]:border-primary data-[state=open]:bg-card data-[state=open]:shadow-none",
             "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40",
             leadingIcon && "pl-12",
             fullWidth && "w-full",
@@ -106,7 +112,7 @@ function Select({
           )}
         >
           {leadingIcon && (
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#59413a] [&_svg]:size-5">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground [&_svg]:size-5">
               {leadingIcon}
             </span>
           )}
@@ -115,10 +121,10 @@ function Select({
 
           <RadixSelect.Icon className="shrink-0">
             {disabled ? (
-              <Lock className="size-4 text-[#221510]" weight="bold" />
+              <Lock className="size-4 text-foreground" weight="bold" />
             ) : (
               <CaretDown
-                className="size-3 text-[#221510] transition-transform duration-200 group-data-[state=open]:rotate-180"
+                className="size-3 text-foreground transition-transform duration-200 group-data-[state=open]:rotate-180"
                 weight="bold"
               />
             )}
@@ -131,14 +137,14 @@ function Select({
             sideOffset={4}
             className={cn(
               "z-50 max-h-64 min-w-(--radix-select-trigger-width) overflow-hidden",
-              "rounded-xl border border-[#e2e8f0] bg-white",
-              "shadow-[0px_10px_40px_-10px_rgba(238,95,47,0.15)]",
+              "rounded-xl border border-border bg-card",
+              "shadow-lift",
               "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
               "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
             )}
           >
             <RadixSelect.ScrollUpButton className="flex h-6 items-center justify-center">
-              <CaretUp className="size-3 text-[#59413a]" />
+              <CaretUp className="size-3 text-muted-foreground" />
             </RadixSelect.ScrollUpButton>
 
             <RadixSelect.Viewport className="p-1">
@@ -149,10 +155,10 @@ function Select({
                   disabled={option.disabled}
                   className={cn(
                     "relative flex cursor-pointer items-center justify-between rounded-lg px-4 py-3",
-                    "text-sm font-medium text-[#221510] select-none",
+                    "text-sm font-medium text-foreground select-none",
                     "outline-none transition-colors duration-100",
-                    "data-highlighted:bg-[rgba(238,95,47,0.05)]",
-                    "data-[state=checked]:bg-[rgba(238,95,47,0.05)] data-[state=checked]:font-bold data-[state=checked]:text-primary",
+                    "data-highlighted:bg-primary/5",
+                    "data-[state=checked]:bg-primary/5 data-[state=checked]:font-bold data-[state=checked]:text-primary",
                     "data-disabled:pointer-events-none data-disabled:opacity-50",
                   )}
                 >
@@ -165,7 +171,7 @@ function Select({
             </RadixSelect.Viewport>
 
             <RadixSelect.ScrollDownButton className="flex h-6 items-center justify-center">
-              <CaretDown className="size-3 text-[#59413a]" />
+              <CaretDown className="size-3 text-muted-foreground" />
             </RadixSelect.ScrollDownButton>
           </RadixSelect.Content>
         </RadixSelect.Portal>
@@ -182,7 +188,7 @@ function Select({
       )}
 
       {!error && hint && (
-        <p id={`${id}-hint`} className="px-1 text-xs text-[#59413a]/60">
+        <p id={`${id}-hint`} className="px-1 text-xs text-muted-foreground/60">
           {hint}
         </p>
       )}

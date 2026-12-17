@@ -32,10 +32,10 @@ function DesignerProfileTabStrip({ className }: DesignerProfileTabStripProps) {
           className={cn(
             "relative shrink-0 cursor-pointer border-b-4 border-transparent pb-5",
             "text-sm font-bold uppercase tracking-wide",
-            "text-slate-500 outline-none transition-colors",
-            "hover:text-slate-900",
+            "text-muted-foreground outline-none transition-colors",
+            "hover:text-foreground",
             "focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
-            "data-[state=active]:border-primary data-[state=active]:text-slate-900",
+            "data-[state=active]:border-primary data-[state=active]:text-foreground",
           )}
         >
           {item.label}

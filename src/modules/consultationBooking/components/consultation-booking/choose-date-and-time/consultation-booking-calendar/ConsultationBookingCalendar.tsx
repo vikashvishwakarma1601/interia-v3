@@ -51,7 +51,7 @@ function ConsultationBookingCalendar({
       <Typography
         variant="headline4"
         color="default"
-        className="text-cta-dark"
+        className="text-foreground"
         as="h2"
       >
         Select a date
@@ -78,7 +78,7 @@ function ConsultationBookingCalendar({
           </Typography>
         </div>
         <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-slate-300" aria-hidden />
+          <span className="size-2 rounded-full bg-muted" aria-hidden />
           <Typography variant="caption" color="muted" as="span">
             Unavailable
           </Typography>

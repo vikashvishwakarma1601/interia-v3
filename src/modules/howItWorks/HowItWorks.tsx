@@ -25,7 +25,7 @@ export default function HowItWorks() {
   const hero = audience === "professionals" ? professionalHero : homeownerHero;
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col bg-background">
       <Navbar activeLink="/how-it-works" />
       <HowItWorksAudienceToggle value={audience} onChange={setAudience} />
 

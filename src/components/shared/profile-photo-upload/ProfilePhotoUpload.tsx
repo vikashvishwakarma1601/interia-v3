@@ -34,7 +34,7 @@ function ProfilePhotoUpload({
       <button
         type="button"
         onClick={handleClick}
-        className="relative flex size-16 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-slate-300 bg-slate-50 transition-colors hover:border-primary/50 hover:bg-primary/5"
+        className="relative flex size-16 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-border bg-muted transition-colors hover:border-primary/50 hover:bg-primary/5"
       >
         {imageUrl ? (
           <img

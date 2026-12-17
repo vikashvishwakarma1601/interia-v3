@@ -26,7 +26,7 @@ function RequirementJourneyStepper({
   return (
     <div className={cn("relative w-full max-w-4xl", className)}>
       <div
-        className="pointer-events-none absolute left-[8%] right-[8%] top-5 h-0.5 bg-[#ebe7e6]"
+        className="pointer-events-none absolute left-[8%] right-[8%] top-5 h-0.5 bg-muted"
         aria-hidden
       />
       <div
@@ -44,15 +44,15 @@ function RequirementJourneyStepper({
             <div key={item.key} className="flex flex-col items-center">
               <div
                 className={cn(
-                  "relative flex items-center justify-center rounded-full border-2 bg-white transition-colors",
+                  "relative flex items-center justify-center rounded-full border-2 bg-card transition-colors",
                   done &&
-                    "size-10 border-primary bg-primary shadow-[0_0_0_4px_var(--color-canvas)]",
+                    "size-10 border-primary bg-primary shadow-[0_0_0_4px_var(--background)]",
                   !done &&
                     active &&
-                    "size-12 border-primary shadow-[0_0_0_4px_var(--color-canvas),0_20px_25px_-5px_rgba(238,95,47,0.1)]",
+                    "size-12 border-primary shadow-lift",
                   !done &&
                     !active &&
-                    "size-10 border-[#e5e0df] shadow-[0_0_0_4px_var(--color-canvas)]",
+                    "size-10 border-border shadow-[0_0_0_4px_var(--background)]",
                 )}
               >
                 {done ? (
@@ -69,7 +69,7 @@ function RequirementJourneyStepper({
                       "text-sm font-bold leading-5",
                       active
                         ? "text-primary text-lg leading-7"
-                        : "text-[#e5e0df]",
+                        : "text-border",
                     )}
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -82,8 +82,8 @@ function RequirementJourneyStepper({
                   active
                     ? "text-primary"
                     : done
-                      ? "text-cta-dark"
-                      : "text-slate-400",
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground",
                 )}
               >
                 {item.short}

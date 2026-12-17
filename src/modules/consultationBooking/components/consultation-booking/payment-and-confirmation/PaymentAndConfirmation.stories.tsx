@@ -47,7 +47,7 @@ export const AllComponents: Story = {
     const total = subtotal + SERVICE_CHARGE;
 
     return (
-      <div className="min-h-screen bg-canvas">
+      <div className="min-h-screen bg-background">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-10 md:px-10">
           <ConsultationBookingStepHeader
             currentStep={3}
@@ -59,7 +59,7 @@ export const AllComponents: Story = {
             <Typography
               variant="headline2"
               color="default"
-              className="text-cta-dark"
+              className="text-foreground"
               as="h1"
             >
               {CONSULTATION_SCREEN_PHASES[2]}
@@ -67,7 +67,7 @@ export const AllComponents: Story = {
             <Typography
               variant="body"
               color="muted"
-              className="max-w-2xl text-slate-600"
+              className="max-w-2xl text-muted-foreground"
               as="p"
             >
               Review your booking and complete payment to confirm your slot.
@@ -169,7 +169,7 @@ export const AllComponents: Story = {
               <Typography
                 variant="caption"
                 color="muted"
-                className="text-center text-slate-500"
+                className="text-center text-muted-foreground"
                 as="p"
               >
                 By confirming, you agree to our cancellation policy. Service

@@ -37,7 +37,7 @@ function StepProgress({
         <Typography
           variant="bodySmall"
           color="muted"
-          className="shrink-0 text-sm text-slate-500"
+          className="shrink-0 text-sm text-muted-foreground"
         >
           {percentage}% Complete
         </Typography>
@@ -46,7 +46,7 @@ function StepProgress({
         <Typography
           variant="subtitle2"
           color="default"
-          className="font-semibold text-slate-900"
+          className="font-semibold text-foreground"
         >
           {stepDescription}
         </Typography>

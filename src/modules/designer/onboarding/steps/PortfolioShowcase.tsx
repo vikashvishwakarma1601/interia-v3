@@ -21,9 +21,9 @@ export function PortfolioShowcase() {
         {showcaseItems.map((item) => (
           <div
             key={item.title}
-            className="group relative overflow-hidden rounded-xl border border-slate-200"
+            className="group relative overflow-hidden rounded-xl border border-border"
           >
-            <div className="flex h-32 items-center justify-center bg-slate-100">
+            <div className="flex h-32 items-center justify-center bg-muted">
               <Icon icon={ImageIcon} size="xl" color="muted" />
             </div>
             <div className="flex flex-col gap-0.5 p-3">

@@ -31,7 +31,7 @@ function DesignerReviewsPerformanceMetrics({
         <Typography
           variant="headline3"
           color="default"
-          className="text-xl font-bold text-slate-900"
+          className="text-xl font-bold text-foreground"
           as="h2"
         >
           Performance Metrics
@@ -41,12 +41,12 @@ function DesignerReviewsPerformanceMetrics({
         {metrics.map((m) => (
           <div
             key={m.label}
-            className="flex flex-col gap-1 rounded-xl border border-primary/10 bg-white p-6 shadow-sm"
+            className="flex flex-col gap-1 rounded-xl border border-primary/10 bg-card p-6 shadow-sm"
           >
             <Typography
               variant="bodySmallMedium"
               color="muted"
-              className="font-semibold uppercase tracking-wide text-slate-500"
+              className="font-semibold uppercase tracking-wide text-muted-foreground"
               as="p"
             >
               {m.label}
@@ -54,7 +54,7 @@ function DesignerReviewsPerformanceMetrics({
             <Typography
               variant="headline2"
               color="default"
-              className="font-extrabold text-3xl text-slate-900"
+              className="font-normal text-3xl text-foreground"
               as="p"
             >
               {m.value}

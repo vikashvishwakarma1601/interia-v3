@@ -76,22 +76,22 @@ function ConsultationSidebar() {
 
   return (
     <aside className="flex flex-col gap-6 lg:max-w-sm">
-      <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-50"
+            className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
             aria-label="Previous month"
             onClick={() => setMonthCursor((d) => subMonths(d, 1))}
           >
             <Icon icon={CaretLeft} size="sm" />
           </button>
-          <Typography variant="bodySmallBold" className="text-slate-900" as="p">
+          <Typography variant="bodySmallBold" className="text-foreground" as="p">
             {format(monthCursor, "MMMM yyyy")}
           </Typography>
           <button
             type="button"
-            className="flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-50"
+            className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
             aria-label="Next month"
             onClick={() => setMonthCursor((d) => addMonths(d, 1))}
           >
@@ -103,7 +103,7 @@ function ConsultationSidebar() {
           {WEEKDAY_LABELS.map((d) => (
             <div
               key={d}
-              className="pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400"
+              className="pb-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
             >
               {d}
             </div>
@@ -126,10 +126,10 @@ function ConsultationSidebar() {
                     }}
                     className={cn(
                       "flex h-9 items-center justify-center rounded-full text-sm font-medium transition-colors",
-                      !inMonth && "text-slate-300",
+                      !inMonth && "text-muted-foreground/60",
                       inMonth &&
                         !isSelected &&
-                        "text-slate-700 hover:bg-slate-50",
+                        "text-foreground hover:bg-muted",
                       isSelected && "bg-primary text-white shadow-sm",
                     )}
                   >
@@ -149,7 +149,7 @@ function ConsultationSidebar() {
         <Typography
           variant="bodySmall"
           color="muted"
-          className="mt-2 text-pretty text-slate-600"
+          className="mt-2 text-pretty text-muted-foreground"
           as="p"
         >
           Mention your floor plan when you meet{" "}
@@ -158,9 +158,9 @@ function ConsultationSidebar() {
         </Typography>
       </div>
 
-      <div className="rounded-2xl bg-cta-dark p-6 text-white shadow-md">
+      <div className="rounded-2xl bg-primary p-6 text-white shadow-md">
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-bold">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-card/10 text-sm font-bold">
             G
           </div>
           <div className="min-w-0">
@@ -177,7 +177,7 @@ function ConsultationSidebar() {
           variant="secondary"
           size="md"
           fullWidth
-          className="mt-5 rounded-xl border-0 bg-white text-cta-dark hover:bg-white/90"
+          className="mt-5 rounded-xl border-0 bg-card text-primary-foreground hover:bg-card/90"
           type="button"
           onClick={() => {
             window.open(
@@ -191,8 +191,8 @@ function ConsultationSidebar() {
         </Button>
       </div>
 
-      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-        <Typography variant="bodySmallBold" className="text-slate-900" as="p">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <Typography variant="bodySmallBold" className="text-foreground" as="p">
           Need help rescheduling?
         </Typography>
         <Typography

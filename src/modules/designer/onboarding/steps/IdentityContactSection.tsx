@@ -17,7 +17,7 @@ export function IdentityContactSection() {
         Identity & Contact
       </Typography>
 
-      <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+      <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3.5">
         <div className="flex items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
             <Icon
@@ -38,20 +38,20 @@ export function IdentityContactSection() {
         </div>
         <button
           type="button"
-          className="cursor-pointer rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-600"
+          className="cursor-pointer rounded-lg bg-success px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
         >
           Verify Now
         </button>
       </div>
 
-      <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+      <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3.5">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-100">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-success/15">
             <Icon
               icon={Envelope}
               size="md"
               color="inherit"
-              className="text-emerald-600"
+              className="text-success"
             />
           </div>
           <div>
@@ -63,12 +63,12 @@ export function IdentityContactSection() {
             </Typography>
           </div>
         </div>
-        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600">
+        <span className="rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
           Verified
         </span>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <div className="mb-2 flex items-center gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-100">
             <Icon
@@ -87,7 +87,7 @@ export function IdentityContactSection() {
             </Typography>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 py-4 transition-colors hover:border-primary/40">
+        <div className="mt-3 flex items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted py-4 transition-colors hover:border-primary/40">
           <button
             type="button"
             className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary"

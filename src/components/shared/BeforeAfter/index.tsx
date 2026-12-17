@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -48,7 +50,7 @@ export default function BeforeAfter({
   return (
     <div
       ref={ref}
-      className="relative w-full h-[420px] md:h-[580px] overflow-hidden rounded-2xl select-none cursor-col-resize bg-muted"
+      className="relative h-[420px] w-full cursor-col-resize select-none overflow-hidden rounded-panel bg-muted md:h-[580px]"
     >
       <img
         src={afterImage}
@@ -66,9 +68,9 @@ export default function BeforeAfter({
         className="absolute inset-y-0 flex flex-col items-center"
         style={{ left: `${pos}%`, transform: "translateX(-50%)" }}
       >
-        <div className="w-px flex-1 bg-white/75" />
+        <div className="w-px flex-1 bg-card/75" />
         <button
-          className="w-12 h-12 rounded-full bg-white shadow-2xl flex items-center justify-center cursor-col-resize hover:scale-110 transition-transform z-10 shrink-0"
+          className="z-10 flex size-12 shrink-0 cursor-col-resize items-center justify-center rounded-full border border-border bg-background text-foreground shadow-lift transition-transform duration-500 ease-decore hover:scale-105"
           onMouseDown={(e) => {
             e.preventDefault();
             setDrag(true);
@@ -83,12 +85,12 @@ export default function BeforeAfter({
             <ChevronRight size={13} className="text-foreground/40" />
           </div>
         </button>
-        <div className="w-px flex-1 bg-white/75" />
+        <div className="w-px flex-1 bg-card/75" />
       </div>
-      <span className="absolute top-5 left-5 px-3 py-1.5 bg-black/45 backdrop-blur-sm text-white text-[9.5px] font-bold tracking-[0.22em] rounded-full">
+      <span className="absolute top-5 left-5 rounded-full border border-primary-foreground/30 bg-overlay px-5 py-[9px] text-[0.6875rem] font-medium tracking-[0.04em] text-primary-foreground uppercase">
         BEFORE
       </span>
-      <span className="absolute top-5 right-5 px-3 py-1.5 bg-black/45 backdrop-blur-sm text-white text-[9.5px] font-bold tracking-[0.22em] rounded-full">
+      <span className="absolute top-5 right-5 rounded-full border border-primary-foreground/30 bg-overlay px-5 py-[9px] text-[0.6875rem] font-medium tracking-[0.04em] text-primary-foreground uppercase">
         AFTER
       </span>
     </div>

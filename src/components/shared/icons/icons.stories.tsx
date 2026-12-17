@@ -32,10 +32,10 @@ function IconGrid({
       {icons.map(({ name, icon: IconComponent }) => (
         <div
           key={name}
-          className="flex flex-col items-center justify-center gap-3 rounded-lg border border-slate-100 bg-white p-4"
+          className="flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card p-4"
         >
-          <IconComponent size={size} className="text-slate-700" />
-          <span className="text-center text-xs font-medium text-slate-500">
+          <IconComponent size={size} className="text-foreground" />
+          <span className="text-center text-xs font-medium text-muted-foreground">
             {name}
           </span>
         </div>
@@ -67,10 +67,10 @@ export const AllIcons: Story = {
   render: () => (
     <div className="flex flex-col gap-12">
       <div>
-        <h2 className="mb-1 text-2xl font-bold text-slate-900">
+        <h2 className="mb-1 text-2xl font-bold text-foreground">
           Iconography System
         </h2>
-        <p className="mb-6 max-w-2xl text-base text-slate-500">
+        <p className="mb-6 max-w-2xl text-base text-muted-foreground">
           A precise, geometric icon set designed specifically for the
           DesignConnect ecosystem. Engineered on a 24px grid to ensure clarity
           and professional consistency across all touchpoints.
@@ -172,12 +172,12 @@ export const Sizes: Story = {
     const sizes = [16, 20, 24, 32, 40, 48] as const;
     return (
       <div className="flex flex-col gap-6">
-        <h3 className="text-lg font-bold text-slate-900">Size Scale</h3>
+        <h3 className="text-lg font-bold text-foreground">Size Scale</h3>
         <div className="flex items-end gap-6">
           {sizes.map((s) => (
             <div key={s} className="flex flex-col items-center gap-2">
-              <SampleIcon size={s} className="text-slate-700" />
-              <span className="text-xs text-slate-400">{s}px</span>
+              <SampleIcon size={s} className="text-foreground" />
+              <span className="text-xs text-muted-foreground">{s}px</span>
             </div>
           ))}
         </div>
@@ -194,19 +194,19 @@ export const ColorTheming: Story = {
   render: () => {
     const sampleIcons = allIcons.slice(0, 6);
     const colors = [
-      { label: "Default", className: "text-slate-700" },
-      { label: "Muted", className: "text-slate-400" },
-      { label: "Primary", className: "text-orange-500" },
-      { label: "Success", className: "text-emerald-600" },
+      { label: "Default", className: "text-foreground" },
+      { label: "Muted", className: "text-muted-foreground" },
+      { label: "Primary", className: "text-primary" },
+      { label: "Success", className: "text-success" },
       { label: "Warning", className: "text-amber-500" },
-      { label: "Destructive", className: "text-red-600" },
+      { label: "Destructive", className: "text-destructive" },
     ];
     return (
       <div className="flex flex-col gap-6">
-        <h3 className="text-lg font-bold text-slate-900">Color Theming</h3>
-        <p className="text-sm text-slate-500">
+        <h3 className="text-lg font-bold text-foreground">Color Theming</h3>
+        <p className="text-sm text-muted-foreground">
           Icons inherit{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
             currentColor
           </code>{" "}
           so they automatically adapt to any text color class.
@@ -214,7 +214,7 @@ export const ColorTheming: Story = {
         <div className="grid grid-cols-6 gap-4">
           {colors.map(({ label, className }) => (
             <div key={label} className="flex flex-col items-center gap-3">
-              <span className="text-xs font-medium text-slate-400">
+              <span className="text-xs font-medium text-muted-foreground">
                 {label}
               </span>
               <div className={`flex gap-2 ${className}`}>
@@ -246,8 +246,8 @@ function Section({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-slate-900">{title}</h3>
-        <span className="rounded bg-slate-100 px-2 py-1 text-xs text-slate-500">
+        <h3 className="text-lg font-bold text-foreground">{title}</h3>
+        <span className="rounded bg-muted px-2 py-1 text-xs text-muted-foreground">
           {count} Icons
         </span>
       </div>

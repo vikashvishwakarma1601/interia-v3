@@ -10,7 +10,7 @@ interface InspirationFeedGridProps {
 function InspirationFeedGrid({ items }: InspirationFeedGridProps) {
   if (items.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-slate-200 bg-white/80 py-16 text-center text-sm text-slate-500">
+      <p className="rounded-2xl border border-dashed border-border bg-card/80 py-16 text-center text-sm text-muted-foreground">
         No projects match this filter yet. Try another category.
       </p>
     );

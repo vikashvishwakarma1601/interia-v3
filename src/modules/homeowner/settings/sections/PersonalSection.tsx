@@ -33,7 +33,7 @@ function PersonalSection({
               src={profileSrc}
               alt="Profile"
               fallback="JT"
-              className="size-24 border-2 border-white shadow-sm"
+              className="size-24 border-2 border-background shadow-sm"
             />
             <input
               ref={fileRef}
@@ -50,7 +50,7 @@ function PersonalSection({
             <Typography
               variant="bodySmallBold"
               color="default"
-              className="text-slate-900"
+              className="text-foreground"
               as="p"
             >
               Profile Photo
@@ -78,7 +78,7 @@ function PersonalSection({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-full border-slate-100 uppercase tracking-wider text-slate-400"
+                className="rounded-full border-border uppercase tracking-wider text-muted-foreground"
                 onClick={() => onProfileSrcChange(undefined)}
               >
                 Remove
@@ -87,7 +87,7 @@ function PersonalSection({
             <Typography
               variant="caption"
               color="muted"
-              className="uppercase tracking-tight text-slate-400"
+              className="uppercase tracking-tight text-muted-foreground"
               as="p"
             >
               JPG, GIF or PNG. Max size 2MB
@@ -137,7 +137,7 @@ function PersonalSection({
                 iconVariant="lucide"
                 size="md"
                 color="inherit"
-                className="text-slate-500"
+                className="text-muted-foreground"
               />
             }
           />

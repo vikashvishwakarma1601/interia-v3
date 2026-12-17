@@ -2,117 +2,76 @@
 
 import * as React from "react";
 
-import { Cube, Palette } from "@phosphor-icons/react";
+import { ArrowsOut } from "@phosphor-icons/react";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import type { DesignerProfilePortfolioItem } from "@/modules/designer/designerProfile/types";
 
 import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Card, CardContent } from "@/components/ui/card";
+import { Typography } from "@/components/ui/typography/typography";
 
 interface DesignerPortfolioProjectCardProps {
   project: DesignerProfilePortfolioItem;
+  onSelect?: () => void;
   className?: string;
 }
 
 function DesignerPortfolioProjectCard({
   project,
+  onSelect,
   className,
 }: DesignerPortfolioProjectCardProps) {
-  return (
-    <article
+  const card = (
+    <Card
       className={cn(
-        "flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm",
+        "h-full gap-3.5 p-3.5 shadow-sm transition-shadow duration-300",
+        onSelect && "group-hover:shadow-md",
         className,
       )}
     >
-      <div className="relative isolate h-72 w-full shrink-0 overflow-hidden">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
         <Image
           src={project.imageUrl}
-          alt=""
+          alt={project.imageAlt ?? project.title}
           fill
           className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <div className="absolute top-3 right-3 z-10 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 backdrop-blur-sm">
-          <Typography
-            variant="caption"
-            color="primary"
-            className="text-center font-semibold uppercase tracking-widest text-primary"
-            as="span"
-          >
-            {project.category}
-          </Typography>
-        </div>
+        {onSelect ? (
+          <span className="absolute right-2.5 bottom-2.5 inline-flex size-8 items-center justify-center rounded-md bg-card/90 text-foreground shadow-sm">
+            <Icon icon={ArrowsOut} size="sm" color="inherit" />
+          </span>
+        ) : null}
       </div>
+      <CardContent className="flex flex-col gap-1 px-1">
+        <Typography as="h3" variant="headline4">
+          {project.title}
+        </Typography>
+        <Typography
+          as="p"
+          variant="bodySmall"
+          color="muted"
+          className="tabular-nums"
+        >
+          {project.summary}
+        </Typography>
+      </CardContent>
+    </Card>
+  );
 
-      <div className="flex flex-col gap-4 p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <Typography
-              variant="subtitle1"
-              color="default"
-              className="font-semibold text-lg leading-7 text-slate-900"
-              as="h3"
-            >
-              {project.title}
-            </Typography>
-            <Typography
-              variant="bodySmall"
-              color="muted"
-              className="mt-0.5 text-slate-500"
-              as="p"
-            >
-              {project.location}
-            </Typography>
-          </div>
-          <Typography
-            variant="bodyBold"
-            color="primary"
-            className="shrink-0 text-base leading-6 text-primary"
-            as="span"
-          >
-            {project.priceLabel}
-          </Typography>
-        </div>
+  if (!onSelect) return card;
 
-        <div className="flex flex-col gap-3">
-          <div className="flex items-start gap-2">
-            <Icon
-              icon={Cube}
-              size="sm"
-              color="inherit"
-              className="mt-0.5 shrink-0 text-slate-500"
-            />
-            <Typography
-              variant="caption"
-              color="muted"
-              className="text-slate-600"
-              as="p"
-            >
-              Materials: {project.materials}
-            </Typography>
-          </div>
-          <div className="flex items-start gap-2">
-            <Icon
-              icon={Palette}
-              size="sm"
-              color="inherit"
-              className="mt-0.5 shrink-0 text-slate-500"
-            />
-            <Typography
-              variant="caption"
-              color="muted"
-              className="text-slate-600"
-              as="p"
-            >
-              Style: {project.style}
-            </Typography>
-          </div>
-        </div>
-      </div>
-    </article>
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Open ${project.title} gallery`}
+      className="group w-full cursor-pointer appearance-none bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      {card}
+    </button>
   );
 }
 

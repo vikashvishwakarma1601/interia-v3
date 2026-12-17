@@ -52,13 +52,13 @@ export default function ForgotPassword() {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="flex cursor-pointer items-center justify-center gap-2 py-2 text-sm font-medium text-slate-500 transition-colors hover:text-slate-700"
+            className="flex cursor-pointer items-center justify-center gap-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <Icon
               icon={ArrowLeft}
               size="sm"
               color="inherit"
-              className="text-slate-500"
+              className="text-muted-foreground"
             />
             Back to log in
           </button>

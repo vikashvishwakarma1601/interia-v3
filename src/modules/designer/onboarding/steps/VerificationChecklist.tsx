@@ -12,7 +12,7 @@ export function VerificationChecklist() {
         </Typography>
         <button
           type="button"
-          className="cursor-pointer text-xs font-semibold text-emerald-600 hover:underline"
+          className="cursor-pointer text-xs font-semibold text-success hover:underline"
         >
           Edit & Download
         </button>

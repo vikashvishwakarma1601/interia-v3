@@ -55,7 +55,7 @@ function BudgetEstimatorQuestions({
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col bg-background">
       <BudgetEstimatorAppHeader
         mode="questions"
         draftLabel={DRAFT_SAVED_LABEL}

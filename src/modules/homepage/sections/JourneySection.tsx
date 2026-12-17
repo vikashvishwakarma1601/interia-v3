@@ -1,24 +1,9 @@
 import {
-  ChatCircle,
-  ClipboardText,
-  PaperPlaneTilt,
-  ShieldCheck,
-} from "@phosphor-icons/react";
-
-import {
   HOMEPAGE_JOURNEY,
   HOMEPAGE_SECTION_IDS,
 } from "@/modules/homepage/data/HomepageConstants";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
-
-const STEP_ICONS = [
-  ClipboardText,
-  PaperPlaneTilt,
-  ChatCircle,
-  ShieldCheck,
-] as const;
+import { Reveal } from "@/components/shared/motion/Reveal";
 
 function JourneySection() {
   const { title, subtitle, steps } = HOMEPAGE_JOURNEY;
@@ -26,64 +11,37 @@ function JourneySection() {
   return (
     <section
       id={HOMEPAGE_SECTION_IDS.journey}
-      className="scroll-mt-28 px-6 py-24 lg:px-12"
+      className="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <Typography
-            as="h2"
-            variant="headline1"
-            className="text-balance text-4xl font-bold tracking-tight text-atelier-ink lg:text-5xl"
-          >
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-16">
+        <Reveal className="max-w-3xl">
+          <h2 className="font-display text-[2.5rem] leading-[0.95] font-normal tracking-[-0.02em] md:text-[3.5rem] lg:text-[4.5rem]">
             {title}
-          </Typography>
-          <Typography
-            as="p"
-            variant="subtitle1"
-            className="mt-4 text-atelier-body"
-          >
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-[1.6] text-muted-foreground">
             {subtitle}
-          </Typography>
-        </div>
+          </p>
+        </Reveal>
 
-        <div className="relative grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <div
-            className="pointer-events-none absolute left-0 right-0 top-10 hidden h-px bg-atelier-border lg:block"
-            aria-hidden
-          />
-          {steps.map((step, i) => {
-            const Ico = STEP_ICONS[i] ?? ClipboardText;
-            return (
-              <div
-                key={step.id}
-                className="relative flex flex-col items-center text-center"
-              >
-                <div className="relative z-10 mb-6 flex size-16 items-center justify-center rounded-full bg-atelier-surface shadow-lg ring-4 ring-atelier-warm">
-                  <Icon
-                    icon={Ico}
-                    size="lg"
-                    color="primary"
-                    className="text-atelier-accent"
-                  />
+        <ol>
+          {steps.map((step, index) => (
+            <Reveal key={step.id} delayMs={index * 70}>
+              <li className="grid grid-cols-[auto_1fr] items-start gap-6 border-t border-border py-8 md:grid-cols-[4.5rem_1fr] md:gap-10">
+                <span className="font-display flex size-12 items-center justify-center rounded-full border border-border text-[1.125rem] tracking-[-0.02em]">
+                  {step.id.padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="font-sans text-[1.5rem] leading-none font-semibold tracking-[-0.02em] md:text-[1.75rem]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 max-w-2xl text-base leading-[1.6] text-muted-foreground">
+                    {step.body}
+                  </p>
                 </div>
-                <Typography
-                  as="h3"
-                  variant="headline4"
-                  className="mb-3 font-semibold text-atelier-ink"
-                >
-                  {step.title}
-                </Typography>
-                <Typography
-                  as="p"
-                  variant="bodySmall"
-                  className="max-w-xs text-atelier-body"
-                >
-                  {step.body}
-                </Typography>
-              </div>
-            );
-          })}
-        </div>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

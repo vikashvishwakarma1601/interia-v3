@@ -22,7 +22,7 @@ function HomepageAudiencePillToggle({
       role="group"
       aria-label="Audience"
       className={cn(
-        "inline-flex rounded-full border border-atelier-border bg-atelier-surface p-1",
+        "inline-flex rounded-full border border-border bg-muted p-1",
         className,
       )}
     >
@@ -39,10 +39,10 @@ function HomepageAudiencePillToggle({
             type="button"
             onClick={() => onChange(opt.id)}
             className={cn(
-              "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors",
+              "min-h-9 rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.04em] transition-colors duration-500 ease-decore",
               selected
-                ? "bg-atelier-accent text-white shadow-sm"
-                : "text-atelier-body hover:text-atelier-ink",
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {opt.label}

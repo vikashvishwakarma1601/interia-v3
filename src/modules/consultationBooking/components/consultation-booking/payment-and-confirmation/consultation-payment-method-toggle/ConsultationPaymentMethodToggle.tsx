@@ -31,7 +31,7 @@ function ConsultationPaymentMethodToggle({
       <Typography
         variant="headline4"
         color="default"
-        className="text-cta-dark"
+        className="text-foreground"
         as="h3"
       >
         Payment method
@@ -54,7 +54,7 @@ function ConsultationPaymentMethodToggle({
           <span
             className={cn(
               "flex size-5 shrink-0 items-center justify-center rounded-full border-2",
-              value === "card" ? "border-primary" : "border-slate-300",
+              value === "card" ? "border-primary" : "border-border",
             )}
             aria-hidden
           >
@@ -70,7 +70,7 @@ function ConsultationPaymentMethodToggle({
           />
           <Typography
             variant="bodySmallBold"
-            className="text-cta-dark"
+            className="text-foreground"
             as="span"
           >
             Credit card
@@ -93,7 +93,7 @@ function ConsultationPaymentMethodToggle({
           <span
             className={cn(
               "flex size-5 shrink-0 items-center justify-center rounded-full border-2",
-              value === "wallet" ? "border-primary" : "border-slate-300",
+              value === "wallet" ? "border-primary" : "border-border",
             )}
             aria-hidden
           >
@@ -109,7 +109,7 @@ function ConsultationPaymentMethodToggle({
           />
           <Typography
             variant="bodySmallBold"
-            className="text-cta-dark"
+            className="text-foreground"
             as="span"
           >
             Digital wallet

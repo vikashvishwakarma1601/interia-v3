@@ -46,7 +46,7 @@ function SavedInspirationsGalleryCard({
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-white shadow-md",
+        "flex flex-col overflow-hidden rounded-xl bg-card shadow-md",
         className,
       )}
     >
@@ -64,7 +64,7 @@ function SavedInspirationsGalleryCard({
             priority={false}
           />
           <div
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-80"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/20 to-transparent opacity-80"
             aria-hidden
           />
           <div className="absolute bottom-5 left-6 right-16 space-y-2">
@@ -79,7 +79,7 @@ function SavedInspirationsGalleryCard({
                 </Typography>
               </span>
               {secondaryTag ? (
-                <span className="rounded-full bg-white/20 px-2.5 py-0.5 backdrop-blur-sm">
+                <span className="rounded-full bg-card/20 px-2.5 py-0.5 backdrop-blur-sm">
                   <Typography
                     variant="caption"
                     className="text-xs font-bold uppercase tracking-wide text-white"
@@ -102,7 +102,7 @@ function SavedInspirationsGalleryCard({
 
         <button
           type="button"
-          className="absolute right-5 top-5 z-10 flex size-10 items-center justify-center rounded-full bg-white/10 text-white shadow-md backdrop-blur-md transition-colors hover:bg-white/20"
+          className="absolute right-5 top-5 z-10 flex size-10 items-center justify-center rounded-full bg-card/10 text-white shadow-md backdrop-blur-md transition-colors hover:bg-card/20"
           aria-label="Saved"
         >
           <Icon
@@ -115,18 +115,18 @@ function SavedInspirationsGalleryCard({
       </div>
 
       <div className="flex flex-col gap-3.5 p-6">
-        <div className="flex items-start justify-between gap-4 border-y border-slate-50 py-4">
+        <div className="flex items-start justify-between gap-4 border-y border-border py-4">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Room
             </p>
-            <p className="text-xs font-bold text-slate-700">{roomLabel}</p>
+            <p className="text-xs font-bold text-foreground">{roomLabel}</p>
           </div>
           <div className="min-w-0 text-right">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Designer
             </p>
-            <p className="truncate text-xs font-bold text-slate-700">
+            <p className="truncate text-xs font-bold text-foreground">
               {designerName}
             </p>
           </div>
@@ -150,14 +150,14 @@ function SavedInspirationsGalleryCard({
             variant="ghost"
             size="sm"
             type="button"
-            className="rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700 hover:bg-slate-100"
+            className="rounded-lg border border-border bg-muted text-xs text-foreground hover:bg-muted"
             onClick={share}
           >
             <Icon
               icon={Share2}
               iconVariant="lucide"
               size="sm"
-              className="text-slate-600"
+              className="text-muted-foreground"
             />
             Share
           </Button>

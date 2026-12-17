@@ -37,13 +37,13 @@ function NotificationsSection() {
         {ROWS.map((row) => (
           <div
             key={row.id}
-            className="flex items-center justify-between gap-4 border-b border-slate-50 py-2 last:border-b-0"
+            className="flex items-center justify-between gap-4 border-b border-border py-2 last:border-b-0"
           >
             <div className="min-w-0 flex-1">
               <Typography
                 variant="bodySmallBold"
                 color="default"
-                className="text-slate-900"
+                className="text-foreground"
                 as="p"
               >
                 {row.title}
@@ -51,7 +51,7 @@ function NotificationsSection() {
               <Typography
                 variant="caption"
                 color="muted"
-                className="text-slate-500"
+                className="text-muted-foreground"
                 as="p"
               >
                 {row.description}

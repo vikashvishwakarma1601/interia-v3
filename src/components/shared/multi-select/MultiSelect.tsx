@@ -90,7 +90,7 @@ function MultiSelect({
       {label && (
         <label
           htmlFor={id}
-          className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-[#59413a]"
+          className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-muted-foreground"
         >
           {label}
         </label>
@@ -100,9 +100,9 @@ function MultiSelect({
         <div
           className={cn(
             "flex min-h-14 flex-wrap items-center gap-2 rounded-lg",
-            "border-2 border-transparent bg-[#f1eeee] px-2.5 py-3",
+            "border-2 border-transparent bg-input px-2.5 py-3",
             "transition-all duration-200",
-            "focus-within:border-primary focus-within:bg-white",
+            "focus-within:border-primary focus-within:bg-card",
             disabled && "pointer-events-none opacity-40",
           )}
           onClick={() => inputRef.current?.focus()}
@@ -112,8 +112,8 @@ function MultiSelect({
               key={option.value}
               className={cn(
                 "inline-flex items-center gap-2 rounded-full",
-                "border border-[#e2e8f0] bg-white px-3.5 py-[7px]",
-                "text-xs font-bold text-[#221510]",
+                "border border-border bg-card px-3.5 py-[7px]",
+                "text-xs font-bold text-foreground",
                 "shadow-sm",
               )}
             >
@@ -124,7 +124,7 @@ function MultiSelect({
                   e.stopPropagation();
                   handleRemove(option.value);
                 }}
-                className="text-[#59413a]/60 transition-colors hover:text-[#221510]"
+                className="text-muted-foreground/60 transition-colors hover:text-foreground"
                 aria-label={`Remove ${option.label}`}
               >
                 <X className="size-2" weight="bold" />
@@ -149,7 +149,7 @@ function MultiSelect({
             disabled={disabled}
             className={cn(
               "min-w-[120px] flex-1 bg-transparent px-3 py-1.5",
-              "text-sm text-[#221510] placeholder:text-[#6b7280]",
+              "text-sm text-foreground placeholder:text-muted-foreground",
               "outline-none",
             )}
           />
@@ -159,8 +159,8 @@ function MultiSelect({
           <div
             className={cn(
               "absolute left-0 right-0 top-full z-50 mt-1",
-              "max-h-48 overflow-y-auto rounded-xl border border-[#e2e8f0] bg-white",
-              "shadow-[0px_10px_40px_-10px_rgba(238,95,47,0.15)]",
+              "max-h-48 overflow-y-auto rounded-xl border border-border bg-card",
+              "shadow-lift",
             )}
           >
             {availableOptions.map((option) => (
@@ -171,9 +171,9 @@ function MultiSelect({
                 onClick={() => handleSelect(option.value)}
                 className={cn(
                   "flex w-full items-center px-4 py-3",
-                  "text-left text-sm text-[#221510]",
+                  "text-left text-sm text-foreground",
                   "outline-none transition-colors duration-100",
-                  "hover:bg-[rgba(238,95,47,0.05)]",
+                  "hover:bg-primary/5",
                 )}
               >
                 {option.label}

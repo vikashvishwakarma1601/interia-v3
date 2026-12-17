@@ -26,7 +26,7 @@ function DesignerFilterSectionLabel({
       <Typography
         variant="overline"
         color="primary"
-        className="text-contact-body"
+        className="text-muted-foreground"
         as="span"
       >
         {children}

@@ -36,7 +36,7 @@ export default function InspirationFeed() {
   const viewing = filtered.length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col bg-background">
       <Navbar activeLink="/inspiration" />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-6 py-8 sm:px-10 lg:px-20">

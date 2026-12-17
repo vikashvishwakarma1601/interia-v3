@@ -23,8 +23,8 @@ function Settings() {
 
   const h = HOMEOWNER_HUB_HEADER.settings;
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
-      <div className="shrink-0 border-b border-slate-100 bg-canvas px-6 py-4 lg:px-10">
+    <div className="flex min-h-0 flex-1 flex-col bg-background">
+      <div className="shrink-0 border-b border-border bg-background px-6 py-4 lg:px-10">
         <div className="mx-auto max-w-5xl">
           <HomeownerPageHeader eyebrow={h.eyebrow} title={h.title} />
         </div>
@@ -48,7 +48,7 @@ function Settings() {
           <NotificationsSection />
         </form>
       </div>
-      <div className="flex justify-end px-6 py-4 bg-white">
+      <div className="flex justify-end px-6 py-4 bg-card">
         <Button
           type="button"
           variant="primary"

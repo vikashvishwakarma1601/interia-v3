@@ -1,4 +1,13 @@
 {
+  "name":"interia", 
+  "version": "1.0.0",
+  "description": "Interia is a platform for finding your perfect match of interior desginers and architects",
+  "author": "Interia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/interia/interia.git"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",

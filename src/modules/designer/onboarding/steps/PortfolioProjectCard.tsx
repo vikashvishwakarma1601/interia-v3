@@ -29,7 +29,7 @@ export function PortfolioProjectCard({
   onRemove,
 }: PortfolioProjectCardProps) {
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5">
+    <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">
       <div className="flex items-center justify-between">
         <Typography variant="bodySmallBold" color="default">
           Project {index + 1}
@@ -38,7 +38,7 @@ export function PortfolioProjectCard({
           <button
             type="button"
             onClick={onRemove}
-            className="cursor-pointer text-slate-400 hover:text-red-500"
+            className="cursor-pointer text-muted-foreground hover:text-red-500"
           >
             <Icon icon={Trash} size="md" color="inherit" />
           </button>

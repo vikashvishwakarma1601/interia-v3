@@ -7,7 +7,7 @@ export const HOMEPAGE_FOOTER = {
       title: "Homeowners",
       links: [
         { label: "How it Works", href: "/how-it-works" },
-        { label: "Inspiration Gallery", href: "/inspiration" },
+        { label: "View all services", href: "/services" },
         { label: "Cost Guides", href: "/budget-estimator" },
         { label: "Customer Stories", href: "/how-it-works" },
       ],

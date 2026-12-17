@@ -32,7 +32,7 @@ function PasswordRequirementItem({ label, met }: PasswordRequirement) {
         icon={met ? Check : X}
         size="xs"
         color="inherit"
-        className={cn(met ? "text-emerald-500" : "text-slate-300")}
+        className={cn(met ? "text-success" : "text-muted-foreground/60")}
       />
       <Typography variant="caption" color={met ? "success" : "muted"}>
         {label}
@@ -88,7 +88,7 @@ function SetNewPasswordPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="cursor-pointer text-slate-400 hover:text-slate-600"
+                    className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
@@ -117,7 +117,7 @@ function SetNewPasswordPage() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((v) => !v)}
-                    className="cursor-pointer text-slate-400 hover:text-slate-600"
+                    className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
                     aria-label={
                       showConfirmPassword ? "Hide password" : "Show password"
                     }
@@ -134,7 +134,7 @@ function SetNewPasswordPage() {
           </div>
 
           {password.length > 0 && (
-            <div className="flex flex-col gap-2 rounded-lg bg-slate-50 p-3">
+            <div className="flex flex-col gap-2 rounded-lg bg-muted p-3">
               <Typography
                 variant="caption"
                 color="muted"

@@ -20,7 +20,7 @@ function DesignerProfileSlimFooter({
   return (
     <footer
       className={cn(
-        "border-t border-primary/10 bg-white px-6 py-10 lg:px-20",
+        "border-t border-primary/10 bg-card px-6 py-10 lg:px-20",
         className,
       )}
     >
@@ -30,7 +30,7 @@ function DesignerProfileSlimFooter({
           <Typography
             variant="bodyBold"
             color="default"
-            className="font-bold text-slate-900"
+            className="font-bold text-foreground"
             as="span"
           >
             Interia
@@ -39,19 +39,19 @@ function DesignerProfileSlimFooter({
         <nav className="flex flex-wrap gap-6 opacity-60" aria-label="Legal">
           <Link
             href="/privacy"
-            className="text-sm text-slate-900 transition-colors hover:text-primary"
+            className="text-sm text-foreground transition-colors hover:text-primary"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms"
-            className="text-sm text-slate-900 transition-colors hover:text-primary"
+            className="text-sm text-foreground transition-colors hover:text-primary"
           >
             Terms of Service
           </Link>
           <Link
             href="/how-it-works"
-            className="text-sm text-slate-900 transition-colors hover:text-primary"
+            className="text-sm text-foreground transition-colors hover:text-primary"
           >
             Support
           </Link>
@@ -67,7 +67,7 @@ function DesignerProfileSlimFooter({
               icon={InstagramLogo}
               size="md"
               color="inherit"
-              className="text-slate-900"
+              className="text-foreground"
             />
           </a>
           <a
@@ -80,7 +80,7 @@ function DesignerProfileSlimFooter({
               icon={LinkedinLogo}
               size="md"
               color="inherit"
-              className="text-slate-900"
+              className="text-foreground"
             />
           </a>
         </div>

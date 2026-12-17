@@ -35,7 +35,7 @@ function BudgetDesignerPreviewGrid({
       <Typography
         variant="headline2"
         color="default"
-        className="mb-8 text-center font-bold text-slate-900"
+        className="mb-8 text-center font-bold text-foreground"
         as="h2"
       >
         {heading}
@@ -44,7 +44,7 @@ function BudgetDesignerPreviewGrid({
         {designers.map((d) => (
           <article
             key={d.id}
-            className="flex gap-4 rounded-xl border border-primary/10 bg-white p-4 shadow-sm"
+            className="flex gap-4 rounded-xl border border-primary/10 bg-card p-4 shadow-sm"
           >
             <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-primary/20">
               <Image
@@ -59,7 +59,7 @@ function BudgetDesignerPreviewGrid({
               <Typography
                 variant="headline4"
                 color="default"
-                className="text-slate-900"
+                className="text-foreground"
                 as="h3"
               >
                 {d.name}
@@ -67,7 +67,7 @@ function BudgetDesignerPreviewGrid({
               <Typography
                 variant="bodySmall"
                 color="muted"
-                className="text-slate-500"
+                className="text-muted-foreground"
                 as="p"
               >
                 {d.title}
@@ -77,7 +77,7 @@ function BudgetDesignerPreviewGrid({
                 <Typography
                   variant="caption"
                   color="muted"
-                  className="font-bold text-slate-600"
+                  className="font-bold text-muted-foreground"
                   as="span"
                 >
                   {d.rating.toFixed(1)} ({d.reviewCount} reviews)

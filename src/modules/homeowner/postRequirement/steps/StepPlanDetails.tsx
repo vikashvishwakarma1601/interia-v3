@@ -26,9 +26,9 @@ const MAP_IMAGE =
 function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <div className="flex items-center gap-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffdbd0]">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent">
             <Icon
               icon={MapPin}
               size="md"
@@ -38,7 +38,7 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
           </div>
           <Typography
             variant="headline3"
-            className="text-balance text-slate-900"
+            className="text-balance text-foreground"
             as="h2"
           >
             Where is the project located?
@@ -46,19 +46,19 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
         </div>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Project City or Neighborhood
             </label>
             <Input
               value={form.location}
               onChange={(e) => onChange({ location: e.target.value })}
               placeholder="e.g. West Village, New York"
-              className="rounded-xl border-0 bg-[#f1eeee] px-4 py-4 text-base"
+              className="rounded-xl border-0 bg-input px-4 py-4 text-base"
             />
             <Typography
               variant="bodySmall"
               color="muted"
-              className="text-pretty text-slate-500"
+              className="text-pretty text-muted-foreground"
               as="p"
             >
               Knowing the location helps us match you with local designers
@@ -83,7 +83,7 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
               aria-hidden
             />
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="rounded-full bg-white/90 p-4 shadow-lg">
+              <div className="rounded-full bg-card/90 p-4 shadow-lg">
                 <Icon
                   icon={MapPin}
                   size="lg"
@@ -96,9 +96,9 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
         </div>
       </section>
 
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <div className="flex items-center gap-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffdbd0]">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent">
             <Icon
               icon={Coins}
               size="md"
@@ -108,7 +108,7 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
           </div>
           <Typography
             variant="headline3"
-            className="text-balance text-slate-900"
+            className="text-balance text-foreground"
             as="h2"
           >
             What is your estimated investment?
@@ -126,13 +126,13 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
                   "flex flex-col items-center gap-1 rounded-xl border-2 p-6 text-center shadow-sm transition-colors",
                   selected
                     ? "border-primary bg-[rgba(255,219,208,0.05)]"
-                    : "border-transparent bg-white ring-1 ring-black/5",
+                    : "border-transparent bg-card ring-1 ring-black/5",
                 )}
               >
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                   {opt.tierLabel}
                 </span>
-                <span className="text-lg font-bold text-slate-900">
+                <span className="text-lg font-bold text-foreground">
                   {opt.rangeLabel}
                 </span>
               </button>
@@ -141,9 +141,9 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
         </div>
       </section>
 
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <div className="flex items-center gap-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffdbd0]">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent">
             <Icon
               icon={Clock}
               size="md"
@@ -153,14 +153,14 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
           </div>
           <Typography
             variant="headline3"
-            className="text-balance text-slate-900"
+            className="text-balance text-foreground"
             as="h2"
           >
             Anticipated timeline for completion?
           </Typography>
         </div>
         <div className="mt-8 max-w-md">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             Desired Project Duration
           </label>
           <div className="mt-2">
@@ -172,13 +172,13 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
               value={form.timelineId ?? undefined}
               onValueChange={(id) => onChange({ timelineId: id })}
               placeholder="Select duration"
-              triggerClassName="h-14 rounded-xl border-0 bg-[#f1eeee] px-4 text-base"
+              triggerClassName="h-14 rounded-xl border-0 bg-input px-4 text-base"
             />
           </div>
           <Typography
             variant="bodySmall"
             color="muted"
-            className="mt-4 text-pretty text-slate-500"
+            className="mt-4 text-pretty text-muted-foreground"
             as="p"
           >
             Timelines are estimates only. Your designer will provide a formal

@@ -36,7 +36,7 @@ function ConsultationOrderSummary({
       <Typography
         variant="headline4"
         color="default"
-        className="text-cta-dark"
+        className="text-foreground"
         as="h2"
       >
         {title}
@@ -53,7 +53,7 @@ function ConsultationOrderSummary({
             </Typography>
             <Typography
               variant="bodySmallBold"
-              className="tabular-nums text-cta-dark"
+              className="tabular-nums text-foreground"
               as="span"
             >
               {line.amountLabel}
@@ -66,7 +66,7 @@ function ConsultationOrderSummary({
         <Typography
           variant="subtitle2"
           color="default"
-          className="font-semibold text-cta-dark"
+          className="font-semibold text-foreground"
           as="span"
         >
           {totalLabel}

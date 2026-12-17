@@ -13,7 +13,6 @@ import { Typography } from "@/components/ui";
 
 interface DesignProfileTabPanelsProps {
   view: DesignerProfileViewModel;
-  portfolioLinkHref: string;
 }
 
 function AboutTabIntro({ view }: { view: DesignerProfileViewModel }) {
@@ -22,7 +21,7 @@ function AboutTabIntro({ view }: { view: DesignerProfileViewModel }) {
       <Typography
         variant="headline2"
         color="default"
-        className="text-2xl font-bold leading-8 text-slate-900"
+        className="text-2xl font-bold leading-8 text-foreground"
         as="h2"
       >
         About the Designer
@@ -33,7 +32,7 @@ function AboutTabIntro({ view }: { view: DesignerProfileViewModel }) {
             key={i}
             variant="body"
             color="muted"
-            className="text-base leading-relaxed text-slate-600"
+            className="text-base leading-relaxed text-muted-foreground"
             as="p"
           >
             {para}
@@ -54,10 +53,7 @@ function AboutTabIntro({ view }: { view: DesignerProfileViewModel }) {
   );
 }
 
-function DesignProfileTabPanels({
-  view,
-  portfolioLinkHref,
-}: DesignProfileTabPanelsProps) {
+function DesignProfileTabPanels({ view }: DesignProfileTabPanelsProps) {
   const firstReview = view.reviews[0];
 
   return (
@@ -65,16 +61,13 @@ function DesignProfileTabPanels({
       <RadixTabs.Content value="about" className="outline-none">
         <div className="flex flex-col gap-12">
           <AboutTabIntro view={view} />
-          <DesignerPortfolioFeaturedGrid
-            items={view.portfolioItems}
-            viewAllHref={portfolioLinkHref}
-          />
+          <DesignerPortfolioFeaturedGrid items={view.portfolioItems} />
           {firstReview ? (
             <section className="flex flex-col gap-6">
               <Typography
                 variant="headline2"
                 color="default"
-                className="text-2xl font-bold leading-8 text-slate-900"
+                className="text-2xl font-bold leading-8 text-foreground"
                 as="h2"
               >
                 Client Reviews
@@ -93,10 +86,7 @@ function DesignProfileTabPanels({
       </RadixTabs.Content>
 
       <RadixTabs.Content value="portfolio" className="mt-0 outline-none">
-        <DesignerPortfolioFeaturedGrid
-          items={view.portfolioItems}
-          viewAllHref={portfolioLinkHref}
-        />
+        <DesignerPortfolioFeaturedGrid items={view.portfolioItems} />
       </RadixTabs.Content>
 
       <RadixTabs.Content value="reviews" className="outline-none">

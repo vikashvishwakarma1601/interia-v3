@@ -21,7 +21,7 @@ function BudgetQuestionFooterActions({
   className,
 }: BudgetQuestionFooterActionsProps) {
   return (
-    <div className={cn("border-t border-slate-200 pt-4", className)}>
+    <div className={cn("border-t border-border pt-4", className)}>
       <div className="flex flex-col gap-6 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Button
           type="button"
@@ -38,7 +38,7 @@ function BudgetQuestionFooterActions({
             <Typography
               variant="caption"
               color="muted"
-              className="text-slate-400"
+              className="text-muted-foreground"
               as="p"
             >
               {hint}

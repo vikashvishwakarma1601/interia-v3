@@ -25,7 +25,7 @@ function InspirationLoadMore({
         type="button"
         variant="outline"
         size="lg"
-        className="h-auto border-2 px-12 py-4 text-base shadow-[0px_20px_25px_-5px_rgba(238,95,47,0.05),0px_8px_10px_-6px_rgba(238,95,47,0.05)]"
+        className="h-auto border-2 px-12 py-4 text-base shadow-soft"
         onClick={onLoadMore}
       >
         {label}
@@ -33,7 +33,7 @@ function InspirationLoadMore({
       <Typography
         variant="bodySmall"
         color="muted"
-        className="text-slate-400"
+        className="text-muted-foreground"
         as="p"
       >
         {summary}

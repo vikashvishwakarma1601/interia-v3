@@ -12,7 +12,7 @@ const meta = {
     description:
       "Update your contact details and location to receive accurate project matches.",
     children: (
-      <div className="rounded-lg border border-slate-100 bg-white p-6 text-sm text-slate-600 shadow-sm">
+      <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground shadow-sm">
         Form fields go here.
       </div>
     ),

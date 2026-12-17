@@ -16,7 +16,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="mx-auto max-w-md bg-canvas p-6">
+      <div className="mx-auto max-w-md bg-background p-6">
         <Story />
       </div>
     ),

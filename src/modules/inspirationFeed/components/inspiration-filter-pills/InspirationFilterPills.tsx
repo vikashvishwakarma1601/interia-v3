@@ -59,7 +59,7 @@ function InspirationFilterPills({
               "inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-0 text-sm font-semibold transition-colors",
               isActive
                 ? "relative bg-primary text-white shadow-lg"
-                : "border border-slate-200 bg-white text-slate-900 hover:border-slate-300 shadow-sm",
+                : "border border-border bg-card text-foreground hover:border-border shadow-sm",
             )}
           >
             <span className="whitespace-nowrap">{pill.label}</span>
@@ -68,7 +68,7 @@ function InspirationFilterPills({
                 icon={CaretDown}
                 size="sm"
                 color="inherit"
-                className={cn(isActive ? "text-white" : "text-slate-900")}
+                className={cn(isActive ? "text-white" : "text-foreground")}
                 aria-hidden
               />
             ) : null}

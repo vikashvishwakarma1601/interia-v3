@@ -17,7 +17,7 @@ function ConsultationBookingSecureNote({
   className,
 }: ConsultationBookingSecureNoteProps) {
   return (
-    <div className={cn("flex items-center gap-2 text-slate-600", className)}>
+    <div className={cn("flex items-center gap-2 text-muted-foreground", className)}>
       <Icon
         icon={Lock}
         size="sm"

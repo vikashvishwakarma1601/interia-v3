@@ -8,14 +8,14 @@ import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
   cn(
-    "flex w-full bg-[#f1eeee] text-[#221510]",
-    "rounded-lg",
-    "font-normal font-[family-name:var(--font-manrope)]",
-    "transition-all duration-200 ease-in-out",
-    "placeholder:text-[#59413a]/40",
+    "flex w-full border border-transparent bg-input text-foreground",
+    "rounded-full shadow-soft",
+    "font-sans font-normal",
+    "transition-[background-color,border-color,box-shadow] duration-500 ease-decore",
+    "placeholder:text-muted-foreground/70",
     "outline-none",
-    "hover:bg-[#ebe7e6] hover:shadow-[0px_0px_0px_1px_rgba(238,95,47,0.2)]",
-    "focus:border-2 focus:border-primary focus:bg-white focus:shadow-none",
+    "hover:border-border",
+    "focus:border-foreground focus:bg-card focus:shadow-none",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40",
   ),
   {
@@ -27,10 +27,9 @@ const inputVariants = cva(
       },
       isInvalid: {
         true: cn(
-          "border-2 border-[#ba1a1a] bg-[rgba(255,218,214,0.2)] text-[#ba1a1a]",
-          "placeholder:text-[#ba1a1a]/40",
-          "focus:border-[#ba1a1a] focus:bg-[rgba(255,218,214,0.2)]",
-          "px-[14px]",
+          "border border-destructive bg-destructive/10 text-destructive",
+          "placeholder:text-destructive/50",
+          "focus:border-destructive focus:bg-destructive/10",
         ),
       },
     },
@@ -81,7 +80,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-[#59413a]"
+            className="px-1 text-[0.6875rem] font-medium uppercase tracking-[0.04em] text-muted-foreground"
           >
             {label}
           </label>
@@ -92,7 +91,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <div
               className={cn(
                 "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2",
-                "text-[#59413a] [&_svg]:size-5",
+                "text-muted-foreground [&_svg]:size-5",
               )}
             >
               {leftElement}
@@ -105,9 +104,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={hasError || undefined}
             aria-describedby={describedBy || undefined}
             className={cn(
-              inputVariants({ inputSize, isInvalid: hasError, className }),
+              inputVariants({ inputSize, isInvalid: hasError }),
               leftElement && "pl-12 focus:pl-[46px]",
               rightElement && "pr-12 focus:pr-[46px]",
+              className,
             )}
             {...props}
           />
@@ -116,7 +116,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <div
               className={cn(
                 "absolute right-4 top-1/2 -translate-y-1/2",
-                "text-[#59413a] [&_svg]:size-5",
+                "text-muted-foreground [&_svg]:size-5",
               )}
             >
               {rightElement}
@@ -127,7 +127,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {error && (
           <div
             id={`${inputId}-error`}
-            className="flex items-center gap-1 px-1"
+            className="flex items-center gap-1 px-1 text-destructive"
             role="alert"
           >
             <svg
@@ -139,15 +139,15 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             >
               <path
                 d="M6 1C3.24 1 1 3.24 1 6C1 8.76 3.24 11 6 11C8.76 11 11 8.76 11 6C11 3.24 8.76 1 6 1ZM6.5 8.5H5.5V7.5H6.5V8.5ZM6.5 6.5H5.5V3.5H6.5V6.5Z"
-                fill="#BA1A1A"
+                fill="currentColor"
               />
             </svg>
-            <p className="text-[10px] font-medium text-[#ba1a1a]">{error}</p>
+            <p className="text-[0.6875rem] font-medium">{error}</p>
           </div>
         )}
 
         {!error && hint && (
-          <p className="px-1 text-xs text-[#59413a]/60">{hint}</p>
+          <p className="px-1 text-xs text-muted-foreground">{hint}</p>
         )}
       </div>
     );

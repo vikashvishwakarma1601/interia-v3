@@ -26,7 +26,7 @@ function BudgetAllocationBar({
   return (
     <section
       className={cn(
-        "flex flex-col gap-6 rounded-xl border border-primary/10 bg-white px-8 pb-8 pt-12 shadow-sm",
+        "flex flex-col gap-6 rounded-xl border border-primary/10 bg-card px-8 pb-8 pt-12 shadow-sm",
         className,
       )}
     >
@@ -35,12 +35,12 @@ function BudgetAllocationBar({
           icon={ChartPie}
           size="md"
           color="default"
-          className="text-slate-900"
+          className="text-foreground"
         />
         <Typography
           variant="headline4"
           color="default"
-          className=" text-slate-900"
+          className=" text-foreground"
           as="h3"
         >
           {title}
@@ -68,7 +68,7 @@ function BudgetAllocationBar({
             <Typography
               variant="bodySmallMedium"
               color="default"
-              className="text-slate-900"
+              className="text-foreground"
               as="span"
             >
               {slice.label}

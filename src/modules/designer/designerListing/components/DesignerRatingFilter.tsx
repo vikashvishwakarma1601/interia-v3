@@ -30,7 +30,7 @@ function DesignerRatingFilter({
           type="button"
           className={cn(
             "flex items-center gap-1 rounded-lg px-2 py-1.5 text-left transition-colors",
-            optionValue === value ? "bg-primary/10" : "hover:bg-canvas",
+            optionValue === value ? "bg-primary/10" : "hover:bg-background",
           )}
           onClick={() => onChange(optionValue)}
         >
@@ -47,7 +47,7 @@ function DesignerRatingFilter({
           <Typography
             variant="caption"
             color="muted"
-            className="pl-2 font-bold text-contact-body"
+            className="pl-2 font-bold text-muted-foreground"
             as="span"
           >
             {optionValue.toFixed(1)}+

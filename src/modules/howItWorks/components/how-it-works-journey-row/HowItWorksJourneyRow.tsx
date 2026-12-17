@@ -87,7 +87,7 @@ function HowItWorksJourneyRow({
       <Typography
         as="h2"
         variant="headline2"
-        className="text-balance font-extralight text-slate-900 md:text-4xl md:leading-10"
+        className="text-balance font-normal text-foreground md:text-4xl md:leading-10"
       >
         {title}
       </Typography>
@@ -95,7 +95,7 @@ function HowItWorksJourneyRow({
         as="p"
         variant="subtitle1"
         color="muted"
-        className="max-w-xl font-extralight text-slate-600 md:text-lg md:leading-8"
+        className="max-w-xl font-normal text-muted-foreground md:text-lg md:leading-8"
       >
         {body}
       </Typography>
@@ -111,7 +111,7 @@ function HowItWorksJourneyRow({
           />
           <Typography
             variant="bodySmall"
-            className="font-extralight text-slate-900"
+            className="font-normal text-foreground"
           >
             {callout.text}
           </Typography>
@@ -131,7 +131,7 @@ function HowItWorksJourneyRow({
               />
               <Typography
                 variant="body"
-                className="font-extralight text-slate-900"
+                className="font-normal text-foreground"
               >
                 {line}
               </Typography>
@@ -145,7 +145,7 @@ function HowItWorksJourneyRow({
           {featureCards.map((card) => (
             <div
               key={card.title}
-              className="rounded-xl bg-slate-100 p-6 pt-14 text-left"
+              className="rounded-xl bg-muted p-6 pt-14 text-left"
             >
               <Icon
                 icon={card.icon}
@@ -156,14 +156,14 @@ function HowItWorksJourneyRow({
               />
               <Typography
                 variant="bodySmallBold"
-                className="mb-1 font-extralight"
+                className="mb-1 font-normal"
               >
                 {card.title}
               </Typography>
               <Typography
                 variant="caption"
                 color="muted"
-                className="font-extralight text-slate-500"
+                className="font-normal text-muted-foreground"
               >
                 {card.description}
               </Typography>

@@ -14,7 +14,7 @@ export function VerificationStats() {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-4"
+          className="flex flex-col items-center gap-1 rounded-xl border border-border bg-card p-4"
         >
           <Typography variant="overline" color="muted">
             {stat.label}

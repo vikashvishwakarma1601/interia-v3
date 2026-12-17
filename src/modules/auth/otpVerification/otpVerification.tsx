@@ -84,18 +84,18 @@ function PhoneOtpVerificationPage() {
 
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1">
-              <div className="flex flex-col items-center rounded-lg bg-slate-100 px-2.5 py-1.5">
+              <div className="flex flex-col items-center rounded-lg bg-muted px-2.5 py-1.5">
                 <span className="text-lg font-bold text-primary">
                   {String(countdown.minutes).padStart(2, "0")}
                 </span>
-                <span className="text-xs text-slate-400">Min</span>
+                <span className="text-xs text-muted-foreground">Min</span>
               </div>
-              <span className="text-lg font-bold text-slate-300">:</span>
-              <div className="flex flex-col items-center rounded-lg bg-slate-100 px-2.5 py-1.5">
+              <span className="text-lg font-bold text-muted-foreground/60">:</span>
+              <div className="flex flex-col items-center rounded-lg bg-muted px-2.5 py-1.5">
                 <span className="text-lg font-bold text-primary">
                   {String(countdown.seconds).padStart(2, "0")}
                 </span>
-                <span className="text-xs text-slate-400">Sec</span>
+                <span className="text-xs text-muted-foreground">Sec</span>
               </div>
             </div>
           </div>

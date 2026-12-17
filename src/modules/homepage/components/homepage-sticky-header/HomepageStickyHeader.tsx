@@ -41,7 +41,7 @@ function HomepageStickyHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b border-atelier-border bg-atelier-warm/85 shadow-[0px_8px_32px_0px_rgba(27,28,27,0.04)] backdrop-blur-md",
+        "sticky top-0 z-50 w-full border-b border-border bg-background/85 shadow-[0px_8px_32px_0px_rgba(27,28,27,0.04)] backdrop-blur-md",
         className,
       )}
     >
@@ -50,7 +50,7 @@ function HomepageStickyHeader({
           <Typography
             as="span"
             variant="headline4"
-            className="font-bold tracking-tight text-atelier-ink"
+            className="font-bold tracking-tight text-foreground"
           >
             {brand}
           </Typography>
@@ -66,8 +66,8 @@ function HomepageStickyHeader({
                 className={cn(
                   "text-sm font-medium transition-colors",
                   active
-                    ? "border-b border-atelier-accent pb-1 text-atelier-ink"
-                    : "text-atelier-body hover:text-atelier-ink",
+                    ? "border-b border-primary pb-1 text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.label}
@@ -83,13 +83,13 @@ function HomepageStickyHeader({
           />
           <Link
             href="/designer"
-            className="text-sm font-medium text-atelier-body transition-colors hover:text-atelier-ink"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             Browse professionals
           </Link>
           <Link
             href="/auth/create-account"
-            className="rounded-2xl bg-linear-to-r from-atelier-accent to-atelier-accent-end px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
+            className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 text-[0.8125rem] font-semibold tracking-[0.04em] text-primary-foreground uppercase transition-colors duration-500 ease-decore hover:bg-primary-hover"
           >
             Get started
           </Link>
@@ -97,7 +97,7 @@ function HomepageStickyHeader({
 
         <button
           type="button"
-          className="rounded-lg p-2 text-atelier-ink lg:hidden"
+          className="rounded-lg p-2 text-foreground lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
@@ -106,13 +106,13 @@ function HomepageStickyHeader({
       </div>
 
       {open ? (
-        <div className="border-t border-atelier-border bg-atelier-warm px-6 py-4 lg:hidden">
+        <div className="border-t border-border bg-background px-6 py-4 lg:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile primary">
             {navItems.map((item) => (
               <Link
                 key={item.href + item.label}
                 href={item.href}
-                className="text-sm font-medium text-atelier-ink"
+                className="text-sm font-medium text-foreground"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -125,7 +125,7 @@ function HomepageStickyHeader({
             />
             <Link
               href="/auth/create-account"
-              className="mt-2 rounded-2xl bg-linear-to-r from-atelier-accent to-atelier-accent-end px-6 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-3 text-center text-[0.8125rem] font-semibold tracking-[0.04em] text-primary-foreground uppercase"
               onClick={() => setOpen(false)}
             >
               Get started

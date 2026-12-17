@@ -34,7 +34,7 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-white shadow-md",
+        "flex flex-col overflow-hidden rounded-xl bg-card shadow-md",
         className,
       )}
     >
@@ -48,13 +48,13 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
           priority={false}
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-70"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/20 to-transparent opacity-70"
           aria-hidden
         />
 
         <button
           type="button"
-          className="absolute right-5 top-5 z-10 flex size-10 items-center justify-center rounded-full bg-white/10 text-white shadow-md backdrop-blur-md transition-colors hover:bg-white/20"
+          className="absolute right-5 top-5 z-10 flex size-10 items-center justify-center rounded-full bg-card/10 text-white shadow-md backdrop-blur-md transition-colors hover:bg-card/20"
           aria-label="Remove from saved"
         >
           <Icon
@@ -70,7 +70,7 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
             <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
               {designer.tagPrimary}
             </span>
-            <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+            <span className="rounded-full bg-card/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
               {designer.tagSecondary}
             </span>
           </div>
@@ -93,50 +93,50 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
               size="sm"
               className="fill-primary text-primary"
             />
-            <span className="text-sm font-extrabold text-slate-900">
+            <span className="text-sm font-normal text-foreground">
               {designer.rating}
             </span>
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-muted-foreground">
               ({designer.reviewCount})
             </span>
           </div>
           <div className="text-right">
             <Typography
               variant="caption"
-              className="text-xs font-bold uppercase tracking-wide text-slate-400"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               as="p"
             >
               Starting At
             </Typography>
-            <p className="text-base font-extrabold leading-6 text-slate-900">
+            <p className="text-base font-normal leading-6 text-foreground">
               {formatUsd(designer.startingAtUsd)}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center justify-center gap-4 border-y border-slate-50 py-4">
+        <div className="flex items-center justify-center gap-4 border-y border-border py-4">
           <div className="min-w-0 flex-1">
             <Typography
               variant="caption"
-              className="text-xs font-bold uppercase tracking-wide text-slate-400"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               as="p"
             >
               Experience
             </Typography>
-            <p className="text-xs font-bold text-slate-700">
+            <p className="text-xs font-bold text-foreground">
               {designer.yearsExperience} Years
             </p>
           </div>
-          <div className="h-10 w-px bg-slate-100" aria-hidden />
+          <div className="h-10 w-px bg-muted" aria-hidden />
           <div className="min-w-0 flex-1 pl-4">
             <Typography
               variant="caption"
-              className="text-xs font-bold uppercase tracking-wide text-slate-400"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               as="p"
             >
               Projects
             </Typography>
-            <p className="text-xs font-bold text-slate-700">
+            <p className="text-xs font-bold text-foreground">
               {designer.projectSummary}
             </p>
           </div>
@@ -166,7 +166,7 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
           <Button
             variant="secondary"
             size="sm"
-            className="h-9 rounded-lg border-0 bg-slate-50 text-xs font-bold text-slate-700 normal-case hover:bg-slate-100"
+            className="h-9 rounded-lg border-0 bg-muted text-xs font-bold text-foreground normal-case hover:bg-muted"
             type="button"
             onClick={() => router.push(profileHref)}
           >

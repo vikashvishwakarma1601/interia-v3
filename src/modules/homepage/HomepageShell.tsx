@@ -1,20 +1,16 @@
-"use client";
-
-import * as React from "react";
-
-import { atelierHomepageFont } from "@/modules/homepage/fonts";
+import type { ReactNode } from "react";
 
 import { Navbar } from "@/components/shared";
 
 interface HomepageShellProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function HomepageShell({ children }: HomepageShellProps) {
   return (
-    <div className="min-h-screen bg-atelier-warm text-atelier-ink">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar activeLink="/" />
-      <div className={atelierHomepageFont.className}>{children}</div>
+      {children}
     </div>
   );
 }

@@ -8,7 +8,7 @@ export const CreateAccountLeftPanel = () => {
   return (
     <div className="relative flex w-11/12 h-full flex-col justify-between overflow-hidden bg-primary/10 p-12">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-br from-slate-900 via-slate-800 to-primary/20" />
+        <div className="absolute inset-0 bg-linear-to-br from-foreground via-foreground/85 to-primary/20" />
       </div>
 
       <Link href="/">
@@ -35,7 +35,7 @@ export const CreateAccountLeftPanel = () => {
           <Typography
             variant="subtitle1"
             color="inherit"
-            className="max-w-md text-slate-300"
+            className="max-w-md text-muted-foreground/60"
           >
             Join the premier platform connecting visionary homeowners with elite
             interior designers.
@@ -45,7 +45,7 @@ export const CreateAccountLeftPanel = () => {
 
       <div className="relative z-10 flex flex-col gap-6">
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-card/10">
             <Icon
               icon={ShieldCheck}
               size="md"
@@ -64,7 +64,7 @@ export const CreateAccountLeftPanel = () => {
             <Typography
               variant="caption"
               color="inherit"
-              className="text-slate-400"
+              className="text-muted-foreground"
             >
               Access a curated list of top-tier design talent.
             </Typography>
@@ -72,7 +72,7 @@ export const CreateAccountLeftPanel = () => {
         </div>
 
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-card/10">
             <Icon
               icon={Handshake}
               size="md"
@@ -91,7 +91,7 @@ export const CreateAccountLeftPanel = () => {
             <Typography
               variant="caption"
               color="inherit"
-              className="text-slate-400"
+              className="text-muted-foreground"
             >
               Intuitive tools for every step of your project.
             </Typography>

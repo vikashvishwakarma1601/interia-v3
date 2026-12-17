@@ -60,7 +60,7 @@ function ConsultationTypeOptionCard({
         <Typography
           variant="bodySmallBold"
           color="default"
-          className="text-cta-dark"
+          className="text-foreground"
           as="span"
         >
           {title}
@@ -68,7 +68,7 @@ function ConsultationTypeOptionCard({
         <Typography
           variant="bodySmall"
           color="muted"
-          className="text-slate-600"
+          className="text-muted-foreground"
           as="span"
         >
           {description}
@@ -87,7 +87,7 @@ function ConsultationTypeOptionCard({
         <Typography
           variant="caption"
           color="muted"
-          className="font-semibold uppercase tracking-wider text-slate-500"
+          className="font-semibold uppercase tracking-wider text-muted-foreground"
           as="span"
         >
           {durationLabel}
@@ -97,11 +97,11 @@ function ConsultationTypeOptionCard({
       <span
         className={cn(
           "mt-2 flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-          selected ? "border-primary bg-primary" : "border-slate-300 bg-card",
+          selected ? "border-primary bg-primary" : "border-border bg-card",
         )}
         aria-hidden
       >
-        {selected ? <span className="size-2.5 rounded-full bg-white" /> : null}
+        {selected ? <span className="size-2.5 rounded-full bg-card" /> : null}
       </span>
     </button>
   );

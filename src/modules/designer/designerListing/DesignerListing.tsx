@@ -3,10 +3,9 @@
 import * as React from "react";
 
 import { DESIGNER_QUICK_FILTER_PILLS } from "@/mocks/designer-listing";
-import { DesignerListingFilterDrawer } from "@/modules/designer/designerListing/components/DesignerListingFilterDrawer";
+import { DesignerListingFilterBar } from "@/modules/designer/designerListing/components/DesignerListingFilterBar";
 import { DesignerListingHero } from "@/modules/designer/designerListing/components/DesignerListingHero";
 import { DesignerListingContent } from "@/modules/designer/designerListing/DesignerListingContent";
-import { DesignerListingSidebar } from "@/modules/designer/designerListing/DesignerListingSidebar";
 import { useDesignerListingFilters } from "@/modules/designer/designerListing/hooks/useDesignerListingFilters";
 import { CLEARED_DESIGNER_LISTING_FILTERS } from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
@@ -26,9 +25,6 @@ function getActiveQuickFilterId(designStyles: string[]) {
 }
 
 function DesignerListing() {
-  const [isMobileFilterDrawerOpen, setIsMobileFilterDrawerOpen] =
-    React.useState(false);
-
   const { filters, updateFilters, paginatedDesigners, resultMeta } =
     useDesignerListingFilters();
 
@@ -46,53 +42,34 @@ function DesignerListing() {
     });
   }
 
+  function handleResetFilters() {
+    updateFilters({ ...CLEARED_DESIGNER_LISTING_FILTERS });
+  }
+
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      <Navbar activeLink="/designer" />
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 md:px-8 lg:px-10 lg:py-8">
+    <div className="flex min-h-screen flex-col bg-background">
+      <Navbar activeLink="/designer" className="border-b border-border" />
+      <main className="mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col gap-10 px-4 py-10 md:px-8 md:py-12">
         <DesignerListingHero
           searchQuery={filters.searchQuery}
           activeQuickFilter={activeQuickFilter}
           onSearchQueryChange={(searchQuery) => updateFilters({ searchQuery })}
           onQuickFilterChange={handleQuickFilterChange}
-          onOpenMoreFilters={() => setIsMobileFilterDrawerOpen(true)}
+          onFeaturedStudioSelect={(searchQuery) =>
+            updateFilters({ searchQuery })
+          }
         />
-
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-          <DesignerListingSidebar
-            filters={filters}
-            onFiltersChange={(nextFilters) => updateFilters(nextFilters)}
-            onResetFilters={() =>
-              updateFilters({
-                ...CLEARED_DESIGNER_LISTING_FILTERS,
-                sort: filters.sort,
-              })
-            }
-          />
-          <DesignerListingContent
-            filters={filters}
-            designers={paginatedDesigners}
-            totalResults={resultMeta.totalResults}
-            totalPages={resultMeta.totalPages}
-            onSortChange={(sort) => updateFilters({ sort })}
-            onPageChange={(page) => updateFilters({ page })}
-            onOpenMobileFilters={() => setIsMobileFilterDrawerOpen(true)}
-          />
-        </div>
+        <DesignerListingFilterBar
+          filters={filters}
+          totalResults={resultMeta.totalResults}
+          onFiltersChange={(nextFilters) => updateFilters(nextFilters)}
+          onResetFilters={handleResetFilters}
+        />
+        <DesignerListingContent
+          designers={paginatedDesigners}
+          onResetFilters={handleResetFilters}
+        />
       </main>
-
-      <DesignerListingFilterDrawer
-        open={isMobileFilterDrawerOpen}
-        onClose={() => setIsMobileFilterDrawerOpen(false)}
-        filters={filters}
-        onFiltersChange={(nextFilters) => updateFilters(nextFilters)}
-        onResetFilters={() =>
-          updateFilters({
-            ...CLEARED_DESIGNER_LISTING_FILTERS,
-            sort: filters.sort,
-          })
-        }
-      />
     </div>
   );
 }

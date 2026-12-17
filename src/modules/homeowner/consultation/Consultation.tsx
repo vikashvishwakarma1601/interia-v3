@@ -20,8 +20,8 @@ function Consultation() {
 
   const h = HOMEOWNER_HUB_HEADER.consultation;
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
-      <div className="shrink-0 border-b border-slate-100 bg-canvas px-6 py-4 lg:px-10">
+    <div className="flex min-h-0 flex-1 flex-col bg-background">
+      <div className="shrink-0 border-b border-border bg-background px-6 py-4 lg:px-10">
         <div className="mx-auto max-w-6xl">
           <HomeownerPageHeader eyebrow={h.eyebrow} title={h.title} />
         </div>
@@ -32,7 +32,7 @@ function Consultation() {
             <div className="flex items-center justify-between gap-4">
               <Typography
                 variant="bodySmallBold"
-                className="text-slate-900"
+                className="text-foreground"
                 as="p"
               >
                 Upcoming Meetings
@@ -54,7 +54,7 @@ function Consultation() {
             <div className="flex items-center justify-between gap-4">
               <Typography
                 variant="bodySmallBold"
-                className="text-slate-900"
+                className="text-foreground"
                 as="p"
               >
                 Past Meetings

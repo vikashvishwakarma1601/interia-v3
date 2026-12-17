@@ -24,19 +24,19 @@ function DashboardSecuritySettingRow({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 rounded-xl border border-slate-50 bg-white p-[17px] shadow-sm",
+        "flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-[17px] shadow-sm",
         className,
       )}
     >
       <div className="flex min-w-0 items-center gap-4">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#f1eeee]">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-input">
           {icon}
         </div>
         <div className="min-w-0">
           <Typography
             variant="bodySmallBold"
             color="default"
-            className="text-slate-900"
+            className="text-foreground"
             as="p"
           >
             {title}
@@ -44,7 +44,7 @@ function DashboardSecuritySettingRow({
           <Typography
             variant="caption"
             color="muted"
-            className="text-slate-500"
+            className="text-muted-foreground"
             as="p"
           >
             {subtitle}

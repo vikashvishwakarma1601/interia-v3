@@ -46,7 +46,7 @@ export const LoginLeftPanel = () => {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="size-10 rounded-full border-2 border-white bg-slate-300"
+              className="size-10 rounded-full border-2 border-background bg-muted"
             />
           ))}
         </div>

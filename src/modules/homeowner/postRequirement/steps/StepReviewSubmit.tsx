@@ -44,13 +44,13 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-4">
             <Typography
               variant="overline"
               color="primary"
-              className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary"
+              className="text-xs font-normal uppercase tracking-[0.2em] text-primary"
               as="p"
             >
               Final Verification
@@ -64,14 +64,14 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
             <div>
               <Typography
                 variant="headline1"
-                className="text-balance text-slate-900 md:text-4xl md:leading-tight md:tracking-tight"
+                className="text-balance text-foreground md:text-4xl md:leading-tight md:tracking-tight"
                 as="h2"
               >
                 {title}
               </Typography>
               <Typography
                 variant="body"
-                className="mt-2 max-w-xl text-lg text-slate-500"
+                className="mt-2 max-w-xl text-lg text-muted-foreground"
                 as="p"
               >
                 {description}
@@ -79,16 +79,16 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
             </div>
             <div className="flex flex-wrap items-center justify-end gap-6 md:justify-end">
               <div className="text-right">
-                <p className="text-[10px] font-normal uppercase tracking-widest text-slate-400">
+                <p className="text-[10px] font-normal uppercase tracking-widest text-muted-foreground">
                   Projected Timeline
                 </p>
-                <p className="mt-1 text-xl font-bold text-slate-900">
+                <p className="mt-1 text-xl font-bold text-foreground">
                   {getTimelineShortLabel(form.timelineId)}
                 </p>
               </div>
               <div className="h-12 w-px bg-primary/20" aria-hidden />
               <div className="text-right">
-                <p className="text-[10px] font-normal uppercase tracking-widest text-slate-400">
+                <p className="text-[10px] font-normal uppercase tracking-widest text-muted-foreground">
                   Estimated Value
                 </p>
                 <p className="mt-1 text-xl font-bold text-primary">
@@ -100,20 +100,20 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
         </div>
       </section>
 
-      <section className="rounded-xl bg-white p-8 shadow-sm md:p-10">
+      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Typography
               variant="overline"
               color="muted"
-              className="text-[10px] font-normal uppercase tracking-widest text-slate-400"
+              className="text-[10px] font-normal uppercase tracking-widest text-muted-foreground"
               as="p"
             >
               03 Inspiration Board
             </Typography>
             <Typography
               variant="headline2"
-              className="mt-1 text-slate-900"
+              className="mt-1 text-foreground"
               as="h2"
             >
               Visual Aesthetic
@@ -140,7 +140,7 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
               sizes="(min-width: 768px) 40vw, 100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-            <div className="absolute bottom-4 left-4 rounded-full bg-white/20 px-3 py-1 backdrop-blur-md">
+            <div className="absolute bottom-4 left-4 rounded-full bg-card/20 px-3 py-1 backdrop-blur-md">
               <span className="text-[10px] font-bold uppercase tracking-widest text-white">
                 Primary Mood
               </span>
@@ -170,24 +170,24 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
             type="button"
             onClick={onEditGallery}
             className={cn(
-              "flex min-h-[160px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary/30 bg-[#ebe7e6] text-center transition-colors",
-              "hover:border-primary/50 hover:bg-canvas",
+              "flex min-h-[160px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary/30 bg-muted text-center transition-colors",
+              "hover:border-primary/50 hover:bg-background",
             )}
           >
-            <Icon icon={PencilSimple} size="lg" className="text-slate-400" />
-            <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <Icon icon={PencilSimple} size="lg" className="text-muted-foreground" />
+            <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Add More
             </span>
           </button>
         </div>
       </section>
 
-      <section className="rounded-xl border border-primary/5 bg-canvas p-6 shadow-sm md:p-7">
+      <section className="rounded-xl border border-primary/5 bg-background p-6 shadow-sm md:p-7">
         <div className="flex items-center gap-2">
-          <Icon icon={PencilSimple} size="sm" className="text-[#59413a]" />
+          <Icon icon={PencilSimple} size="sm" className="text-muted-foreground" />
           <Typography
             variant="overline"
-            className="text-[10px] font-bold uppercase tracking-widest text-[#59413a]"
+            className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground"
             as="p"
           >
             Selection Summary
@@ -195,32 +195,32 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
         </div>
         <dl className="mt-4 divide-y divide-primary/10">
           <div className="flex items-center justify-between gap-4 py-3">
-            <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
               Type
             </dt>
-            <dd className="text-[11px] font-bold text-cta-dark">{title}</dd>
+            <dd className="text-[11px] font-bold text-foreground">{title}</dd>
           </div>
           <div className="flex items-center justify-between gap-4 py-3">
-            <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
               Location
             </dt>
-            <dd className="text-[11px] font-bold text-cta-dark">
+            <dd className="text-[11px] font-bold text-foreground">
               {form.location.trim() || "—"}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4 py-3">
-            <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
               Budget
             </dt>
-            <dd className="text-[11px] font-bold text-cta-dark">
+            <dd className="text-[11px] font-bold text-foreground">
               {budgetLabel}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4 py-3">
-            <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
               Duration
             </dt>
-            <dd className="text-[11px] font-bold text-cta-dark">
+            <dd className="text-[11px] font-bold text-foreground">
               {getTimelineShortLabel(form.timelineId)}
             </dd>
           </div>

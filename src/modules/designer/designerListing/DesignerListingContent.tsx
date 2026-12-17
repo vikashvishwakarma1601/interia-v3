@@ -2,80 +2,72 @@
 
 import * as React from "react";
 
+import { MagnifyingGlass } from "@phosphor-icons/react";
+
 import { cn } from "@/lib/utils";
 import type { DesignerCardData } from "@/mocks/designer-listing";
 import { DesignerCard } from "@/modules/designer/designerListing/components/DesignerCard";
-import { DesignerListingToolbar } from "@/modules/designer/designerListing/components/DesignerListingToolbar";
-import {
-  BUDGET_MAX,
-  BUDGET_MIN,
-} from "@/modules/designer/designerListing/lib/utils";
-import type {
-  DesignerListingFilters,
-  DesignerListingSortValue,
-} from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
-import { Typography } from "@/components/ui";
+import { Icon } from "@/components/shared/icon/icon";
+import { Button, Typography } from "@/components/ui";
 
 type DesignerListingContentProps = {
-  filters: DesignerListingFilters;
   designers: DesignerCardData[];
-  totalResults: number;
-  totalPages: number;
-  onSortChange: (value: DesignerListingSortValue) => void;
-  onPageChange: (page: number) => void;
-  onOpenMobileFilters: () => void;
+  onResetFilters: () => void;
   className?: string;
 };
 
 function DesignerListingContent({
-  filters,
   designers,
-  totalResults,
-  totalPages,
-  onSortChange,
-  onPageChange,
-  onOpenMobileFilters,
+  onResetFilters,
   className,
 }: DesignerListingContentProps) {
-  return (
-    <section className={cn("min-w-0 flex-1 space-y-6", className)}>
-      <DesignerListingToolbar
-        totalResults={totalResults}
-        sort={filters.sort}
-        onSortChange={onSortChange}
-        onOpenMobileFilters={onOpenMobileFilters}
-      />
-
-      {designers.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-primary/20 bg-white p-8 text-center shadow-sm">
+  if (designers.length === 0) {
+    return (
+      <section aria-label="Designer directory results" className={className}>
+        <div className="flex flex-col items-center gap-3 py-16 text-center">
+          <Icon
+            icon={MagnifyingGlass}
+            size="xl"
+            className="text-muted-foreground"
+          />
           <Typography
-            variant="headline4"
-            color="default"
-            as="p"
-            className="text-cta-dark"
+            as="h2"
+            variant="headline3"
+            className="text-foreground"
           >
-            No designers match your filters
+            No studios match your current filters
           </Typography>
           <Typography
-            variant="bodySmall"
-            color="muted"
             as="p"
-            className="mt-2 text-contact-body"
+            variant="body"
+            className="text-sm text-muted-foreground"
           >
-            Try widening budget to ${BUDGET_MIN.toLocaleString()} - $
-            {BUDGET_MAX.toLocaleString()} or removing some style filters.
+            Try clearing your search or widening the budget range.
           </Typography>
+          <Button
+            type="button"
+            variant="primary"
+            onClick={onResetFilters}
+            className="mt-2 h-auto rounded-full px-5 py-2 text-xs"
+          >
+            Reset All Filters
+          </Button>
         </div>
-      ) : (
-        <>
-          <div className="flex flex-col gap-6">
-            {designers.map((designer) => (
-              <DesignerCard key={designer.id} designer={designer} />
-            ))}
-          </div>
-        </>
-      )}
+      </section>
+    );
+  }
+
+  return (
+    <section
+      aria-label="Designer directory results"
+      className={cn(className)}
+    >
+      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {designers.map((designer) => (
+          <DesignerCard key={designer.id} designer={designer} />
+        ))}
+      </div>
     </section>
   );
 }

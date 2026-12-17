@@ -31,7 +31,7 @@ function PostRequirementFooterActions({
   return (
     <div
       className={cn(
-        "flex flex-col gap-6 border-t border-slate-100 pt-12 sm:flex-row sm:items-center sm:justify-between",
+        "flex flex-col gap-6 border-t border-border pt-12 sm:flex-row sm:items-center sm:justify-between",
         className,
       )}
     >
@@ -40,12 +40,12 @@ function PostRequirementFooterActions({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.1em] text-slate-400 transition-colors hover:text-slate-600"
+            className="inline-flex items-center gap-2 text-[11px] font-normal uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:text-muted-foreground"
           >
             <Icon
               icon={ArrowLeft}
               size="sm"
-              className="text-slate-400"
+              className="text-muted-foreground"
               aria-hidden
             />
             Back

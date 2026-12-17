@@ -86,7 +86,7 @@ export default function Login() {
                 icon={Phone}
                 size="md"
                 color="inherit"
-                className="text-slate-700"
+                className="text-foreground"
               />
             }
           >
@@ -160,7 +160,7 @@ export default function Login() {
                         <button
                           type="button"
                           onClick={() => setShowPassword((v) => !v)}
-                          className="cursor-pointer text-slate-400 hover:text-slate-600"
+                          className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
                           aria-label={
                             showPassword ? "Hide password" : "Show password"
                           }
@@ -227,19 +227,19 @@ export default function Login() {
         <div className="flex items-center justify-center gap-6">
           <Link
             href="/privacy-policy"
-            className="text-xs text-slate-400 hover:underline"
+            className="text-xs text-muted-foreground hover:underline"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms-of-service"
-            className="text-xs text-slate-400 hover:underline"
+            className="text-xs text-muted-foreground hover:underline"
           >
             Terms of Service
           </Link>
           <Link
             href="/contact-support"
-            className="text-xs text-slate-400 hover:underline"
+            className="text-xs text-muted-foreground hover:underline"
           >
             Contact Support
           </Link>

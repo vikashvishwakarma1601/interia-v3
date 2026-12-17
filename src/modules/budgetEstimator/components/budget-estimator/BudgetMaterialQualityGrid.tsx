@@ -38,11 +38,11 @@ function BudgetMaterialQualityGrid({
     <div className={cn("flex flex-col gap-6", className)}>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <Icon icon={Diamond} size="md" className="text-slate-900" />
+          <Icon icon={Diamond} size="md" className="text-foreground" />
           <Typography
             variant="headline4"
             color="default"
-            className=" text-slate-900"
+            className=" text-foreground"
             as="h4"
           >
             {title}
@@ -51,7 +51,7 @@ function BudgetMaterialQualityGrid({
         <Typography
           variant="body"
           color="muted"
-          className="text-slate-500"
+          className="text-muted-foreground"
           as="p"
         >
           {description}
@@ -70,19 +70,19 @@ function BudgetMaterialQualityGrid({
                 "flex items-center gap-4 rounded-xl border p-4 text-left transition-colors cursor-pointer",
                 selected
                   ? "border-2 border-primary bg-primary/[0.05]"
-                  : "border border-slate-200 bg-white hover:border-slate-300",
+                  : "border border-border bg-card hover:border-border",
               )}
             >
               <div
                 className={cn(
                   "flex size-10 shrink-0 items-center justify-center rounded-full",
-                  selected ? "bg-primary" : "bg-slate-100",
+                  selected ? "bg-primary" : "bg-muted",
                 )}
               >
                 <Icon
                   icon={IconComp}
                   size="sm"
-                  className={selected ? "text-white" : "text-slate-700"}
+                  className={selected ? "text-white" : "text-foreground"}
                 />
               </div>
               <div className="min-w-0 flex flex-col gap-0">
@@ -98,7 +98,7 @@ function BudgetMaterialQualityGrid({
                   variant="caption"
                   color="muted"
                   className={cn(
-                    selected ? "text-primary/70" : "text-slate-400",
+                    selected ? "text-primary/70" : "text-muted-foreground",
                   )}
                   as="span"
                 >

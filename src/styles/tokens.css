@@ -1,31 +1,109 @@
 /**
- * Interia design tokens — single source of truth for semantic colors and surfaces.
- * Tailwind @theme in globals.css maps utility classes to these variables.
+ * Decore visual tokens — single source of truth.
+ * Measured from https://decore.framer.website/
+ * Tailwind @theme in globals.css maps utilities onto these variables.
  */
 :root {
-  --bg-primary: oklch(1 0 0);
-  --bg-secondary: oklch(0.97 0 0);
-  --text-primary: oklch(0.145 0 0);
-  --text-muted: oklch(0.556 0 0);
-  --brand-primary: #ee5f2f;
-  --border-default: oklch(0.922 0 0);
+  --background: #f0ece8;
+  --foreground: #401e00;
+  --card: #f7f4f0;
+  --card-foreground: #401e00;
+  --popover: #f7f4f0;
+  --popover-foreground: #401e00;
+  --primary: #401e00;
+  --primary-foreground: #f0ece8;
+  --primary-hover: #5c3418;
+  --secondary: #e9e2da;
+  --secondary-foreground: #401e00;
+  --muted: #e9e2da;
+  --muted-foreground: #401e00b8;
+  --accent: #e4d5c5;
+  --accent-foreground: #401e00;
+  --destructive: #8c3a32;
+  --destructive-foreground: #f0ece8;
+  --warning: #8a5a2a;
+  --warning-foreground: #f0ece8;
+  --success: #5c6b52;
+  --success-foreground: #f0ece8;
+  --border: #e4d5c5;
+  --input: #e9e2da;
+  --ring: #401e0040;
+  --overlay: #190c002e;
+  --overlay-contrast: #190c0029;
+  --border-soft: #401e0026;
+  --border-strong: #401e0040;
+  --surface-glass: #f0ece826;
 
-  --background: var(--bg-primary);
-  --foreground: var(--text-primary);
-  --muted-foreground: var(--text-muted);
-  --border: var(--border-default);
-  --primary: var(--brand-primary);
+  --chart-1: #e4d5c5;
+  --chart-2: #c4a88a;
+  --chart-3: #8a6248;
+  --chart-4: #5c3a28;
+  --chart-5: #401e00;
+
+  --radius: 0.5rem;
+  --radius-card: 1.75rem;
+  --radius-panel: 2rem;
+
+  --shadow-soft: 0 1px 2px #0000001f, 0 4px 16px #00000014;
+  --shadow-lift: 0 12px 40px #401e0014;
+
+  --ease-decore: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-rise: 800ms;
+  --duration-hover: 700ms;
+
+  --sidebar: #f7f4f0;
+  --sidebar-foreground: #401e00;
+  --sidebar-primary: #401e00;
+  --sidebar-primary-foreground: #f0ece8;
+  --sidebar-accent: #e9e2da;
+  --sidebar-accent-foreground: #401e00;
+  --sidebar-border: #e4d5c5;
+  --sidebar-ring: #401e0040;
 }
 
 .dark {
-  --bg-primary: oklch(0.145 0 0);
-  --bg-secondary: oklch(0.269 0 0);
-  --text-primary: oklch(0.985 0 0);
-  --text-muted: oklch(0.708 0 0);
-  --border-default: oklch(1 0 0 / 10%);
+  --background: #2a180e;
+  --foreground: #f0ece8;
+  --card: #3a2418;
+  --card-foreground: #f0ece8;
+  --popover: #3a2418;
+  --popover-foreground: #f0ece8;
+  --primary: #f0ece8;
+  --primary-foreground: #401e00;
+  --primary-hover: #e4d5c5;
+  --secondary: #3a2418;
+  --secondary-foreground: #f0ece8;
+  --muted: #3a2418;
+  --muted-foreground: #e4d5c5;
+  --accent: #4a3022;
+  --accent-foreground: #f0ece8;
+  --destructive: #e7b2a8;
+  --destructive-foreground: #2a180e;
+  --warning: #e4d5c5;
+  --warning-foreground: #2a180e;
+  --success: #c5d4bc;
+  --success-foreground: #2a180e;
+  --border: #e4d5c533;
+  --input: #e4d5c540;
+  --ring: #f0ece866;
+  --overlay: #190c0066;
+  --overlay-contrast: #190c0040;
+  --border-soft: #f0ece826;
+  --border-strong: #f0ece840;
+  --surface-glass: #401e0026;
 
-  --background: var(--bg-primary);
-  --foreground: var(--text-primary);
-  --muted-foreground: var(--text-muted);
-  --border: var(--border-default);
+  --chart-1: #e4d5c5;
+  --chart-2: #c4a88a;
+  --chart-3: #8a6248;
+  --chart-4: #5c3a28;
+  --chart-5: #f0ece8;
+
+  --sidebar: #2a180e;
+  --sidebar-foreground: #f0ece8;
+  --sidebar-primary: #f0ece8;
+  --sidebar-primary-foreground: #401e00;
+  --sidebar-accent: #3a2418;
+  --sidebar-accent-foreground: #f0ece8;
+  --sidebar-border: #e4d5c533;
+  --sidebar-ring: #f0ece866;
 }

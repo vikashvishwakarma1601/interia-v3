@@ -30,7 +30,7 @@ function SavedDesignerListRow({ designer }: SavedDesignerListRowProps) {
   const { profileHref } = designer;
 
   return (
-    <article className="flex flex-col gap-6 overflow-hidden rounded-xl border border-slate-100 bg-white p-4 shadow-md sm:flex-row sm:items-center sm:gap-8">
+    <article className="flex flex-col gap-6 overflow-hidden rounded-xl border border-border bg-card p-4 shadow-md sm:flex-row sm:items-center sm:gap-8">
       <div className="relative mx-auto size-48 shrink-0 overflow-hidden rounded-lg sm:mx-0">
         <Image src={hero} alt="" fill className="object-cover" sizes="192px" />
       </div>
@@ -38,12 +38,12 @@ function SavedDesignerListRow({ designer }: SavedDesignerListRowProps) {
       <div className="min-w-0 flex-1">
         <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide">
           <span className="text-primary">{designer.tagPrimary}</span>
-          <span className="text-slate-400">•</span>
-          <span className="text-slate-500">{designer.tagSecondary}</span>
+          <span className="text-muted-foreground">•</span>
+          <span className="text-muted-foreground">{designer.tagSecondary}</span>
         </div>
         <Typography
           variant="headline2"
-          className="text-2xl font-bold text-slate-900"
+          className="text-2xl font-bold text-foreground"
           as="h3"
         >
           {designer.name}
@@ -57,48 +57,48 @@ function SavedDesignerListRow({ designer }: SavedDesignerListRowProps) {
               size="sm"
               className="fill-primary text-primary"
             />
-            <span className="font-extrabold text-slate-900">
+            <span className="font-normal text-foreground">
               {designer.rating}
             </span>
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-muted-foreground">
               ({designer.reviewCount} reviews)
             </span>
           </span>
           <span
-            className="hidden h-4 w-px bg-slate-200 sm:inline-block"
+            className="hidden h-4 w-px bg-muted sm:inline-block"
             aria-hidden
           />
           <div>
             <Typography
               variant="caption"
-              className="text-xs font-bold uppercase tracking-wide text-slate-400"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               as="p"
             >
               Experience
             </Typography>
-            <p className="text-sm font-bold text-slate-700">
+            <p className="text-sm font-bold text-foreground">
               {designer.yearsExperience} Years
             </p>
           </div>
           <span
-            className="hidden h-4 w-px bg-slate-200 sm:inline-block"
+            className="hidden h-4 w-px bg-muted sm:inline-block"
             aria-hidden
           />
           <div>
             <Typography
               variant="caption"
-              className="text-xs font-bold uppercase tracking-wide text-slate-400"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               as="p"
             >
               Projects
             </Typography>
-            <p className="text-sm font-bold text-slate-700">
+            <p className="text-sm font-bold text-foreground">
               {designer.projectSummary}
             </p>
           </div>
         </div>
 
-        <p className="mt-3 text-sm font-bold text-slate-900">
+        <p className="mt-3 text-sm font-bold text-foreground">
           Starting at {formatUsd(designer.startingAtUsd)}
         </p>
       </div>
@@ -127,7 +127,7 @@ function SavedDesignerListRow({ designer }: SavedDesignerListRowProps) {
         <Button
           variant="secondary"
           size="sm"
-          className="h-11 rounded-lg border-0 bg-slate-50 text-xs font-bold text-slate-700 hover:bg-slate-100"
+          className="h-11 rounded-lg border-0 bg-muted text-xs font-bold text-foreground hover:bg-muted"
           type="button"
           onClick={() => router.push(profileHref)}
         >

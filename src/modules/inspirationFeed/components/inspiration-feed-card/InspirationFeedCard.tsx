@@ -41,7 +41,7 @@ function InspirationFeedCard({
       <Link
         href={href}
         className={cn(
-          "group relative block aspect-3/4 overflow-hidden rounded-2xl bg-slate-200",
+          "group relative block aspect-3/4 overflow-hidden rounded-2xl bg-muted",
           "outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         )}
         aria-labelledby={`inspiration-card-title-${id}`}
@@ -53,7 +53,7 @@ function InspirationFeedCard({
         />
         <div
           className={cn(
-            "absolute left-4 top-3 z-10 rounded-full border border-white/20 bg-white/90 px-3 py-1 shadow-sm backdrop-blur-md",
+            "absolute left-4 top-3 z-10 rounded-full border border-background/20 bg-card/90 px-3 py-1 shadow-sm backdrop-blur-md",
             "flex items-center justify-center",
           )}
           aria-hidden
@@ -61,7 +61,7 @@ function InspirationFeedCard({
           <Typography
             variant="caption"
             color="default"
-            className="font-bold tracking-wide text-slate-900"
+            className="font-bold tracking-wide text-foreground"
             as="span"
           >
             {roomLabel}
@@ -69,14 +69,14 @@ function InspirationFeedCard({
         </div>
         <div className="absolute right-4 top-4 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
           <span
-            className="inline-flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/90 shadow-sm backdrop-blur-md"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-background/20 bg-card/90 shadow-sm backdrop-blur-md"
             aria-hidden
           >
             <Icon
               icon={Heart}
               size="sm"
               color="inherit"
-              className="text-slate-900"
+              className="text-foreground"
             />
           </span>
         </div>
@@ -106,7 +106,7 @@ function InspirationFeedCard({
           id={`inspiration-card-title-${id}`}
           variant="bodyBold"
           color="default"
-          className="text-base leading-5 text-slate-900"
+          className="text-base leading-5 text-foreground"
           as="h3"
         >
           {title}

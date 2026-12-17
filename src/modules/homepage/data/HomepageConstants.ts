@@ -19,7 +19,7 @@ export interface HomepageNavItem {
 export const HOMEPAGE_NAV: HomepageNavItem[] = [
   { label: "Services", href: `#${HOMEPAGE_SECTION_IDS.services}` },
   { label: "How it works", href: `/how-it-works` },
-  { label: "Inspiration", href: `/inspiration` },
+  { label: "Services", href: `/services` },
   {
     label: "For professionals",
     href: `#${HOMEPAGE_SECTION_IDS.professionals}`,
@@ -29,19 +29,71 @@ export const HOMEPAGE_NAV: HomepageNavItem[] = [
 
 export const HOMEPAGE_HERO = {
   badge: "ESTABLISHED MMXXIV",
-  titleLines: ["Life,", "Finely", "Composed."],
+  titleLines: ["Every Space", "Begins with", "a Vision."],
   description:
     "Bridging high-end architectural editorial with personalized design services. Your residence is more than a space; it's a curated legacy.",
-  primaryCta: { label: "Explore Collections", href: `/inspiration` },
-  secondaryCta: { label: "The Designers", href: `/designer` },
   collage: {
     mainImage:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=85",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80",
     accentTitle: "Featured Space",
     accentSubtitle: "The Nordic Pavilion",
     accentMatch: "98% Match",
     detailImage:
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=85",
+  },
+} as const;
+
+export const HOMEPAGE_HERO_INQUIRY = {
+  lookingFor: {
+    label: "What are you looking for",
+    placeholder: "Select a service",
+    options: [
+      { value: "interior-designer", label: "Interior designer" },
+      { value: "architect", label: "Architect" },
+      { value: "landscape-designer", label: "Landscape designer" },
+      { value: "kitchen-specialist", label: "Kitchen specialist" },
+      { value: "full-home-studio", label: "Full-home studio" },
+    ],
+  },
+  location: {
+    label: "Location",
+    placeholder: "City",
+  },
+  projectType: {
+    label: "Project type",
+    placeholder: "Select a type",
+    options: [
+      { value: "new-build", label: "New build" },
+      { value: "renovation", label: "Renovation" },
+      { value: "single-room", label: "Single room" },
+      { value: "full-residence", label: "Full residence" },
+      { value: "commercial", label: "Commercial" },
+    ],
+  },
+  budget: {
+    label: "Budget",
+    placeholder: "Select a range",
+    options: [
+      { value: "under-5-lakh", label: "Under ₹5 lakh" },
+      { value: "5-15-lakh", label: "₹5 – 15 lakh" },
+      { value: "15-40-lakh", label: "₹15 – 40 lakh" },
+      { value: "40-lakh-1-crore", label: "₹40 lakh – 1 crore" },
+      { value: "above-1-crore", label: "Above ₹1 crore" },
+    ],
+  },
+  cta: "Explore Professionals",
+  lead: {
+    title: "Where should we reach you?",
+    description:
+      "Leave your name and mobile number. We'll introduce professionals matched to this brief.",
+    nameLabel: "Name",
+    namePlaceholder: "Your full name",
+    mobileLabel: "Mobile number",
+    mobilePlaceholder: "10-digit mobile number",
+    submit: "Request a match",
+    successTitle: "Request received",
+    successBody:
+      "A specialist will call you shortly with professionals matched to your project.",
   },
 } as const;
 
@@ -56,7 +108,7 @@ export const HOMEPAGE_SERVICES = {
   title: "Specialized Expertise",
   description:
     "Access a diverse ecosystem of design professionals vetted for quality and innovation across all home domains. Our curated network ensures your vision is matched with technical mastery.",
-  cta: { label: "View all services", href: `/designer` },
+  cta: { label: "View all services", href: `/services` },
   tiles: [
     {
       id: "interior",

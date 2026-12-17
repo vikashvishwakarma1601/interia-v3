@@ -90,10 +90,10 @@ export const Showcase: Story = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="mb-2 text-lg font-bold text-[#221510]">
+        <h3 className="mb-2 text-lg font-bold text-foreground">
           Multi-select Interface
         </h3>
-        <p className="mb-4 text-sm text-[#59413a]">
+        <p className="mb-4 text-sm text-muted-foreground">
           Tag-based selection with removable pills.
         </p>
       </div>

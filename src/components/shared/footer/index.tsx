@@ -22,53 +22,49 @@ interface FooterProps {
   layout?: "default" | "editorial";
 }
 
+const socialLinkClassName =
+  "flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-500 ease-decore hover:bg-muted";
+
 function Footer({ layout = "default" }: FooterProps) {
   const isEditorial = layout === "editorial";
 
   const { brand, description, columns, copyright } = HOMEPAGE_FOOTER;
 
   return (
-    <footer className={cn("bg-white text-atelier-ink")}>
+    <footer className="border-t border-border bg-background text-foreground">
       <div
         className={cn(
-          "mx-auto grid gap-12 px-6 py-20 lg:px-12",
+          "mx-auto grid gap-12 px-4 py-20 sm:px-6 lg:px-8",
           isEditorial
-            ? "max-w-[1440px] gap-12 lg:grid-cols-5"
-            : "max-w-7xl md:grid-cols-2 lg:grid-cols-6 lg:gap-8",
+            ? "max-w-[1440px] lg:grid-cols-5"
+            : "max-w-[1200px] md:grid-cols-2 lg:grid-cols-6 lg:gap-8",
         )}
       >
         <div
           className={cn(
             "flex flex-col gap-6",
-            isEditorial
-              ? "justify-self-stretch"
-              : "md:col-span-2 lg:col-span-2",
+            isEditorial ? "justify-self-stretch" : "md:col-span-2 lg:col-span-2",
           )}
         >
-          <Typography as="p" variant="headline4" className="font-bold">
+          <Typography as="p" variant="headline2">
             {brand}
           </Typography>
           <Typography
             as="p"
             variant="bodySmall"
             className={cn(
-              "text-atelier-body",
+              "text-muted-foreground",
               isEditorial ? "max-w-[320px]" : "max-w-xs",
             )}
           >
             {description}
           </Typography>
-          <div className={cn("flex gap-4", isEditorial ? "pt-2" : "pt-2")}>
+          <div className="flex gap-3 pt-2">
             <a
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className={cn(
-                "flex items-center justify-center rounded-full text-atelier-ink transition-colors hover:bg-atelier-warm",
-                isEditorial
-                  ? "size-8 bg-[#e4e2e0]"
-                  : "size-10 border border-atelier-border bg-white",
-              )}
+              className={socialLinkClassName}
               aria-label="Instagram"
             >
               <Icon icon={InstagramLogo} size="sm" color="inherit" />
@@ -77,12 +73,7 @@ function Footer({ layout = "default" }: FooterProps) {
               href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
-              className={cn(
-                "flex items-center justify-center rounded-full text-atelier-ink transition-colors hover:bg-atelier-warm",
-                isEditorial
-                  ? "size-8 bg-[#e4e2e0]"
-                  : "size-10 border border-atelier-border bg-white",
-              )}
+              className={socialLinkClassName}
               aria-label="Twitter"
             >
               <Icon icon={TwitterLogo} size="sm" color="inherit" />
@@ -91,12 +82,7 @@ function Footer({ layout = "default" }: FooterProps) {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className={cn(
-                "flex items-center justify-center rounded-full text-atelier-ink transition-colors hover:bg-atelier-warm",
-                isEditorial
-                  ? "size-8 bg-[#e4e2e0]"
-                  : "size-10 border border-atelier-border bg-white",
-              )}
+              className={socialLinkClassName}
               aria-label="LinkedIn"
             >
               <Icon icon={LinkedinLogo} size="sm" color="inherit" />
@@ -105,16 +91,20 @@ function Footer({ layout = "default" }: FooterProps) {
         </div>
 
         {columns.map((col) => (
-          <div key={col.title} className="flex flex-col gap-6">
-            <Typography as="p" variant="bodyBold" className="text-atelier-ink">
+          <div key={col.title} className="flex flex-col gap-5">
+            <Typography
+              as="p"
+              variant="overline"
+              className="text-foreground"
+            >
               {col.title}
             </Typography>
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-3">
               {col.links.map((l) => (
                 <li key={l.href + l.label}>
                   <Link
                     href={l.href}
-                    className="text-sm text-atelier-body transition-colors hover:text-atelier-accent"
+                    className="text-sm text-muted-foreground transition-colors duration-500 ease-decore hover:text-foreground"
                   >
                     {l.label}
                   </Link>
@@ -124,13 +114,13 @@ function Footer({ layout = "default" }: FooterProps) {
           </div>
         ))}
       </div>
-      <div className="border-t border-atelier-border px-6 py-10 lg:px-12">
+      <div className="border-t border-border px-4 py-8 sm:px-6 lg:px-8">
         <Typography
           as="p"
           variant="caption"
           className={cn(
-            "mx-auto text-center text-atelier-body",
-            isEditorial ? "max-w-[1440px]" : "max-w-7xl",
+            "mx-auto text-center text-muted-foreground",
+            isEditorial ? "max-w-[1440px]" : "max-w-[1200px]",
           )}
         >
           {copyright}

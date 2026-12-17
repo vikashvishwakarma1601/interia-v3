@@ -8,8 +8,8 @@ interface PageProps {
 
 function DesignerProfileFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas">
-      <p className="text-sm text-slate-500">Loading profile…</p>
+    <div className="flex min-h-screen items-center justify-center bg-background">
+      <p className="text-sm text-muted-foreground">Loading profile…</p>
     </div>
   );
 }

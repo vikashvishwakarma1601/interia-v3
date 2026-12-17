@@ -32,7 +32,7 @@ function FeaturedEditorialCard({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-3xl bg-slate-900 shadow-2xl",
+        "relative overflow-hidden rounded-3xl bg-foreground shadow-2xl",
         className,
       )}
     >
@@ -48,7 +48,7 @@ function FeaturedEditorialCard({
         />
       </div>
       <div
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/30 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-foreground via-foreground/30 to-transparent"
         aria-hidden
       />
       <div className="relative flex min-h-96 flex-col justify-end px-12 pb-12 pt-24 md:pt-28">
@@ -75,7 +75,7 @@ function FeaturedEditorialCard({
           <Typography
             variant="headline1"
             color="inherit"
-            className="text-balance text-4xl font-extrabold leading-12 text-white md:text-5xl md:leading-12"
+            className="text-balance text-4xl font-normal leading-12 text-white md:text-5xl md:leading-12"
             as="h2"
           >
             {title}
@@ -85,7 +85,7 @@ function FeaturedEditorialCard({
           <Typography
             variant="subtitle1"
             color="inherit"
-            className="max-w-xl text-lg leading-7 text-slate-200"
+            className="max-w-xl text-lg leading-7 text-primary-foreground/85"
             as="p"
           >
             {description}
@@ -94,7 +94,7 @@ function FeaturedEditorialCard({
             href={href}
             className={cn(
               buttonVariants({ variant: "ghost", size: "lg" }),
-              "inline-flex shrink-0 gap-2 border-0 bg-white text-base text-slate-900 shadow-none hover:bg-white/95 hover:text-slate-900",
+              "inline-flex shrink-0 gap-2 border-0 bg-card text-base text-foreground shadow-none hover:bg-card/95 hover:text-foreground",
             )}
           >
             {readLabel}
@@ -102,7 +102,7 @@ function FeaturedEditorialCard({
               icon={ArrowRight}
               size="sm"
               color="inherit"
-              className="text-slate-900"
+              className="text-foreground"
             />
           </Link>
         </div>

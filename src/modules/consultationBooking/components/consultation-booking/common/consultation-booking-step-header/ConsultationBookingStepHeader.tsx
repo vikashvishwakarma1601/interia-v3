@@ -36,7 +36,7 @@ function ConsultationBookingStepHeader({
         <Typography
           variant="subtitle2"
           color="default"
-          className="font-semibold text-cta-dark"
+          className="font-semibold text-foreground"
           as="p"
         >
           {stepLine}

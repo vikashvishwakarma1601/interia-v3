@@ -66,7 +66,7 @@ export function CreateAccountStep({ onNext }: StepProps) {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="cursor-pointer text-slate-400 hover:text-slate-600"
+                className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 <Icon

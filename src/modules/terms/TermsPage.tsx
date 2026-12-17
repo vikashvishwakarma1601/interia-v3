@@ -1,11 +1,11 @@
 import { TermsContent } from "@/modules/terms/components/TermsContent";
 
-import { StaticPageHeader } from "@/components/shared/static-page-header/StaticPageHeader";
+import { Navbar } from "@/components/shared/navbar/navbar";
 
 function TermsPage() {
   return (
-    <div className="min-h-screen bg-white text-cta-dark">
-      <StaticPageHeader />
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
       <main>
         <TermsContent />
       </main>

@@ -36,7 +36,7 @@ function BudgetEstimatorBreadcrumbs({
                 icon={CaretRight}
                 size="xs"
                 color="muted"
-                className="text-slate-400"
+                className="text-muted-foreground"
               />
             ) : null}
             {isLast || !item.href ? (
@@ -44,14 +44,14 @@ function BudgetEstimatorBreadcrumbs({
                 variant="bodySmallMedium"
                 color={isLast ? "primary" : "muted"}
                 as="span"
-                className={cn(!isLast && "text-slate-500")}
+                className={cn(!isLast && "text-muted-foreground")}
               >
                 {item.label}
               </Typography>
             ) : (
               <Link
                 href={item.href}
-                className="text-slate-500 transition-colors hover:text-primary"
+                className="text-muted-foreground transition-colors hover:text-primary"
               >
                 <Typography variant="bodySmallMedium" color="inherit" as="span">
                   {item.label}

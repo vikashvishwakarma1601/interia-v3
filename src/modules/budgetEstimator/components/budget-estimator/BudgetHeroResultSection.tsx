@@ -23,7 +23,7 @@ function BudgetHeroResultSection({
   return (
     <section
       className={cn(
-        "rounded-xl border border-primary/10 bg-white p-8 shadow-sm",
+        "rounded-xl border border-primary/10 bg-card p-8 shadow-sm",
         className,
       )}
     >
@@ -37,14 +37,14 @@ function BudgetHeroResultSection({
         <Typography
           variant="subtitle1"
           color="muted"
-          className="text-lg font-medium text-slate-400"
+          className="text-lg font-medium text-muted-foreground"
           as="p"
         >
           {eyebrow}
         </Typography>
         <Typography
           variant="headline1"
-          className="font-bold tracking-tight text-slate-900 "
+          className="font-bold tracking-tight text-foreground "
           as="p"
         >
           {rangeLabel}
@@ -53,7 +53,7 @@ function BudgetHeroResultSection({
           <Typography
             variant="body"
             color="muted"
-            className="text-slate-500"
+            className="text-muted-foreground"
             as="p"
           >
             {summaryLines[0]}
@@ -61,7 +61,7 @@ function BudgetHeroResultSection({
           <Typography
             variant="body"
             color="muted"
-            className="text-slate-500"
+            className="text-muted-foreground"
             as="p"
           >
             {summaryLines[1]}

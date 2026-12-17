@@ -33,22 +33,21 @@ function HowItWorksOnboardingSection({
             id="onboarding-heading"
             as="h2"
             variant="headline2"
-            className="font-extralight text-slate-900 md:text-3xl md:leading-9"
+            className="font-normal text-foreground md:text-3xl md:leading-9"
           >
             How to Get Started
           </Typography>
           <Typography
             variant="body"
             color="muted"
-            className="font-extralight text-slate-600"
+            className="font-normal text-muted-foreground"
           >
             {subtitle}
           </Typography>
         </div>
         <div
-          className={`mt-10 grid gap-8 sm:grid-cols-2 ${
-            audience === "professionals" ? "lg:grid-cols-4" : "lg:grid-cols-3"
-          }`}
+          className={`mt-10 grid gap-8 sm:grid-cols-2 ${audience === "professionals" ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            }`}
         >
           {steps.map((step) => (
             <div
@@ -60,7 +59,7 @@ function HowItWorksOnboardingSection({
                 <Typography
                   as="span"
                   variant="headline3"
-                  className="font-extralight text-white"
+                  className="font-normal text-primary-foreground"
                 >
                   {step.n}
                 </Typography>
@@ -68,14 +67,14 @@ function HowItWorksOnboardingSection({
               <Typography
                 as="h3"
                 variant="subtitle1"
-                className="font-extralight text-slate-900"
+                className="font-normal text-foreground"
               >
                 {step.title}
               </Typography>
               <Typography
                 variant="bodySmall"
                 color="muted"
-                className="max-w-xs font-extralight text-slate-600"
+                className="max-w-xs font-normal text-muted-foreground"
               >
                 {step.body}
               </Typography>

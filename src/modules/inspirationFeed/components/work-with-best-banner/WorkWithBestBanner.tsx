@@ -40,7 +40,7 @@ function WorkWithBestBanner({
         <Typography variant="headline2" color="default" as="h2">
           {title}
         </Typography>
-        <Typography variant="body" color="muted" className="text-slate-600">
+        <Typography variant="body" color="muted" className="text-muted-foreground">
           {description}
         </Typography>
         <div className="pt-1">
@@ -48,7 +48,7 @@ function WorkWithBestBanner({
             href={actionHref}
             className={cn(
               buttonVariants({ variant: "primary", size: "sm" }),
-              "inline-flex bg-cta-dark text-white hover:bg-cta-dark/90",
+              "inline-flex bg-primary text-white hover:bg-primary/90",
             )}
           >
             {actionLabel}

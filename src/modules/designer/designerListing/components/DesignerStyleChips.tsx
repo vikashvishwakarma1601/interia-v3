@@ -34,7 +34,7 @@ function DesignerStyleChips({
               "rounded-full px-5 py-2 text-xs font-bold uppercase tracking-widest whitespace-nowrap transition-colors",
               isOn
                 ? "bg-primary/90 text-white shadow-lg"
-                : "bg-white text-cta-dark shadow-sm hover:shadow-md",
+                : "bg-card text-foreground shadow-sm hover:shadow-md",
             )}
           >
             <Typography

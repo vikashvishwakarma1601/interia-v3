@@ -41,7 +41,7 @@ function DesignerBudgetRangeSlider({
         <Typography
           variant="caption"
           color="muted"
-          className="font-medium text-contact-body"
+          className="font-medium text-muted-foreground"
           as="span"
         >
           {formatBudgetLabel(value[0] ?? BUDGET_MIN)}
@@ -49,7 +49,7 @@ function DesignerBudgetRangeSlider({
         <Typography
           variant="caption"
           color="muted"
-          className="font-medium text-contact-body"
+          className="font-medium text-muted-foreground"
           as="span"
         >
           {formatBudgetLabel(value[1] ?? BUDGET_MAX)}

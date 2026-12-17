@@ -41,14 +41,14 @@ function PostRequirementFlow() {
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
+    <div className="flex min-h-0 flex-1 flex-col bg-background">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 md:gap-8 md:px-6 md:py-10 lg:px-10">
         <PostRequirementScreenHeader
           eyebrow="New Project Journey"
           title="Post a Requirement"
         />
         <div className="flex flex-col gap-4">
-          <p className="text-sm font-semibold text-cta-dark">
+          <p className="text-sm font-semibold text-foreground">
             Step {step} of 4: {phase}
           </p>
           <RequirementJourneyStepper

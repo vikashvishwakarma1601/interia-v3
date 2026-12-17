@@ -40,7 +40,7 @@ function RadioGroup({
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       {label && (
-        <span className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-[#59413a]">
+        <span className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-muted-foreground">
           {label}
         </span>
       )}
@@ -65,7 +65,7 @@ function RadioGroup({
               disabled={option.disabled}
               className={cn(
                 "flex size-5 shrink-0 items-center justify-center rounded-full",
-                "border-2 border-[#59413a]/30",
+                "border-2 border-foreground/30",
                 "transition-all duration-200 ease-in-out",
                 "outline-none cursor-pointer",
                 "hover:border-primary/50",
@@ -81,7 +81,7 @@ function RadioGroup({
 
             <label
               className={cn(
-                "text-sm font-medium text-[#221510] cursor-pointer select-none",
+                "text-sm font-medium text-foreground cursor-pointer select-none",
                 option.disabled && "opacity-40 pointer-events-none",
               )}
             >

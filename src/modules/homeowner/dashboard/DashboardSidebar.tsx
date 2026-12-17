@@ -25,7 +25,7 @@ function DashboardSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex min-h-0 w-full shrink-0 flex-col border-slate-100 bg-white lg:max-h-dvh lg:w-64 lg:border-r">
+    <aside className="sticky top-0 flex min-h-0 w-full shrink-0 flex-col border-border bg-card lg:max-h-dvh lg:w-64 lg:border-r">
       <div className="px-6 pb-4 pt-6 lg:px-8 lg:pb-8">
         <Typography
           variant="headline4"
@@ -38,7 +38,7 @@ function DashboardSidebar() {
         <Typography
           variant="overline"
           color="muted"
-          className="mt-1 text-slate-400 tracking-widest"
+          className="mt-1 text-muted-foreground tracking-widest"
           as="p"
         >
           Premium Member
@@ -59,7 +59,7 @@ function DashboardSidebar() {
                 "flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 transition-colors lg:gap-3 lg:px-4 lg:py-3",
                 active
                   ? "bg-primary/10 text-primary"
-                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-700",
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               <Icon
@@ -67,14 +67,14 @@ function DashboardSidebar() {
                 iconVariant="lucide"
                 size="md"
                 color="inherit"
-                className={cn(active ? "text-primary" : "text-slate-500")}
+                className={cn(active ? "text-primary" : "text-muted-foreground")}
               />
               <Typography
                 variant="bodySmallBold"
                 color="inherit"
                 className={cn(
                   "text-sm tracking-wide",
-                  active ? "text-primary" : "text-slate-500",
+                  active ? "text-primary" : "text-muted-foreground",
                 )}
                 as="span"
               >
@@ -85,10 +85,10 @@ function DashboardSidebar() {
         })}
       </nav>
 
-      <div className="mt-auto border-t border-slate-100 px-6 py-6">
+      <div className="mt-auto border-t border-border px-6 py-6">
         <Link
           href={SIDEBAR_USER.href}
-          className="flex items-center gap-3 rounded-lg px-2 py-1 transition-colors hover:bg-slate-50"
+          className="flex items-center gap-3 rounded-lg px-2 py-1 transition-colors hover:bg-muted"
         >
           <Avatar
             src={SIDEBAR_USER.avatarSrc}
@@ -101,7 +101,7 @@ function DashboardSidebar() {
             <Typography
               variant="caption"
               color="default"
-              className="font-bold text-cta-dark"
+              className="font-bold text-foreground"
               as="p"
             >
               {SIDEBAR_USER.name}
@@ -109,7 +109,7 @@ function DashboardSidebar() {
             <Typography
               variant="caption"
               color="muted"
-              className="text-slate-500"
+              className="text-muted-foreground"
               as="p"
             >
               {SIDEBAR_USER.subtitle}

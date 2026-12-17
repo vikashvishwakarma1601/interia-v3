@@ -83,7 +83,7 @@ function Schedule({
           <Typography
             variant="headline2"
             color="default"
-            className="text-cta-dark"
+            className="text-foreground"
             as="h1"
           >
             {CONSULTATION_SCREEN_PHASES[1]}
@@ -91,7 +91,7 @@ function Schedule({
           <Typography
             variant="body"
             color="muted"
-            className="text-slate-600"
+            className="text-muted-foreground"
             as="p"
           >
             Pick a day and time that works for you. Popular slots fill quickly.

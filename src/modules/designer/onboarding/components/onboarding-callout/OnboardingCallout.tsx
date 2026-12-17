@@ -39,7 +39,7 @@ function OnboardingCallout({
           <Typography
             variant="bodySmallBold"
             color="default"
-            className="text-slate-900"
+            className="text-foreground"
           >
             {title}
           </Typography>
@@ -47,7 +47,7 @@ function OnboardingCallout({
         <Typography
           variant="caption"
           color="muted"
-          className="text-slate-600 leading-relaxed"
+          className="text-muted-foreground leading-relaxed"
         >
           {children}
         </Typography>

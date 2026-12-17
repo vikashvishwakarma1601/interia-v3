@@ -8,16 +8,16 @@ import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
   cn(
-    "flex items-center gap-3 rounded-lg bg-white p-4",
+    "flex items-center gap-3 rounded-lg bg-card p-4",
     "border-l-4",
     "shadow-sm",
   ),
   {
     variants: {
       variant: {
-        success: "border-l-[#10B981]",
-        error: "border-l-[#BA1A1A]",
-        warning: "border-l-[#F59E0B]",
+        success: "border-l-success",
+        error: "border-l-destructive",
+        warning: "border-l-warning",
         info: "border-l-primary",
       },
     },
@@ -29,11 +29,11 @@ const alertVariants = cva(
 
 const iconMap = {
   success: (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <circle cx="10" cy="10" r="10" fill="#10B981" />
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-success">
+      <circle cx="10" cy="10" r="10" fill="currentColor" />
       <path
         d="M6 10L9 13L14 7"
-        stroke="white"
+        stroke="var(--success-foreground)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -41,21 +41,21 @@ const iconMap = {
     </svg>
   ),
   error: (
-    <svg width="22" height="19" viewBox="0 0 22 19" fill="none">
-      <path d="M11 0L22 19H0L11 0Z" fill="#BA1A1A" />
-      <path d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z" fill="white" />
+    <svg width="22" height="19" viewBox="0 0 22 19" fill="none" className="text-destructive">
+      <path d="M11 0L22 19H0L11 0Z" fill="currentColor" />
+      <path d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z" fill="var(--destructive-foreground)" />
     </svg>
   ),
   warning: (
-    <svg width="22" height="19" viewBox="0 0 22 19" fill="none">
-      <path d="M11 0L22 19H0L11 0Z" fill="#F59E0B" />
-      <path d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z" fill="white" />
+    <svg width="22" height="19" viewBox="0 0 22 19" fill="none" className="text-warning">
+      <path d="M11 0L22 19H0L11 0Z" fill="currentColor" />
+      <path d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z" fill="var(--warning-foreground)" />
     </svg>
   ),
   info: (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <circle cx="10" cy="10" r="10" fill="#EE5F2F" />
-      <path d="M9 9H11V14H9V9ZM9 6H11V8H9V6Z" fill="white" />
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary">
+      <circle cx="10" cy="10" r="10" fill="currentColor" />
+      <path d="M9 9H11V14H9V9ZM9 6H11V8H9V6Z" fill="var(--primary-foreground)" />
     </svg>
   ),
 };
@@ -88,11 +88,11 @@ function Alert({
       {resolvedIcon && <div className="shrink-0">{resolvedIcon}</div>}
 
       <div className="flex flex-col gap-px">
-        <p className="text-xs font-bold uppercase tracking-[0.025em] text-[#221510]">
+        <p className="text-xs font-bold uppercase tracking-[0.025em] text-foreground">
           {title}
         </p>
         {description && (
-          <p className="text-[11px] text-[#59413a]">{description}</p>
+          <p className="text-[11px] text-muted-foreground">{description}</p>
         )}
       </div>
     </div>

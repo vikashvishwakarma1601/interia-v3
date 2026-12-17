@@ -20,7 +20,7 @@ function OverviewActiveProjectSection({
   return (
     <section
       className={cn(
-        "flex flex-col gap-8 overflow-hidden rounded-xl bg-white p-8 shadow-sm lg:col-span-8",
+        "flex flex-col gap-8 overflow-hidden rounded-xl bg-card p-8 shadow-sm lg:col-span-8",
         className,
       )}
     >
@@ -37,17 +37,17 @@ function OverviewActiveProjectSection({
           <Typography
             variant="headline4"
             as="h2"
-            className="text-3xl font-bold leading-9 text-cta-dark"
+            className="text-3xl font-bold leading-9 text-foreground"
           >
             {HOMEOWNER_ACTIVE_PROJECT.title}
           </Typography>
         </div>
-        <span className="shrink-0 rounded-full bg-orange-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-amber-950">
+        <span className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-foreground">
           {HOMEOWNER_ACTIVE_PROJECT.statusLabel}
         </span>
       </div>
 
-      <div className="relative h-60 w-full min-h-48 overflow-hidden rounded-xl bg-slate-100 lg:h-64">
+      <div className="relative h-60 w-full min-h-48 overflow-hidden rounded-xl bg-muted lg:h-64">
         <Image
           src={HOMEOWNER_ACTIVE_PROJECT.heroImage}
           alt=""
@@ -72,7 +72,7 @@ function OverviewActiveProjectSection({
           </div>
           <Link
             href="/homeowner/consultation"
-            className="shrink-0 rounded-lg bg-white px-4 py-2 text-center text-sm font-bold text-primary shadow-lg transition-opacity hover:opacity-95"
+            className="shrink-0 rounded-lg bg-card px-4 py-2 text-center text-sm font-bold text-primary shadow-lg transition-opacity hover:opacity-95"
           >
             {HOMEOWNER_ACTIVE_PROJECT.timelineCtaLabel}
           </Link>
@@ -81,18 +81,18 @@ function OverviewActiveProjectSection({
 
       <div className="grid gap-4 sm:grid-cols-3">
         {HOMEOWNER_ACTIVE_PROJECT.stats.map((s) => (
-          <div key={s.label} className="rounded-lg bg-canvas p-4">
+          <div key={s.label} className="rounded-lg bg-background p-4">
             <Typography
               variant="caption"
               as="p"
-              className="uppercase tracking-wide text-slate-500"
+              className="uppercase tracking-wide text-muted-foreground"
             >
               {s.label}
             </Typography>
             <Typography
               variant="subtitle1"
               as="p"
-              className="mt-1 font-bold leading-7 text-cta-dark"
+              className="mt-1 font-bold leading-7 text-foreground"
             >
               {s.value}
             </Typography>

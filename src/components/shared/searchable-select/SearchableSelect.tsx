@@ -79,7 +79,7 @@ function SearchableSelect({
       {label && (
         <label
           htmlFor={id}
-          className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-[#59413a]"
+          className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-muted-foreground"
         >
           {label}
         </label>
@@ -92,20 +92,20 @@ function SearchableSelect({
             type="button"
             className={cn(
               "inline-flex h-12 items-center justify-between gap-2",
-              "rounded-lg border border-[#e2e8f0] bg-white px-4",
-              "text-base font-normal text-[#221510]",
+              "rounded-lg border border-border bg-card px-4",
+              "text-base font-normal text-foreground",
               "shadow-sm outline-none transition-all duration-200",
-              "hover:border-[#cbd5e1]",
+              "hover:border-foreground/30",
               "focus:border-primary focus:ring-2 focus:ring-primary/20",
               "data-[state=open]:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary/20",
               "disabled:pointer-events-none disabled:opacity-40",
               fullWidth && "w-full",
             )}
           >
-            <span className={cn(!selectedLabel && "text-[#6b7280]")}>
+            <span className={cn(!selectedLabel && "text-muted-foreground")}>
               {selectedLabel || placeholder}
             </span>
-            <MagnifyingGlass className="size-[18px] shrink-0 text-[#59413a]" />
+            <MagnifyingGlass className="size-[18px] shrink-0 text-muted-foreground" />
           </button>
         </Popover.Trigger>
 
@@ -115,21 +115,21 @@ function SearchableSelect({
             align="start"
             className={cn(
               "z-50 w-(--radix-popover-trigger-width) overflow-hidden",
-              "rounded-xl border border-[#e2e8f0] bg-white",
-              "shadow-[0px_10px_40px_-10px_rgba(238,95,47,0.15)]",
+              "rounded-xl border border-border bg-card",
+              "shadow-lift",
               "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
               "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
             )}
           >
-            <div className="border-b border-[#f1f5f9] px-3 pb-3 pt-3">
+            <div className="border-b border-border px-3 pb-3 pt-3">
               <input
                 ref={inputRef}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={searchPlaceholder}
                 className={cn(
-                  "h-9 w-full rounded-md bg-[#f8fafc] px-3",
-                  "text-sm text-[#221510] placeholder:text-[#6b7280]",
+                  "h-9 w-full rounded-full bg-muted px-3",
+                  "text-sm text-foreground placeholder:text-muted-foreground",
                   "outline-none",
                 )}
               />
@@ -137,7 +137,7 @@ function SearchableSelect({
 
             <div className="max-h-48 overflow-y-auto">
               {filtered.length === 0 ? (
-                <div className="px-4 py-3 text-sm text-[#59413a]/60">
+                <div className="px-4 py-3 text-sm text-muted-foreground/60">
                   No results found.
                 </div>
               ) : (
@@ -151,11 +151,11 @@ function SearchableSelect({
                       onClick={() => handleSelect(option.value)}
                       className={cn(
                         "flex w-full items-center justify-between px-4 py-3",
-                        "text-left text-sm text-[#221510]",
+                        "text-left text-sm text-foreground",
                         "outline-none transition-colors duration-100",
-                        "hover:bg-[rgba(238,95,47,0.05)]",
+                        "hover:bg-primary/5",
                         isSelected &&
-                          "bg-[rgba(238,95,47,0.05)] font-bold text-primary",
+                          "bg-primary/5 font-bold text-primary",
                         "disabled:pointer-events-none disabled:opacity-50",
                       )}
                     >

@@ -36,11 +36,11 @@ function BudgetRoomTypeGrid({
     <div className={cn("flex flex-col gap-6", className)}>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <Icon icon={titleIcon} size="md" className="text-slate-900" />
+          <Icon icon={titleIcon} size="md" className="text-foreground" />
           <Typography
             variant="headline4"
             color="default"
-            className=" text-slate-900"
+            className=" text-foreground"
             as="h4"
           >
             {title}
@@ -49,7 +49,7 @@ function BudgetRoomTypeGrid({
         <Typography
           variant="body"
           color="muted"
-          className="text-slate-500"
+          className="text-muted-foreground"
           as="p"
         >
           {description}
@@ -67,17 +67,17 @@ function BudgetRoomTypeGrid({
                 "flex flex-col gap-4 rounded-xl border p-5 text-left shadow-sm transition-colors cursor-pointer",
                 selected
                   ? "border-2 border-primary bg-primary/[0.05]"
-                  : "border border-slate-200 bg-white hover:border-slate-300",
+                  : "border border-border bg-card hover:border-border",
               )}
             >
               <div className="flex h-7 items-center">
-                <Icon icon={opt.icon} size="lg" className="text-slate-900" />
+                <Icon icon={opt.icon} size="lg" className="text-foreground" />
               </div>
               <div className="flex flex-col gap-1">
                 <Typography
                   variant="bodyBold"
                   color="default"
-                  className="text-base text-slate-900"
+                  className="text-base text-foreground"
                   as="span"
                 >
                   {opt.title}
@@ -85,7 +85,7 @@ function BudgetRoomTypeGrid({
                 <Typography
                   variant="caption"
                   color="muted"
-                  className="text-slate-500"
+                  className="text-muted-foreground"
                   as="span"
                 >
                   {opt.subtitle}

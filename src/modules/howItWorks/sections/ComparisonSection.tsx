@@ -21,14 +21,14 @@ function ComparisonSection() {
           id="comparison-heading"
           as="h2"
           variant="headline2"
-          className="font-extralight text-slate-900 md:text-3xl md:leading-9"
+          className="font-normal text-foreground md:text-3xl md:leading-9"
         >
           Why Interia?
         </Typography>
         <Typography
           variant="body"
           color="muted"
-          className="font-extralight text-slate-600"
+          className="font-normal text-muted-foreground"
         >
           See how we compare to traditional freelance methods.
         </Typography>
@@ -37,14 +37,14 @@ function ComparisonSection() {
       <div className="mt-12 overflow-x-auto rounded-xl border border-primary/10">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-primary/10 bg-canvas">
-              <th className="p-6 font-semibold text-slate-900" scope="col">
+            <tr className="border-b border-primary/10 bg-background">
+              <th className="p-6 font-semibold text-foreground" scope="col">
                 Feature
               </th>
               <th className="p-6 font-semibold text-primary" scope="col">
                 Interia platform
               </th>
-              <th className="p-6 font-semibold text-slate-600" scope="col">
+              <th className="p-6 font-semibold text-muted-foreground" scope="col">
                 Traditional freelancing
               </th>
             </tr>
@@ -55,29 +55,29 @@ function ComparisonSection() {
                 key={row.feature}
                 className="border-b border-primary/10 last:border-b-0"
               >
-                <th className="p-6 font-normal text-slate-900" scope="row">
+                <th className="p-6 font-normal text-foreground" scope="row">
                   {row.feature}
                 </th>
                 <td className="p-6">
-                  <span className="flex items-center gap-2 text-slate-800">
+                  <span className="flex items-center gap-2 text-foreground">
                     <Icon
                       icon={CheckCircle}
                       iconVariant="lucide"
                       size="md"
                       color="success"
-                      className="fill-emerald-600 text-emerald-600"
+                      className="fill-success text-success"
                     />
                     {row.interia}
                   </span>
                 </td>
                 <td className="p-6">
-                  <span className="flex items-center gap-2 text-slate-600">
+                  <span className="flex items-center gap-2 text-muted-foreground">
                     <Icon
                       icon={XCircle}
                       iconVariant="lucide"
                       size="md"
                       color="inherit"
-                      className="text-slate-400"
+                      className="text-muted-foreground"
                     />
                     {row.traditional}
                   </span>

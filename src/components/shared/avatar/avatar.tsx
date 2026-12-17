@@ -8,7 +8,7 @@ import { Avatar as RadixAvatar } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const avatarVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted",
   {
     variants: {
       size: {

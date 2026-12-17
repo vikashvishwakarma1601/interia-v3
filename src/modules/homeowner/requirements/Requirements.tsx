@@ -32,8 +32,8 @@ function RequirementProjectCard({
   const badgeDark = project.statusBadge === "receiving-bids-dark";
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-100/80 bg-white shadow-sm">
-      <div className="relative h-64 w-full overflow-hidden bg-slate-100">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm">
+      <div className="relative h-64 w-full overflow-hidden bg-muted">
         <Image
           src={project.imageUrl}
           alt=""
@@ -44,8 +44,8 @@ function RequirementProjectCard({
         <div className="absolute right-3 top-3">
           <span
             className={cn(
-              "inline-flex rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-md backdrop-blur-sm",
-              badgeDark ? "bg-cta-dark/90" : "bg-primary/90",
+              "inline-flex rounded-full px-3 py-1 text-[10px] font-normal uppercase tracking-widest text-white shadow-md backdrop-blur-sm",
+              badgeDark ? "bg-primary/90" : "bg-primary/90",
             )}
           >
             {project.statusLabel}
@@ -67,7 +67,7 @@ function RequirementProjectCard({
           </Typography>
           <Typography variant="bodySmall">{project.titleLines[1]}</Typography>
         </div>
-        <div className="flex items-center gap-2 text-slate-400">
+        <div className="flex items-center gap-2 text-muted-foreground">
           <Icon
             icon={project.meta.kind === "map" ? MapPin : ChartBar}
             iconVariant="lucide"
@@ -101,7 +101,7 @@ function SubmitRequirementPlaceholder() {
       <Typography
         variant="headline4"
         color="default"
-        className="text-balance text-cta-dark"
+        className="text-balance text-foreground"
         as="h3"
       >
         Submit New
@@ -134,13 +134,13 @@ function Requirements() {
 
   const h = HOMEOWNER_HUB_HEADER.requirements;
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
+    <div className="flex min-h-0 flex-1 flex-col bg-background">
       <div className="flex-1 overflow-y-auto px-6 pb-14 pt-4 lg:px-10">
         <div className="mx-auto max-w-6xl space-y-6">
           <HomeownerPageHeader eyebrow={h.eyebrow} title={h.title} />
 
           <nav
-            className="mt-4 flex gap-10 border-b border-slate-200/80"
+            className="mt-4 flex gap-10 border-b border-border/80"
             aria-label="Requirement projects"
           >
             {TABS.map((t) => {
@@ -153,8 +153,8 @@ function Requirements() {
                   className={cn(
                     "-mb-px border-b-4 pb-4 text-sm font-bold uppercase tracking-wide transition-colors",
                     active
-                      ? "border-primary text-cta-dark"
-                      : "border-transparent text-slate-400 hover:text-slate-600",
+                      ? "border-primary text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-muted-foreground",
                   )}
                 >
                   {t.label}

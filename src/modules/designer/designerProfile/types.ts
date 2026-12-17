@@ -3,6 +3,7 @@ import type { DesignerServicePackageView } from "@/modules/designer/designerProf
 export interface DesignerProfileStatBlock {
   value: string;
   label: string;
+  showStar?: boolean;
 }
 
 export interface DesignerProfilePortfolioItem {
@@ -15,6 +16,11 @@ export interface DesignerProfilePortfolioItem {
   priceLabel: string;
   materials: string;
   style: string;
+  /** One-line project meta, e.g. "Barcelona · 2,100 sq ft · 2025". */
+  summary: string;
+  imageAlt?: string;
+  /** Cover first, then alternate shots shown in the project lightbox. */
+  galleryUrls: string[];
 }
 
 export interface DesignerRatingBreakdownRow {
@@ -54,6 +60,12 @@ export interface DesignerProfileViewModel {
   locationLabel: string;
   experienceLabel: string;
   focusLabel: string;
+  isVerified: boolean;
+  heroImageUrl: string;
+  heroImageAlt: string;
+  services: string[];
+  portfolioDescription: string;
+  reviewsAverageLabel: string;
   stats: DesignerProfileStatBlock[];
   aboutParagraphs: string[];
   skillTags: string[];

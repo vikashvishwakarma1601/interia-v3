@@ -37,7 +37,7 @@ function BudgetEstimatorResults({
   const crumbs = [BREADCRUMB_HOME, BREADCRUMB_ESTIMATOR, { label: "Results" }];
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col bg-background">
       <BudgetEstimatorAppHeader mode="results" />
       <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-12 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

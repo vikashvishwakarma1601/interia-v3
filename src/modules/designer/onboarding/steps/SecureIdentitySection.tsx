@@ -17,7 +17,7 @@ const securityFeatures = [
 
 export function SecureIdentitySection() {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-slate-800 p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-2xl bg-foreground p-6 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-col gap-2">
         <Typography variant="headline4" color="inherit" className="text-white">
           Step 6: Secure Identity Verification
@@ -25,7 +25,7 @@ export function SecureIdentitySection() {
         <Typography
           variant="bodySmall"
           color="inherit"
-          className="max-w-lg text-slate-300"
+          className="max-w-lg text-muted-foreground/60"
         >
           To maintain the integrity of our professional network, a one-time
           identity verification is required. This enhances your credibility and
@@ -35,7 +35,7 @@ export function SecureIdentitySection() {
           {securityFeatures.map((feature) => (
             <span
               key={feature.label}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-card/10 px-3 py-1 text-xs font-medium text-white"
             >
               <Icon
                 icon={feature.icon}

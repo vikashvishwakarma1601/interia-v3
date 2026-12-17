@@ -43,7 +43,7 @@ function ConsultationInfoStrip({
             <Typography
               variant="bodySmallBold"
               color="default"
-              className="text-cta-dark"
+              className="text-foreground"
               as="span"
             >
               {item.title}
@@ -51,7 +51,7 @@ function ConsultationInfoStrip({
             <Typography
               variant="caption"
               color="muted"
-              className="text-slate-600"
+              className="text-muted-foreground"
               as="span"
             >
               {item.description}

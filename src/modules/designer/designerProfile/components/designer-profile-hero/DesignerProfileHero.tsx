@@ -3,172 +3,163 @@
 import * as React from "react";
 
 import {
-  Buildings,
-  Calendar,
-  Camera,
-  ChatCircle,
-  Clock,
+  BookmarkSimple,
+  EnvelopeSimple,
   MapPin,
-  ShareNetwork,
+  SealCheck,
 } from "@phosphor-icons/react";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
+import { DesignerProfileQuickStats } from "@/modules/designer/designerProfile/components/designer-profile-quick-stats/DesignerProfileQuickStats";
+import type { DesignerProfileStatBlock } from "@/modules/designer/designerProfile/types";
 
-import { Avatar } from "@/components/shared/avatar/avatar";
 import { Icon } from "@/components/shared/icon/icon";
-import { Button, Typography } from "@/components/ui";
+import { Badge } from "@/components/ui/badge/badge";
+import { Button } from "@/components/ui/button/button";
+import { Card } from "@/components/ui/card";
+import { Typography } from "@/components/ui/typography/typography";
 
 interface DesignerProfileHeroProps {
   studioName: string;
-  taglineLines: string[];
-  avatarUrl: string;
+  tagline: string;
+  isVerified: boolean;
   locationLabel: string;
-  experienceLabel: string;
-  focusLabel: string;
-  onBookConsultation?: () => void;
-  onSendMessage?: () => void;
-  onShareProfile?: () => void;
+  styleTags: string[];
+  stats: DesignerProfileStatBlock[];
+  heroImageUrl: string;
+  heroImageAlt: string;
+  isSaved: boolean;
+  onToggleSave: () => void;
+  onEnquire: () => void;
   className?: string;
 }
 
 function DesignerProfileHero({
   studioName,
-  taglineLines,
-  avatarUrl,
+  tagline,
+  isVerified,
   locationLabel,
-  experienceLabel,
-  focusLabel,
-  onBookConsultation,
-  onSendMessage,
-  onShareProfile,
+  styleTags,
+  stats,
+  heroImageUrl,
+  heroImageAlt,
+  isSaved,
+  onToggleSave,
+  onEnquire,
   className,
 }: DesignerProfileHeroProps) {
   return (
-    <div
+    <section
+      aria-labelledby="studio-title"
       className={cn(
-        "flex flex-col gap-8 border-b border-primary/10 pb-8 lg:flex-row lg:items-end lg:justify-between",
+        "grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12",
         className,
       )}
     >
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-        <div className="relative shrink-0">
-          <div className="ring-4 ring-primary/5 ring-offset-0 rounded-full">
-            <Avatar
-              src={avatarUrl}
-              alt=""
-              fallback={studioName}
-              size="2xl"
-              className="size-40 border-0 bg-primary/20 shadow-none"
-            />
-          </div>
-          <button
-            type="button"
-            className="absolute right-1 bottom-1 flex size-8 items-center justify-center rounded-full border-4 border-canvas bg-primary text-white transition-colors hover:bg-primary/90"
-            aria-label="Update profile photo"
+      <div className="flex flex-col gap-6 lg:col-span-6">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {isVerified ? (
+            <Badge
+              variant="primary"
+              size="md"
+              className="uppercase tracking-[0.06em]"
+              leftIcon={
+                <Icon icon={SealCheck} size="xs" weight="fill" color="inherit" />
+              }
+            >
+              Verified Studio
+            </Badge>
+          ) : null}
+          <Badge
+            variant="default"
+            size="md"
+            className="border-transparent bg-secondary uppercase tracking-[0.06em] text-muted-foreground"
+            leftIcon={<Icon icon={MapPin} size="xs" color="inherit" />}
           >
-            <Icon
-              icon={Camera}
-              size="sm"
-              color="inherit"
-              className="text-white"
-            />
-          </button>
+            {locationLabel}
+          </Badge>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <Typography
-            variant="headline1"
-            color="default"
-            className="font-extrabold text-slate-900 text-4xl leading-10 tracking-tight"
+            id="studio-title"
             as="h1"
+            variant="headline1"
+            className="text-balance text-[2rem] leading-[1.2] md:text-[3.5rem] md:leading-[1.1] lg:text-[3.5rem] lg:leading-[1.1]"
           >
             {studioName}
           </Typography>
-          {taglineLines.map((line) => (
-            <Typography
-              key={line}
-              variant="subtitle1"
-              color="muted"
-              className="text-lg leading-7 text-slate-600"
-              as="p"
+          <Typography
+            as="p"
+            variant="body"
+            color="muted"
+            className="max-w-prose text-pretty"
+          >
+            {tagline}
+          </Typography>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {styleTags.map((tag) => (
+            <Badge
+              key={tag}
+              variant="outline"
+              size="md"
+              className="bg-card uppercase tracking-[0.06em]"
             >
-              {line}
-            </Typography>
+              {tag}
+            </Badge>
           ))}
-          <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2">
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+        </div>
+
+        <DesignerProfileQuickStats stats={stats} />
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            type="button"
+            variant="primary"
+            size="lg"
+            leftIcon={
+              <Icon icon={EnvelopeSimple} size="sm" color="inherit" />
+            }
+            onClick={onEnquire}
+          >
+            Make an Enquiry
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            aria-pressed={isSaved}
+            leftIcon={
               <Icon
-                icon={MapPin}
+                icon={BookmarkSimple}
                 size="sm"
-                color="primary"
-                className="text-primary"
-              />
-              {locationLabel}
-            </span>
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-900 opacity-70">
-              <Icon
-                icon={Clock}
-                size="sm"
+                weight={isSaved ? "fill" : "regular"}
                 color="inherit"
-                className="text-slate-900 opacity-70"
               />
-              {experienceLabel}
-            </span>
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-900 opacity-70">
-              <Icon
-                icon={Buildings}
-                size="sm"
-                color="inherit"
-                className="text-slate-900 opacity-70"
-              />
-              {focusLabel}
-            </span>
-          </div>
+            }
+            onClick={onToggleSave}
+          >
+            {isSaved ? "Saved" : "Save Studio"}
+          </Button>
         </div>
       </div>
 
-      <div className="flex w-full shrink-0 flex-col gap-3 sm:max-w-xs lg:w-72">
-        <Button
-          type="button"
-          variant="primary"
-          size="lg"
-          className="h-12 w-full rounded-xl px-8 text-base leading-6 shadow-none"
-          leftIcon={
-            <Icon
-              icon={Calendar}
-              size="md"
-              color="inherit"
-              className="text-white"
-            />
-          }
-          onClick={onBookConsultation}
-        >
-          Book a Consultation
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          className="h-14 w-full rounded-xl border-2 px-8 py-0 text-base leading-6"
-          leftIcon={<Icon icon={ChatCircle} size="md" color="primary" />}
-          onClick={onSendMessage}
-        >
-          Send a Message
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          className="h-14 w-full rounded-xl border-2 px-8 py-0 text-base leading-6"
-          onClick={onShareProfile}
-        >
-          <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-            <Icon icon={ShareNetwork} size="md" color="primary" />
-          </span>
-          Share Profile
-        </Button>
-      </div>
-    </div>
+      <Card className="gap-0 p-3 shadow-sm lg:col-span-6">
+        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-muted">
+          <Image
+            src={heroImageUrl}
+            alt={heroImageAlt}
+            fill
+            priority
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 640px"
+          />
+        </div>
+      </Card>
+    </section>
   );
 }
 

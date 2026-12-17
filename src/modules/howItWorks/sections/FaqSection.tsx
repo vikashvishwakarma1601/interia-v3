@@ -1,12 +1,9 @@
 "use client";
 
-import * as React from "react";
-
 import { faqHomeowner, faqProfessional } from "@/mocks/how-it-works";
 import type { HowItWorksAudience } from "@/modules/howItWorks/components/how-it-works-audience-toggle/HowItWorksAudienceToggle";
 
 import { Accordion } from "@/components/shared/accordion/accordion";
-import { Typography } from "@/components/ui";
 
 interface FaqSectionProps {
   audience: HowItWorksAudience;
@@ -22,23 +19,20 @@ function FaqSection({ audience }: FaqSectionProps) {
   return (
     <section
       id="how-it-works-faq"
-      className="mx-auto w-full max-w-3xl scroll-mt-28 px-4 py-16 sm:px-6 lg:px-8"
+      className="scroll-mt-28 px-4 py-24 sm:px-6 lg:px-12 lg:py-32"
       aria-labelledby="faq-heading"
     >
-      <Typography
-        id="faq-heading"
-        as="h2"
-        variant="headline2"
-        align="center"
-        className="mb-10 font-extralight text-slate-900 md:text-3xl md:leading-9"
-      >
-        {title}
-      </Typography>
-      <Accordion
-        items={items}
-        itemClassName="border border-primary/10 bg-white shadow-sm data-[state=open]:shadow-md"
-        contentTextClassName="text-slate-600"
-      />
+      <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-12 lg:gap-16">
+        <h2
+          id="faq-heading"
+          className="font-display text-[2.5rem] leading-[0.95] font-normal tracking-[-0.02em] md:text-[3.5rem] lg:col-span-4"
+        >
+          {title}
+        </h2>
+        <div className="lg:col-span-8">
+          <Accordion key={audience} items={items} />
+        </div>
+      </div>
     </section>
   );
 }

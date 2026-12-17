@@ -27,15 +27,15 @@ function MessagesInboxColumn({
   onSelect,
 }: MessagesInboxColumnProps) {
   return (
-    <div className="flex w-full flex-col border-slate-100 bg-canvas lg:w-96 lg:max-w-md lg:border-r">
-      <div className="border-b border-slate-200 px-6 py-6">
+    <div className="flex w-full flex-col border-border bg-background lg:w-96 lg:max-w-md lg:border-r">
+      <div className="border-b border-border px-6 py-6">
         <div className="relative mt-4">
           <Icon
             icon={Search}
             iconVariant="lucide"
             size="sm"
             color="inherit"
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             name="search"
@@ -58,8 +58,8 @@ function MessagesInboxColumn({
                 className={cn(
                   "flex w-full gap-4 rounded-xl p-4 text-left transition-colors",
                   isActive
-                    ? "border border-slate-100/80 bg-white shadow-sm ring-1 ring-slate-100"
-                    : "hover:bg-white/60",
+                    ? "border border-border/80 bg-card shadow-sm ring-1 ring-border"
+                    : "hover:bg-card/60",
                 )}
               >
                 <div className="relative shrink-0">
@@ -79,7 +79,7 @@ function MessagesInboxColumn({
                     </div>
                   )}
                   {t.online ? (
-                    <span className="absolute -bottom-1 -right-1 size-3 rounded-full border-2 border-white bg-emerald-500" />
+                    <span className="absolute -bottom-1 -right-1 size-3 rounded-full border-2 border-background bg-success" />
                   ) : null}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ function MessagesInboxColumn({
                     <Typography
                       variant="bodySmallBold"
                       className={cn(
-                        isActive ? "text-slate-900" : "text-slate-800",
+                        isActive ? "text-foreground" : "text-foreground",
                       )}
                       as="span"
                     >
@@ -97,7 +97,7 @@ function MessagesInboxColumn({
                       variant="caption"
                       className={cn(
                         "shrink-0 text-xs font-bold",
-                        isActive ? "text-primary" : "text-slate-400",
+                        isActive ? "text-primary" : "text-muted-foreground",
                       )}
                       as="span"
                     >
@@ -106,7 +106,7 @@ function MessagesInboxColumn({
                   </div>
                   <Typography
                     variant="bodySmall"
-                    className="mt-1 line-clamp-2 text-slate-600"
+                    className="mt-1 line-clamp-2 text-muted-foreground"
                     as="p"
                   >
                     {t.lastPreview}

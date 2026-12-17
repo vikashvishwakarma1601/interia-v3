@@ -27,9 +27,9 @@ function BudgetEstimatorAppHeader({
   return (
     <header
       className={cn(
-        "flex w-full items-center justify-between border-b border-primary/10 bg-white px-6 py-4 lg:px-20",
-        mode === "results" && "bg-white",
-        "sticky top-0 left-0 right-0 z-50 bg-white backdrop-blur-sm shadow-sm",
+        "flex w-full items-center justify-between border-b border-primary/10 bg-card px-6 py-4 lg:px-20",
+        mode === "results" && "bg-card",
+        "sticky top-0 left-0 right-0 z-50 bg-card backdrop-blur-sm shadow-sm",
         className,
       )}
     >
@@ -51,7 +51,7 @@ function BudgetEstimatorAppHeader({
           <Typography
             variant="headline3"
             color="default"
-            className="font-extrabold tracking-tight text-slate-900"
+            className="font-normal tracking-tight text-foreground"
             as="span"
           >
             Interia

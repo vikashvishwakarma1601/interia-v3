@@ -50,7 +50,7 @@ function ConsultationReviewBookingCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div className="flex items-center gap-2 text-slate-600">
+        <div className="flex items-center gap-2 text-muted-foreground">
           <Icon
             icon={CalendarBlank}
             size="sm"
@@ -65,7 +65,7 @@ function ConsultationReviewBookingCard({
         <Typography
           variant="headline3"
           color="default"
-          className="text-cta-dark"
+          className="text-foreground"
           as="h3"
         >
           {expertName}

@@ -22,7 +22,7 @@ import { Icon } from "@/components/shared/icon/icon";
 import { Button, Checkbox, Typography } from "@/components/ui";
 
 const checkboxRootClass =
-  "size-5 rounded border-2 border-contact-body/30 bg-canvas hover:bg-primary/5 data-[state=checked]:border-primary data-[state=checked]:bg-primary";
+  "size-5 rounded border-2 border-foreground/30 bg-background hover:bg-primary/5 data-[state=checked]:border-primary data-[state=checked]:bg-primary";
 
 interface DesignerListingFilterPanelProps {
   filters: DesignerListingFilters;
@@ -41,13 +41,13 @@ function DesignerListingFilterPanel({
 
   return (
     <section
-      className={cn("space-y-8 rounded-2xl bg-white p-6 shadow-sm", className)}
+      className={cn("space-y-8 rounded-2xl bg-card p-6 shadow-sm", className)}
     >
       <div className="flex items-center justify-between">
         <Typography
           variant="headline4"
           color="default"
-          className="text-cta-dark"
+          className="text-foreground"
           as="h2"
         >
           Filters
@@ -67,23 +67,23 @@ function DesignerListingFilterPanel({
         <Typography
           variant="overline"
           color="muted"
-          className="text-contact-body"
+          className="text-muted-foreground"
           as="h3"
         >
           Location
         </Typography>
-        <div className="flex items-center gap-2 rounded-xl bg-canvas p-3">
+        <div className="flex items-center gap-2 rounded-xl bg-background p-3">
           <Icon
             icon={MapPin}
             size="sm"
-            className="shrink-0 text-contact-body"
+            className="shrink-0 text-muted-foreground"
           />
           <DesignerListingSelect
             options={[...LOCATION_OPTIONS]}
             value={filters.location}
             onValueChange={(location) => onFiltersChange({ location })}
             fullWidth
-            triggerClassName="h-auto min-h-0 border-0 bg-transparent px-0 py-0 text-sm font-medium text-cta-dark shadow-none hover:bg-transparent focus:border-0 focus:bg-transparent focus:shadow-none data-[state=open]:border-0 data-[state=open]:bg-transparent data-[state=open]:shadow-none"
+            triggerClassName="h-auto min-h-0 border-0 bg-transparent px-0 py-0 text-sm font-medium text-foreground shadow-none hover:bg-transparent focus:border-0 focus:bg-transparent focus:shadow-none data-[state=open]:border-0 data-[state=open]:bg-transparent data-[state=open]:shadow-none"
           />
         </div>
       </div>
@@ -92,7 +92,7 @@ function DesignerListingFilterPanel({
         <Typography
           variant="overline"
           color="muted"
-          className="text-contact-body"
+          className="text-muted-foreground"
           as="h3"
         >
           Project Type
@@ -134,7 +134,7 @@ function DesignerListingFilterPanel({
           <Typography
             variant="overline"
             color="muted"
-            className="text-contact-body"
+            className="text-muted-foreground"
             as="h3"
           >
             Budget Range

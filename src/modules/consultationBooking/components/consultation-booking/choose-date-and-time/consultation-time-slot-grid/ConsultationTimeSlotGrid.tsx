@@ -35,7 +35,7 @@ function ConsultationTimeSlotGrid({
       <Typography
         variant="headline4"
         color="default"
-        className="text-cta-dark"
+        className="text-foreground"
         as="h2"
       >
         Available times
@@ -62,8 +62,8 @@ function ConsultationTimeSlotGrid({
                   "flex w-full items-center justify-between gap-3 rounded-lg border-2 px-4 py-3 text-left transition-colors",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                   selected
-                    ? "border-primary bg-primary/5 text-cta-dark"
-                    : "border-border bg-muted/40 text-cta-dark hover:border-primary/30",
+                    ? "border-primary bg-primary/5 text-primary-foreground"
+                    : "border-border bg-muted/40 text-foreground hover:border-primary/30",
                 )}
               >
                 <span className="flex items-center gap-2">
@@ -71,7 +71,7 @@ function ConsultationTimeSlotGrid({
                     icon={Clock}
                     size="sm"
                     color="inherit"
-                    className={selected ? "text-primary" : "text-slate-500"}
+                    className={selected ? "text-primary" : "text-muted-foreground"}
                   />
                   <Typography variant="bodySmallBold" as="span">
                     {slot}

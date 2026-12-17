@@ -16,9 +16,9 @@ const variantStyles = {
     iconClass: "text-primary",
   },
   success: {
-    container: "bg-emerald-50 border-emerald-200",
+    container: "bg-success/10 border-success/30",
     icon: ShieldCheck,
-    iconClass: "text-emerald-600",
+    iconClass: "text-success",
   },
   security: {
     container: "bg-teal-50 border-teal-200",

@@ -22,8 +22,8 @@ function RequirementsProcessSection({
   return (
     <section
       className={cn(
-        "mt-8 grid gap-10 rounded-2xl bg-canvas p-8 lg:grid-cols-2 lg:gap-12 lg:p-12",
-        "bg-slate-200/50",
+        "mt-8 grid gap-10 rounded-2xl bg-background p-8 lg:grid-cols-2 lg:gap-12 lg:p-12",
+        "bg-muted/50",
         className,
       )}
     >
@@ -39,7 +39,7 @@ function RequirementsProcessSection({
         <Typography
           variant="headline2"
           color="default"
-          className="text-balance text-3xl leading-tight text-cta-dark"
+          className="text-balance text-3xl leading-tight text-foreground"
           as="h2"
         >
           {titleLines[0]}
@@ -49,7 +49,7 @@ function RequirementsProcessSection({
         <Typography
           variant="body"
           color="default"
-          className="max-w-xl text-pretty text-slate-600 "
+          className="max-w-xl text-pretty text-muted-foreground "
           as="p"
         >
           {body.map((line, i) => (
@@ -60,31 +60,31 @@ function RequirementsProcessSection({
           ))}
         </Typography>
         <div className="flex flex-wrap gap-4 pt-4">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-sm">
             <Icon
               icon={MapPin}
               iconVariant="lucide"
               size="sm"
-              className="text-cta-dark"
+              className="text-foreground"
             />
             <Typography
               variant="caption"
-              className="font-bold uppercase tracking-tight text-cta-dark"
+              className="font-bold uppercase tracking-tight text-foreground"
               as="span"
             >
               Curation
             </Typography>
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-sm">
             <Icon
               icon={ChartBar}
               iconVariant="lucide"
               size="sm"
-              className="text-cta-dark"
+              className="text-foreground"
             />
             <Typography
               variant="caption"
-              className="font-bold uppercase tracking-tight text-cta-dark"
+              className="font-bold uppercase tracking-tight text-foreground"
               as="span"
             >
               Verification

@@ -30,7 +30,7 @@ function DesignerFeedbackExpandedCard({
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm",
+        "flex flex-col overflow-hidden rounded-xl border border-primary/10 bg-card shadow-sm",
         className,
       )}
     >
@@ -48,7 +48,7 @@ function DesignerFeedbackExpandedCard({
               <Typography
                 variant="bodyBold"
                 color="default"
-                className="font-bold text-slate-900"
+                className="font-bold text-foreground"
                 as="p"
               >
                 {review.reviewerName}
@@ -56,7 +56,7 @@ function DesignerFeedbackExpandedCard({
               <Typography
                 variant="caption"
                 color="muted"
-                className="text-slate-500"
+                className="text-muted-foreground"
                 as="p"
               >
                 {review.dateLabel} • {review.projectName}
@@ -79,7 +79,7 @@ function DesignerFeedbackExpandedCard({
         <Typography
           variant="body"
           color="muted"
-          className="leading-relaxed text-slate-600"
+          className="leading-relaxed text-muted-foreground"
           as="p"
         >
           {review.comment}

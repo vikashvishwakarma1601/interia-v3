@@ -66,7 +66,7 @@ export function PortfolioUpdateStep({ onNext, onBack, onClose }: StepProps) {
         <button
           type="button"
           onClick={addProject}
-          className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 py-4 text-sm font-medium text-slate-500 transition-colors hover:border-primary hover:text-primary"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border py-4 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
         >
           + Add Another Project
         </button>
