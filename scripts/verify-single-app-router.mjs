@@ -10,13 +10,13 @@ const srcApp = resolve(root, "src", "app");
 if (existsSync(legacyApp) && existsSync(srcApp)) {
   console.error(
     "\n❌ Both `app/` and `src/app/` exist. Next.js will break CSS paths (e.g. ../styles/tokens.css).\n" +
-      "   Run: rm -rf app\n",
+    "   Run: rm -rf app\n",
   );
   process.exit(1);
 }
 
 if (!existsSync(srcApp)) {
-  console.error("\n❌ Missing `src/app/`. Restore from Interia or run merge scripts.\n");
+  console.error("\n❌ Missing `src/app/`.\n");
   process.exit(1);
 }
 

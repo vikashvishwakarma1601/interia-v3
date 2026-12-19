@@ -2,11 +2,12 @@
 
 import * as React from "react";
 
-import { CaretDown } from "@phosphor-icons/react";
+import { CaretDown } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
+import { Button } from "@/components/ui";
 
 export type InspirationFilterId =
   | "all"
@@ -49,7 +50,8 @@ function InspirationFilterPills({
       {pills.map((pill) => {
         const isActive = activeId === pill.id;
         return (
-          <button
+          <Button
+            variant="plain"
             key={pill.id}
             type="button"
             role="tab"
@@ -72,7 +74,7 @@ function InspirationFilterPills({
                 aria-hidden
               />
             ) : null}
-          </button>
+          </Button>
         );
       })}
     </div>

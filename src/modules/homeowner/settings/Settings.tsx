@@ -4,7 +4,8 @@ import * as React from "react";
 
 import { toast } from "sonner";
 
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_SETTINGS_DEFAULT_AVATAR } from "@/mocks/homeowner-settings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
 import { HomeownerPageHeader } from "@/modules/homeowner/components/homeowner-hub/HomeownerPageHeader";
 import { NotificationsSection } from "@/modules/homeowner/settings/sections/NotificationsSection";
 import { PersonalSection } from "@/modules/homeowner/settings/sections/PersonalSection";
@@ -13,12 +14,9 @@ import { SecuritySection } from "@/modules/homeowner/settings/sections/SecurityS
 
 import { Button } from "@/components/ui";
 
-const DEFAULT_AVATAR =
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=192&h=192&fit=crop&q=80";
-
 function Settings() {
   const [profileSrc, setProfileSrc] = React.useState<string | undefined>(
-    DEFAULT_AVATAR,
+    HOMEOWNER_SETTINGS_DEFAULT_AVATAR,
   );
 
   const h = HOMEOWNER_HUB_HEADER.settings;

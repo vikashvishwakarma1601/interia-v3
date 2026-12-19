@@ -2,36 +2,26 @@
 
 import * as React from "react";
 
-import { Bell } from "@phosphor-icons/react";
+import { Bell } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { CharSwap } from "@/components/shared/char-swap/CharSwap";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
+import { NAVBAR_LINKS } from "@/components/shared/navbar/constants";
 import UserDropdown from "@/components/shared/navbar/UserDropdown";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
 
 import { useAuth } from "@/hooks/useAuth";
-
-interface NavLink {
-  label: string;
-  href: string;
-}
+import { Button } from "@/components/ui";
 
 interface NavbarProps {
   variant?: "light" | "dark";
   activeLink?: string;
   className?: string;
 }
-
-const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Designers", href: "/designer" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "Services", href: "/services" },
-];
 
 function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -72,7 +62,7 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
 
         <div className="flex items-center justify-end gap-3 lg:gap-6">
           <div className="hidden items-center gap-6 lg:flex">
-            {NAV_LINKS.map((link) => {
+            {NAVBAR_LINKS.map((link) => {
               const isActive = activeLink === link.href;
               return (
                 <Link
@@ -93,7 +83,8 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
 
           {isAuthenticated ? (
             <div className="flex items-center gap-3">
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 className={cn(
                   "hidden size-11 cursor-pointer items-center justify-center rounded-full border border-border lg:flex",
@@ -103,7 +94,7 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
                 aria-label="Notifications"
               >
                 <Icon icon={Bell} size="md" color="inherit" />
-              </button>
+              </Button>
               <UserDropdown />
             </div>
           ) : (
@@ -126,7 +117,8 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
             </div>
           )}
 
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             className="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-[12px] bg-foreground/8 lg:hidden"
@@ -147,13 +139,11 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
                 )}
               />
             </span>
-          </button>
+          </Button>
         </div>
       </div>
 
-      <div
-        className={cn("nav-menu lg:hidden", mobileOpen && "is-open")}
-      >
+      <div className={cn("nav-menu lg:hidden", mobileOpen && "is-open")}>
         <div className="overflow-hidden" inert={!mobileOpen}>
           <div
             className={cn(
@@ -161,7 +151,7 @@ function Navbar({ variant = "light", activeLink, className }: NavbarProps) {
               isDark ? "text-primary-foreground" : "text-foreground",
             )}
           >
-            {NAV_LINKS.map((link) => {
+            {NAVBAR_LINKS.map((link) => {
               const isActive = activeLink === link.href;
               return (
                 <Link

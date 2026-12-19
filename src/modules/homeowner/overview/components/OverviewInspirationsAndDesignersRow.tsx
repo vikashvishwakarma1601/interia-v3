@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { Heart, Search, Plus } from "lucide-react";
+import { Heart, Search, Plus } from "@/icons/lucide";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,7 +12,7 @@ import {
 } from "@/mocks/homeowner-overview";
 
 import { Avatar } from "@/components/shared/avatar/avatar";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 function OverviewInspirationsAndDesignersRow() {

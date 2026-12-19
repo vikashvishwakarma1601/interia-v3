@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { CloudArrowUp, ImageSquare } from "@phosphor-icons/react";
+import { CloudArrowUp, ImageSquare } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 interface FileUploadZoneProps {
@@ -76,7 +76,8 @@ function FileUploadZone({
         onDrop={handleDrop}
         className={cn("relative", className)}
       >
-        <button
+        <Button
+          variant="plain"
           type="button"
           onClick={() => inputRef.current?.click()}
           className={cn(
@@ -93,7 +94,7 @@ function FileUploadZone({
           <Typography variant="caption" color="muted">
             {description ?? `JPG, PNG up to ${maxSizeMB} MB each`}
           </Typography>
-        </button>
+        </Button>
         {fileInput}
       </div>
     );

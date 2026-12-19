@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { X } from "@phosphor-icons/react";
+import { X } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import { DesignerListingFilterPanel } from "@/modules/designer/designerListing/components/DesignerListingFilterPanel";
 import type { DesignerListingFilters } from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 interface DesignerListingFilterDrawerProps {
@@ -39,7 +39,8 @@ function DesignerListingFilterDrawer({
 
   return (
     <>
-      <button
+      <Button
+        variant="plain"
         type="button"
         aria-hidden={!open}
         className={cn(

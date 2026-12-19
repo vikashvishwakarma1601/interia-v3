@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { Briefcase, House } from "@phosphor-icons/react";
-
 import { cn } from "@/lib/utils";
+import { HOW_IT_WORKS_AUDIENCE_OPTIONS } from "@/modules/howItWorks/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
+import { Button } from "@/components/ui";
 
 type HowItWorksAudience = "homeowners" | "professionals";
 
@@ -15,12 +15,6 @@ interface HowItWorksAudienceToggleProps {
   onChange: (next: HowItWorksAudience) => void;
   className?: string;
 }
-
-const OPTIONS: { id: HowItWorksAudience; label: string; icon: typeof House }[] =
-  [
-    { id: "homeowners", label: "For Homeowners", icon: House },
-    { id: "professionals", label: "For Professionals", icon: Briefcase },
-  ];
 
 function HowItWorksAudienceToggle({
   value,
@@ -37,10 +31,11 @@ function HowItWorksAudienceToggle({
       aria-label="Choose how Interia works for you"
     >
       <div className="flex h-18 w-full max-w-7xl items-stretch justify-center gap-10 px-6 sm:px-10 lg:px-20">
-        {OPTIONS.map((opt) => {
+        {HOW_IT_WORKS_AUDIENCE_OPTIONS.map((opt) => {
           const selected = value === opt.id;
           return (
-            <button
+            <Button
+              variant="plain"
               key={opt.id}
               type="button"
               role="tab"
@@ -68,7 +63,7 @@ function HowItWorksAudienceToggle({
                   aria-hidden
                 />
               ) : null}
-            </button>
+            </Button>
           );
         })}
       </div>

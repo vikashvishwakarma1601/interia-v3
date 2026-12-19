@@ -2,7 +2,10 @@
 
 import * as React from "react";
 
-import { onboardingHomeSteps, onboardingProSteps } from "@/mocks/how-it-works";
+import {
+  onboardingHomeSteps,
+  onboardingProSteps,
+} from "@/modules/howItWorks/constants";
 import type { HowItWorksAudience } from "@/modules/howItWorks/components/how-it-works-audience-toggle/HowItWorksAudienceToggle";
 
 import { Typography } from "@/components/ui";
@@ -46,8 +49,9 @@ function HowItWorksOnboardingSection({
           </Typography>
         </div>
         <div
-          className={`mt-10 grid gap-8 sm:grid-cols-2 ${audience === "professionals" ? "lg:grid-cols-4" : "lg:grid-cols-3"
-            }`}
+          className={`mt-10 grid gap-8 sm:grid-cols-2 ${
+            audience === "professionals" ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          }`}
         >
           {steps.map((step) => (
             <div

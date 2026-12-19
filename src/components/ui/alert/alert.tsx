@@ -29,7 +29,13 @@ const alertVariants = cva(
 
 const iconMap = {
   success: (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-success">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="text-success"
+    >
       <circle cx="10" cy="10" r="10" fill="currentColor" />
       <path
         d="M6 10L9 13L14 7"
@@ -41,21 +47,48 @@ const iconMap = {
     </svg>
   ),
   error: (
-    <svg width="22" height="19" viewBox="0 0 22 19" fill="none" className="text-destructive">
+    <svg
+      width="22"
+      height="19"
+      viewBox="0 0 22 19"
+      fill="none"
+      className="text-destructive"
+    >
       <path d="M11 0L22 19H0L11 0Z" fill="currentColor" />
-      <path d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z" fill="var(--destructive-foreground)" />
+      <path
+        d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z"
+        fill="var(--destructive-foreground)"
+      />
     </svg>
   ),
   warning: (
-    <svg width="22" height="19" viewBox="0 0 22 19" fill="none" className="text-warning">
+    <svg
+      width="22"
+      height="19"
+      viewBox="0 0 22 19"
+      fill="none"
+      className="text-warning"
+    >
       <path d="M11 0L22 19H0L11 0Z" fill="currentColor" />
-      <path d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z" fill="var(--warning-foreground)" />
+      <path
+        d="M10 7V11H12V7H10ZM10 13V15H12V13H10Z"
+        fill="var(--warning-foreground)"
+      />
     </svg>
   ),
   info: (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="text-primary"
+    >
       <circle cx="10" cy="10" r="10" fill="currentColor" />
-      <path d="M9 9H11V14H9V9ZM9 6H11V8H9V6Z" fill="var(--primary-foreground)" />
+      <path
+        d="M9 9H11V14H9V9ZM9 6H11V8H9V6Z"
+        fill="var(--primary-foreground)"
+      />
     </svg>
   ),
 };

@@ -1,4 +1,4 @@
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
+import { DESIGNER_ONBOARDING_TOTAL_STEPS } from "@/modules/designer/onboarding/constants";
 
 /** Step subtitles aligned with Figma “Designer Onboarding” frames (node 6:2). */
 export const designerOnboardingStepSubtitle: Record<number, string> = {
@@ -12,6 +12,7 @@ export const designerOnboardingStepSubtitle: Record<number, string> = {
 
 export function getDesignerOnboardingSubtitle(step: number): string {
   return (
-    designerOnboardingStepSubtitle[step] ?? `Step ${step} of ${TOTAL_STEPS}`
+    designerOnboardingStepSubtitle[step] ??
+    `Step ${step} of ${DESIGNER_ONBOARDING_TOTAL_STEPS}`
   );
 }

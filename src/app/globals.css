@@ -45,6 +45,23 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-sage: var(--sage);
+  --color-sage-tint: var(--sage-tint);
+  --color-on-sage-tint: var(--on-sage-tint);
+  --color-sand: var(--sand);
+  --color-mist: var(--mist);
+  --color-periwinkle: var(--periwinkle);
+  --color-trend-up: var(--trend-up);
+  --color-on-trend-up: var(--on-trend-up);
+  --color-trend-down: var(--trend-down);
+  --color-on-trend-down: var(--on-trend-down);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
 
   --font-sans: var(--font-instrument-sans), sans-serif;
   --font-display: var(--font-instrument-serif), "Iowan Old Style", Palatino, serif;
@@ -131,6 +148,9 @@
   h3 {
     font-family: var(--font-display), "Iowan Old Style", Palatino, serif;
     letter-spacing: -0.02em;
+  }
+  [data-theme="professional"] :is(h1, h2, h3):not(.font-display) {
+    font-family: var(--font-instrument-sans), sans-serif;
   }
   ::selection {
     background: var(--primary);
@@ -374,4 +394,42 @@
     opacity: 1;
     transform: none;
   }
+}
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.bar-hatched {
+  background-color: var(--sage);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--primary-foreground) 14%, transparent),
+    color-mix(in srgb, var(--primary-foreground) 14%, transparent) 4px,
+    transparent 4px,
+    transparent 10px
+  );
 }

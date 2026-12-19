@@ -20,7 +20,7 @@ function OverviewActiveProjectSection({
   return (
     <section
       className={cn(
-        "flex flex-col gap-8 overflow-hidden rounded-xl bg-card p-8 shadow-sm lg:col-span-8",
+        "flex flex-col gap-8 overflow-hidden rounded-xl border border-border bg-card p-8 shadow-sm lg:col-span-8",
         className,
       )}
     >

@@ -2,22 +2,19 @@
 
 import { useState } from "react";
 
-import { AxiosError } from "axios";
-import { Eye, EyeOff, Mail, User, Lock } from "lucide-react";
+import { Eye, EyeOff, Mail, User, Lock } from "@/icons/lucide";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Controller, FormProvider } from "react-hook-form";
-import { toast } from "sonner";
 
-import { SignUp } from "@/lib/AuthSession";
-import { CREATE_ACC_DEFAULT_VALUES } from "@/modules/auth/constants";
+import { CREATE_ACC_DEFAULT_VALUES } from "@/mocks/auth";
 import { CreateAccountLeftPanel } from "@/modules/auth/createAccount/LeftPanel";
 import { CREATE_ACCOUNT_SCHEMA } from "@/modules/auth/schemas";
-import { GoogleIcon } from "@/modules/auth/shared/GoogleIcon";
+import { GoogleIcon } from "@/icons/GoogleIcon";
 
 import { AuthLayout } from "@/components/shared/auth-layout/AuthLayout";
 import { DividerWithText } from "@/components/shared/divider-with-text/DividerWithText";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { SocialButton } from "@/components/shared/social-button/SocialButton";
 import { Button, Input, Checkbox, Typography } from "@/components/ui";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -35,27 +32,13 @@ export default function CreateAccount() {
 
   const { control, handleSubmit } = form;
 
-  const onSubmit = async (body: {
+  const onSubmit = (body: {
     email: string;
     password: string;
     name: string;
     acceptTerms: boolean;
   }) => {
-    try {
-      const result = await SignUp(body);
-      if (result.status == 201) {
-        router.replace(
-          `/auth/verify-otp?email=${encodeURIComponent(body.email)}`,
-        );
-      }
-    } catch (err: unknown) {
-      if (err instanceof AxiosError) {
-        toast.error(
-          err.response?.data?.message ??
-            "Sign up failed. Please try again in few minute.",
-        );
-      }
-    }
+    router.replace(`/auth/verify-otp?email=${encodeURIComponent(body.email)}`);
   };
 
   return (
@@ -171,7 +154,8 @@ export default function CreateAccount() {
                           <Icon icon={Lock} size="md" color="inherit" />
                         }
                         rightElement={
-                          <button
+                          <Button
+                            variant="plain"
                             type="button"
                             onClick={() => setShowPassword((v) => !v)}
                             className="flex items-center cursor-pointer text-muted-foreground hover:text-muted-foreground"
@@ -184,7 +168,7 @@ export default function CreateAccount() {
                               size="md"
                               color="inherit"
                             />
-                          </button>
+                          </Button>
                         }
                         aria-invalid={fieldState.invalid}
                       />

@@ -2,17 +2,17 @@
 
 import * as React from "react";
 
-import { MapPin } from "@phosphor-icons/react";
+import { MapPin } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import {
   HOMEPAGE_MATCHER,
   HOMEPAGE_SECTION_IDS,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
-import { Typography, Input } from "@/components/ui";
+import { Typography, Input, Button } from "@/components/ui";
 
 function MatcherSection() {
   const m = HOMEPAGE_MATCHER;
@@ -35,11 +35,7 @@ function MatcherSection() {
                 {m.eyebrow}
               </span>
             </Typography>
-            <Typography
-              as="h2"
-              variant="headline1"
-              className="text-foreground"
-            >
+            <Typography as="h2" variant="headline1" className="text-foreground">
               <span>{m.titleLead}</span>
               <span>{m.titleAccent}</span>
               <span>{m.titleEnd}</span>
@@ -95,7 +91,8 @@ function MatcherSection() {
                 {m.aesthetic.options.map((opt) => {
                   const selected = aesthetic === opt.id;
                   return (
-                    <button
+                    <Button
+                      variant="plain"
                       key={opt.id}
                       type="button"
                       onClick={() => setAesthetic(opt.id)}
@@ -120,7 +117,7 @@ function MatcherSection() {
                       >
                         {opt.hint}
                       </Typography>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -143,7 +140,8 @@ function MatcherSection() {
                 {m.budget.options.map((opt) => {
                   const selected = budget === opt;
                   return (
-                    <button
+                    <Button
+                      variant="plain"
                       key={opt}
                       type="button"
                       onClick={() => setBudget(opt)}
@@ -155,7 +153,7 @@ function MatcherSection() {
                       )}
                     >
                       {opt}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

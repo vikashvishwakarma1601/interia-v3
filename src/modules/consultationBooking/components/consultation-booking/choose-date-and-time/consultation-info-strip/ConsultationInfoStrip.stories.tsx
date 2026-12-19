@@ -1,4 +1,4 @@
-import { Clock, Globe, ShieldCheck } from "@phosphor-icons/react";
+import { Clock, Globe, ShieldCheck } from "@/icons/phosphor";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { ConsultationInfoStrip } from "@/modules/consultationBooking/components/consultation-booking/choose-date-and-time/consultation-info-strip/ConsultationInfoStrip";

@@ -2,17 +2,17 @@
 
 import * as React from "react";
 
-import { Eye, EyeSlash, User, Envelope, Lock } from "@phosphor-icons/react";
+import { Eye, EyeSlash, User, Envelope, Lock } from "@/icons/phosphor";
 import Link from "next/link";
 
-import { GoogleIcon } from "@/modules/auth/shared/GoogleIcon";
+import { GoogleIcon } from "@/icons/GoogleIcon";
 import { CreateAccountLeftPanel } from "@/modules/designer/onboarding/steps/CreateAccountLeftPanel";
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
+import { DESIGNER_ONBOARDING_TOTAL_STEPS } from "@/modules/designer/onboarding/constants";
 import type { StepProps } from "@/modules/designer/onboarding/types";
 
 import { AuthLayout } from "@/components/shared/auth-layout/AuthLayout";
 import { DividerWithText } from "@/components/shared/divider-with-text/DividerWithText";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { ProfilePhotoUpload } from "@/components/shared/profile-photo-upload/ProfilePhotoUpload";
 import { SocialButton } from "@/components/shared/social-button/SocialButton";
 import { StepProgress } from "@/components/shared/step-progress/StepProgress";
@@ -26,7 +26,7 @@ export function CreateAccountStep({ onNext }: StepProps) {
       <div className="flex w-full max-w-md flex-col gap-6">
         <StepProgress
           currentStep={1}
-          totalSteps={TOTAL_STEPS}
+          totalSteps={DESIGNER_ONBOARDING_TOTAL_STEPS}
           label="Step 1 of 6"
           className="pb-2"
         />
@@ -63,7 +63,8 @@ export function CreateAccountStep({ onNext }: StepProps) {
             placeholder="••••••••"
             leftElement={<Icon icon={Lock} size="md" color="inherit" />}
             rightElement={
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
@@ -74,7 +75,7 @@ export function CreateAccountStep({ onNext }: StepProps) {
                   size="md"
                   color="inherit"
                 />
-              </button>
+              </Button>
             }
           />
 

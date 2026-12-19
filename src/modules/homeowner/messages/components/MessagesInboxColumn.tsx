@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { Search } from "lucide-react";
+import { Search } from "@/icons/lucide";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import type { HomeownerChatThread } from "@/mocks/homeowner-messages";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Input, Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Input, Typography, Button } from "@/components/ui";
 
 type MessagesInboxColumnProps = {
   query: string;
@@ -52,13 +52,14 @@ function MessagesInboxColumn({
           const isActive = t.id === activeId;
           return (
             <li key={t.id}>
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 onClick={() => onSelect(t.id)}
                 className={cn(
                   "flex w-full gap-4 rounded-xl p-4 text-left transition-colors",
                   isActive
-                    ? "border border-border/80 bg-card shadow-sm ring-1 ring-border"
+                    ? "border border-border bg-card shadow-sm"
                     : "hover:bg-card/60",
                 )}
               >
@@ -118,7 +119,7 @@ function MessagesInboxColumn({
                     aria-hidden
                   />
                 ) : null}
-              </button>
+              </Button>
             </li>
           );
         })}

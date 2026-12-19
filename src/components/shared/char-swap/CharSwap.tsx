@@ -16,7 +16,10 @@ function CharSwap({ text, className }: CharSwapProps) {
             key={`${index}-${glyph}`}
             className="relative inline-block h-[1.25em] overflow-hidden leading-[1.25]"
           >
-            <span className="char-face block" style={{ transitionDelay: delay }}>
+            <span
+              className="char-face block"
+              style={{ transitionDelay: delay }}
+            >
               {glyph}
             </span>
             <span

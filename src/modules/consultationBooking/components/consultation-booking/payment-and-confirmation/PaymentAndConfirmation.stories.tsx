@@ -2,16 +2,19 @@
 
 import * as React from "react";
 
-import { Lock } from "@phosphor-icons/react";
+import { Lock } from "@/icons/phosphor";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { format } from "date-fns";
 import { fn } from "storybook/test";
 
 import {
-  CONSULTATION_TYPE_OPTIONS,
+  CONSULTATION_REVIEW_IMAGE,
   EXPERT,
-  SERVICE_CHARGE,
 } from "@/mocks/consultation-booking";
+import {
+  CONSULTATION_TYPE_OPTIONS,
+  SERVICE_CHARGE,
+} from "@/modules/consultationBooking/constants";
 import type { ConsultationPaymentMethod } from "@/modules/consultationBooking/components/consultation-booking";
 import { ConsultationBookingStepHeader } from "@/modules/consultationBooking/components/consultation-booking/common/consultation-booking-step-header/ConsultationBookingStepHeader";
 import { ConsultationOrderSummary } from "@/modules/consultationBooking/components/consultation-booking/payment-and-confirmation/consultation-order-summary/ConsultationOrderSummary";
@@ -19,7 +22,7 @@ import { ConsultationPaymentMethodToggle } from "@/modules/consultationBooking/c
 import { ConsultationReviewBookingCard } from "@/modules/consultationBooking/components/consultation-booking/payment-and-confirmation/consultation-review-booking-card/ConsultationReviewBookingCard";
 import { CONSULTATION_SCREEN_PHASES } from "@/modules/consultationBooking/StepMeta";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Input, Typography } from "@/components/ui";
 
 const meta = {
@@ -77,7 +80,7 @@ export const AllComponents: Story = {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:items-start">
             <div className="flex flex-col gap-8">
               <ConsultationReviewBookingCard
-                imageSrc="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=640&q=80"
+                imageSrc={CONSULTATION_REVIEW_IMAGE}
                 imageAlt="Consultation preview"
                 dateTimeLabel={dateTimeLabel}
                 expertName={`Dr. ${EXPERT.name}`}

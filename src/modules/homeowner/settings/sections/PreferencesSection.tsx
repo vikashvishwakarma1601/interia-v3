@@ -2,50 +2,38 @@
 
 import * as React from "react";
 
-import { X } from "lucide-react";
+import { X } from "@/icons/lucide";
 
 import { cn } from "@/lib/utils";
 import { DashboardSettingsSection } from "@/modules/homeowner/components/dashboard-settings-section/DashboardSettingsSection";
+import {
+  HOMEOWNER_SETTINGS_BUDGET_OPTIONS,
+  HOMEOWNER_SETTINGS_EXTRA_STYLES,
+  HOMEOWNER_SETTINGS_PROJECT_TYPE_OPTIONS,
+} from "@/modules/homeowner/settings/constants";
+import { HOMEOWNER_SETTINGS_INITIAL_STYLES } from "@/mocks/homeowner-settings";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Select } from "@/components/ui";
-
-const BUDGET_OPTIONS = [
-  { value: "50-100", label: "$50k - $100k" },
-  { value: "100-250", label: "$100k - $250k" },
-  { value: "250-500", label: "$250k - $500k" },
-  { value: "500+", label: "$500k+" },
-];
-
-const PROJECT_TYPE_OPTIONS = [
-  { value: "full", label: "Full Renovation" },
-  { value: "partial", label: "Partial Remodel" },
-  { value: "new", label: "New Build" },
-  { value: "staging", label: "Staging Only" },
-];
-
-const EXTRA_STYLES = ["Japandi", "Industrial", "Scandi", "Coastal"] as const;
-
-type StyleId = string;
-
-const INITIAL_STYLES: { id: StyleId; label: string }[] = [
-  { id: "brutalist", label: "Brutalist" },
-  { id: "mid-century", label: "Mid-Century" },
-];
+import { Icon } from "@/icons/Icon";
+import { Select, Button } from "@/components/ui";
 
 function PreferencesSection() {
-  const [styles, setStyles] = React.useState(INITIAL_STYLES);
+  const [styles, setStyles] = React.useState<{ id: string; label: string }[]>([
+    ...HOMEOWNER_SETTINGS_INITIAL_STYLES,
+  ]);
   const [extraIndex, setExtraIndex] = React.useState(0);
 
   const addStyle = () => {
-    const next = EXTRA_STYLES[extraIndex % EXTRA_STYLES.length];
+    const next =
+      HOMEOWNER_SETTINGS_EXTRA_STYLES[
+        extraIndex % HOMEOWNER_SETTINGS_EXTRA_STYLES.length
+      ];
     setExtraIndex((i) => i + 1);
     const id = `extra-${extraIndex}`;
     if (styles.some((s) => s.label === next)) return;
     setStyles((s) => [...s, { id, label: next }]);
   };
 
-  const removeStyle = (id: StyleId) => {
+  const removeStyle = (id: string) => {
     setStyles((s) => s.filter((x) => x.id !== id));
   };
 
@@ -71,7 +59,8 @@ function PreferencesSection() {
                 <span className="text-xs font-bold uppercase tracking-wide">
                   {s.label}
                 </span>
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   className="rounded-full p-0.5 text-primary hover:bg-primary/10"
                   aria-label={`Remove ${s.label}`}
@@ -84,16 +73,17 @@ function PreferencesSection() {
                     color="inherit"
                     className="text-primary"
                   />
-                </button>
+                </Button>
               </span>
             ))}
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="rounded-full bg-muted px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-muted"
               onClick={addStyle}
             >
               + Add Style
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -101,7 +91,7 @@ function PreferencesSection() {
           <Select
             label="Budget Range"
             name="budget"
-            options={BUDGET_OPTIONS}
+            options={[...HOMEOWNER_SETTINGS_BUDGET_OPTIONS]}
             defaultValue="100-250"
             placeholder="Select budget"
             fullWidth
@@ -109,7 +99,7 @@ function PreferencesSection() {
           <Select
             label="Project Type"
             name="projectType"
-            options={PROJECT_TYPE_OPTIONS}
+            options={[...HOMEOWNER_SETTINGS_PROJECT_TYPE_OPTIONS]}
             defaultValue="full"
             placeholder="Select type"
             fullWidth

@@ -4,7 +4,7 @@ import {
   HOMEPAGE_SECTION_IDS,
   HOMEPAGE_SOCIAL_STATS,
   HOMEPAGE_TESTIMONIALS,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 import { Reveal } from "@/components/shared/motion/Reveal";
 
@@ -56,7 +56,9 @@ function SocialProofSection() {
                     />
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold">{quote.name}</span>
+                    <span className="block text-sm font-semibold">
+                      {quote.name}
+                    </span>
                     <span className="block text-sm text-muted-foreground">
                       {quote.role}
                     </span>

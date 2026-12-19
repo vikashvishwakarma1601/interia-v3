@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Card } from "@/components/ui/card";
 import { Typography } from "@/components/ui/typography/typography";
 
@@ -37,7 +37,9 @@ function DesignerReviewCard({
 
   if (variant === "quote") {
     return (
-      <Card className={cn("h-full gap-3 bg-secondary p-4 shadow-none", className)}>
+      <Card
+        className={cn("h-full gap-3 bg-secondary p-4 shadow-none", className)}
+      >
         <div className="flex items-center gap-1 text-primary">
           <Icon icon={Star} size="sm" weight="fill" color="primary" />
           <Typography variant="label" as="span" className="tabular-nums">
@@ -47,7 +49,12 @@ function DesignerReviewCard({
         <Typography as="p" variant="bodySmall" className="text-pretty">
           “{comment}”
         </Typography>
-        <Typography as="span" variant="caption" color="muted" className="mt-auto">
+        <Typography
+          as="span"
+          variant="caption"
+          color="muted"
+          className="mt-auto"
+        >
           {projectName ? `${reviewerName} · ${projectName}` : reviewerName}
         </Typography>
       </Card>

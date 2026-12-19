@@ -1,15 +1,15 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/icons/lucide";
 
 import { getDesignerOnboardingSubtitle } from "@/modules/designer/onboarding/StepMeta";
 import { BusinessCredentialsSection } from "@/modules/designer/onboarding/steps/BusinessCredentialsSection";
 import { CertificationBadges } from "@/modules/designer/onboarding/steps/CertificationBadges";
 import { IdentityContactSection } from "@/modules/designer/onboarding/steps/IdentityContactSection";
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
+import { DESIGNER_ONBOARDING_TOTAL_STEPS } from "@/modules/designer/onboarding/constants";
 import type { StepProps } from "@/modules/designer/onboarding/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { InfoCard } from "@/components/shared/info-card/InfoCard";
 import { OnboardingLayout } from "@/components/shared/onboarding-layout/OnboardingLayout";
 import { Button, Typography } from "@/components/ui";
@@ -22,7 +22,7 @@ export function ProfessionalVerificationStep({
   return (
     <OnboardingLayout
       currentStep={4}
-      totalSteps={TOTAL_STEPS}
+      totalSteps={DESIGNER_ONBOARDING_TOTAL_STEPS}
       stepDescription={getDesignerOnboardingSubtitle(4)}
       onClose={onClose}
     >

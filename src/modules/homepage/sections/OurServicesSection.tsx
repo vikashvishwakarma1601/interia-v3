@@ -1,7 +1,7 @@
 import {
   HOMEPAGE_SECTION_IDS,
   HOMEPAGE_SERVICES,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 import { Reveal } from "@/components/shared/motion/Reveal";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
@@ -28,10 +28,7 @@ function ServiceMark({ id }: { id: string }) {
           <path d="M40 28 52 40 40 52 28 40Z" {...stroke} />
         </>
       ) : id === "kitchen" ? (
-        <path
-          d="M24 28h12l4-8 4 8h12l-8 10 4 14H28l4-14Z"
-          {...stroke}
-        />
+        <path d="M24 28h12l4-8 4 8h12l-8 10 4 14H28l4-14Z" {...stroke} />
       ) : (
         <>
           <rect x="22" y="22" width="36" height="36" {...stroke} />
@@ -99,7 +96,10 @@ function OurServicesSection() {
               </div>
               <div className="flex flex-1 flex-col items-start gap-2.5 md:min-w-96 md:items-end">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 px-5 py-[9px] text-[0.6875rem] font-semibold tracking-[0.04em] text-foreground">
-                  <span className="size-1 rounded-full bg-foreground" aria-hidden />
+                  <span
+                    className="size-1 rounded-full bg-foreground"
+                    aria-hidden
+                  />
                   {tile.badge}
                 </span>
               </div>

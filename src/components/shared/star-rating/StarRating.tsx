@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 
 interface StarRatingProps {
   rating: number;
@@ -43,7 +43,9 @@ function StarRating({
             weight={filled || halfFilled ? "fill" : "regular"}
             color="inherit"
             className={cn(
-              filled || halfFilled ? "text-amber-400" : "text-muted-foreground/60",
+              filled || halfFilled
+                ? "text-amber-400"
+                : "text-muted-foreground/60",
             )}
           />
         );

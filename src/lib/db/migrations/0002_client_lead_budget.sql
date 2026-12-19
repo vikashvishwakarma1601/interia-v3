@@ -1,1 +1,0 @@
-ALTER TABLE "client_leads" ADD COLUMN "budget" varchar(80) NOT NULL;

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { CaretDown, CaretUp, Check, Lock } from "@phosphor-icons/react";
+import { CaretDown, CaretUp, Check, Lock } from "@/icons/phosphor";
 import { Select as RadixSelect } from "radix-ui";
 
 import { cn } from "@/lib/utils";
@@ -35,6 +35,7 @@ interface SelectProps {
   labelClassName?: string;
   /** When set, used for the trigger id (e.g. external label association). */
   id?: string;
+  "aria-label"?: string;
 }
 
 function Select({
@@ -56,6 +57,7 @@ function Select({
   triggerClassName,
   labelClassName,
   id: idProp,
+  "aria-label": ariaLabel,
 }: SelectProps) {
   const generatedId = React.useId();
   const id = idProp ?? generatedId;
@@ -94,6 +96,7 @@ function Select({
       >
         <RadixSelect.Trigger
           id={id}
+          aria-label={ariaLabel}
           aria-invalid={hasError || undefined}
           aria-describedby={describedBy || undefined}
           className={cn(

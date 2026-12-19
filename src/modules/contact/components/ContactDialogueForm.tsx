@@ -2,12 +2,11 @@
 
 import * as React from "react";
 
-import { ChevronDown } from "lucide-react";
-
 import { cn } from "@/lib/utils";
 import { CONTACT_INQUIRY_TYPES } from "@/modules/contact/constants";
 
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
+import { Input, Textarea, Label, Select } from "@/components/ui";
 
 interface ContactDialogueFormProps {
   className?: string;
@@ -29,7 +28,8 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
       noValidate
     >
       <ContactField label="FULL NAME" id="contact-full-name">
-        <input
+        <Input
+          appearance="plain"
           id="contact-full-name"
           name="fullName"
           type="text"
@@ -40,7 +40,8 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
       </ContactField>
 
       <ContactField label="EMAIL ADDRESS" id="contact-email">
-        <input
+        <Input
+          appearance="plain"
           id="contact-email"
           name="email"
           type="email"
@@ -51,29 +52,22 @@ function ContactDialogueForm({ className }: ContactDialogueFormProps) {
       </ContactField>
 
       <ContactField label="INQUIRY TYPE" id="contact-inquiry-type">
-        <div className="relative">
-          <select
-            id="contact-inquiry-type"
-            name="inquiryType"
-            defaultValue={CONTACT_INQUIRY_TYPES[0]}
-            className="h-12 w-full appearance-none rounded-2xl border border-foreground/15 bg-background px-5 text-base text-foreground focus:border-foreground focus:outline-none"
-          >
-            {CONTACT_INQUIRY_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            size={16}
-            className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-foreground/60"
-            aria-hidden
-          />
-        </div>
+        <Select
+          id="contact-inquiry-type"
+          name="inquiryType"
+          defaultValue={CONTACT_INQUIRY_TYPES[0]}
+          options={CONTACT_INQUIRY_TYPES.map((type) => ({
+            value: type,
+            label: type,
+          }))}
+          fullWidth
+          triggerClassName="h-12 w-full rounded-2xl border border-foreground/15 bg-background px-5 text-base text-foreground hover:bg-background focus:border-foreground"
+        />
       </ContactField>
 
       <ContactField label="MESSAGE" id="contact-message">
-        <textarea
+        <Textarea
+          appearance="plain"
           id="contact-message"
           name="message"
           rows={4}
@@ -101,12 +95,12 @@ interface ContactFieldProps {
 function ContactField({ label, id, children }: ContactFieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label
+      <Label
         htmlFor={id}
         className="text-[0.8125rem] font-semibold tracking-[0.04em] text-foreground"
       >
         {label}
-      </label>
+      </Label>
       {children}
     </div>
   );

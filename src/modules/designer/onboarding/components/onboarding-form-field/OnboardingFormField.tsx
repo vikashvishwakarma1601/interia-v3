@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Typography } from "@/components/ui";
+import { Typography, Label } from "@/components/ui";
 
 interface OnboardingFormFieldProps {
   label: string;
@@ -35,7 +35,7 @@ function OnboardingFormField({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={controlId} className="block">
+      <Label htmlFor={controlId} className="block">
         <Typography
           variant="bodySmallBold"
           color="default"
@@ -44,10 +44,14 @@ function OnboardingFormField({
         >
           {label}
         </Typography>
-      </label>
+      </Label>
       {labeledChild}
       {hint ? (
-        <Typography variant="caption" color="muted" className="text-muted-foreground">
+        <Typography
+          variant="caption"
+          color="muted"
+          className="text-muted-foreground"
+        >
           {hint}
         </Typography>
       ) : null}

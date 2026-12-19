@@ -2,9 +2,9 @@
 
 import * as React from "react";
 
-import { EnvelopeSimple, ArrowsClockwise } from "@phosphor-icons/react";
+import { EnvelopeSimple, ArrowsClockwise } from "@/icons/phosphor";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { NeedHelpCard } from "@/components/shared/need-help-card/NeedHelpCard";
 import { SecureAuthLayout } from "@/components/shared/secure-auth-layout/SecureAuthLayout";
 import { Button, Typography } from "@/components/ui";
@@ -49,7 +49,8 @@ function EmailVerification({
               Didn&apos;t receive the email? Check your spam folder or
             </Typography>
 
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="flex cursor-pointer items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/5"
             >
@@ -60,7 +61,7 @@ function EmailVerification({
                 className="text-primary"
               />
               Resend Email
-            </button>
+            </Button>
           </div>
         </div>
         <NeedHelpCard />

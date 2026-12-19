@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Typography } from "@/components/ui";
+import { Typography, Button } from "@/components/ui";
 
 export interface ConsultationScheduleSummaryCardProps {
   serviceName: string;
@@ -49,13 +49,14 @@ function ConsultationScheduleSummaryCard({
           {priceLabel}
         </Typography>
         {onPayLaterClick ? (
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={onPayLaterClick}
             className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
           >
             Pay later
-          </button>
+          </Button>
         ) : null}
       </div>
     </div>

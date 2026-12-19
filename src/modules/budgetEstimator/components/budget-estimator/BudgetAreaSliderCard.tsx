@@ -1,10 +1,10 @@
 "use client";
 
-import { Ruler } from "@phosphor-icons/react";
+import { Ruler } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Slider, Typography } from "@/components/ui";
 
 interface BudgetAreaSliderCardProps {

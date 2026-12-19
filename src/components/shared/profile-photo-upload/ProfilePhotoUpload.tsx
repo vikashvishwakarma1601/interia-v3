@@ -2,12 +2,13 @@
 
 import * as React from "react";
 
-import { Camera } from "@phosphor-icons/react";
+import { Camera } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Avatar } from "@/components/shared/avatar/avatar";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 interface ProfilePhotoUploadProps {
   imageUrl?: string;
@@ -31,21 +32,18 @@ function ProfilePhotoUpload({
 
   return (
     <div className={cn("flex items-center gap-4", className)}>
-      <button
+      <Button
+        variant="plain"
         type="button"
         onClick={handleClick}
         className="relative flex size-16 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-border bg-muted transition-colors hover:border-primary/50 hover:bg-primary/5"
       >
         {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt="Profile"
-            className="size-full object-cover"
-          />
+          <Avatar src={imageUrl} alt="Profile" className="size-full" />
         ) : (
           <Icon icon={Camera} size="lg" color="muted" />
         )}
-      </button>
+      </Button>
       <div className="flex flex-col gap-0.5">
         <Typography variant="bodySmallBold" color="default">
           Profile Photo
@@ -53,13 +51,14 @@ function ProfilePhotoUpload({
         <Typography variant="caption" color="muted">
           Clear headshot, JPG or PNG, Max 2MB
         </Typography>
-        <button
+        <Button
+          variant="plain"
           type="button"
           onClick={handleClick}
           className="cursor-pointer text-left text-xs font-bold text-primary hover:underline"
         >
           UPLOAD IMAGE
-        </button>
+        </Button>
       </div>
       <input
         ref={inputRef}

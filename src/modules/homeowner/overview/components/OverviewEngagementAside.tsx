@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { Clock } from "lucide-react";
+import { Clock } from "@/icons/lucide";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { HOMEOWNER_UPCOMING_CONSULTATIONS } from "@/mocks/homeowner-overview";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 type OverviewEngagementAsideProps = { className?: string };

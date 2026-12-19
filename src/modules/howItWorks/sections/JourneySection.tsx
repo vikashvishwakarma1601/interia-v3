@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { journeySteps } from "@/mocks/how-it-works";
+import { journeySteps } from "@/modules/howItWorks/constants";
 import { HowItWorksJourneyRow } from "@/modules/howItWorks/components/how-it-works-journey-row/HowItWorksJourneyRow";
 
 function JourneySection() {

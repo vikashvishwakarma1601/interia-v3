@@ -1,9 +1,9 @@
-import { Crown, Diamond, Sparkle } from "@phosphor-icons/react";
+import { Crown, Diamond, Sparkle } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 const ICONS = {
   essential: Sparkle,
@@ -62,7 +62,8 @@ function BudgetMaterialQualityGrid({
           const selected = opt.id === selectedId;
           const IconComp = ICONS[opt.id as keyof typeof ICONS] ?? Sparkle;
           return (
-            <button
+            <Button
+              variant="plain"
               key={opt.id}
               type="button"
               onClick={() => onSelect(opt.id)}
@@ -105,7 +106,7 @@ function BudgetMaterialQualityGrid({
                   {opt.subtitle}
                 </Typography>
               </div>
-            </button>
+            </Button>
           );
         })}
       </div>

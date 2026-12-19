@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { CheckCircle } from "@phosphor-icons/react";
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { CheckCircle } from "@/icons/phosphor";
+import type { Icon as PhosphorIcon } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface JourneyCallout {
@@ -154,10 +154,7 @@ function HowItWorksJourneyRow({
                 weight="duotone"
                 className="mb-3 text-primary"
               />
-              <Typography
-                variant="bodySmallBold"
-                className="mb-1 font-normal"
-              >
+              <Typography variant="bodySmallBold" className="mb-1 font-normal">
                 {card.title}
               </Typography>
               <Typography

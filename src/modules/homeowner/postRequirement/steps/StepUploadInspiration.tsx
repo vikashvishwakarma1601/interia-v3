@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { UploadSimple, X } from "@phosphor-icons/react";
+import { UploadSimple, X } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -10,19 +10,25 @@ import {
   AESTHETIC_OPTIONS,
   INVESTMENT_BAND_OPTIONS,
   MATERIAL_SUGGESTIONS,
-} from "@/modules/homeowner/postRequirement/data/PostRequirementOptions";
+  POST_REQUIREMENT_UPLOAD_ACCEPT,
+  POST_REQUIREMENT_UPLOAD_MAX_BYTES,
+} from "@/modules/homeowner/postRequirement/constants";
 import type { PostRequirementFormState } from "@/modules/homeowner/postRequirement/types";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Input, Select, Textarea, Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import {
+  Input,
+  Select,
+  Textarea,
+  Typography,
+  Button,
+  Label,
+} from "@/components/ui";
 
 export interface StepUploadInspirationProps {
   form: PostRequirementFormState;
   onChange: (patch: Partial<PostRequirementFormState>) => void;
 }
-
-const MAX_BYTES = 10 * 1024 * 1024;
-const ACCEPT = "image/jpeg,image/png,image/webp";
 
 function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -34,7 +40,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
         ...form.inspirationItems,
       ];
       for (const file of Array.from(files)) {
-        if (file.size > MAX_BYTES) continue;
+        if (file.size > POST_REQUIREMENT_UPLOAD_MAX_BYTES) continue;
         if (!file.type.startsWith("image/")) continue;
         const id =
           typeof crypto !== "undefined" && crypto.randomUUID
@@ -67,7 +73,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
       <div className="min-w-0 flex-1 space-y-6">
-        <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+        <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
           <div className="flex flex-col gap-2">
             <Typography
               variant="overline"
@@ -92,7 +98,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
           </div>
 
           <div className="mt-8">
-            <label
+            <Label
               htmlFor="inspiration-upload"
               onDragOver={(e) => {
                 e.preventDefault();
@@ -129,7 +135,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                 id="inspiration-upload"
                 ref={inputRef}
                 type="file"
-                accept={ACCEPT}
+                accept={POST_REQUIREMENT_UPLOAD_ACCEPT}
                 multiple
                 className="sr-only"
                 onChange={(e) => {
@@ -137,7 +143,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                   e.target.value = "";
                 }}
               />
-            </label>
+            </Label>
           </div>
 
           {form.inspirationItems.length > 0 ? (
@@ -155,21 +161,22 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                     className="object-cover"
                     sizes="200px"
                   />
-                  <button
+                  <Button
+                    variant="plain"
                     type="button"
                     onClick={() => removeAt(item.id)}
                     className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-black/50 text-white opacity-0 transition-opacity group-hover:opacity-100"
                     aria-label="Remove image"
                   >
                     <Icon icon={X} size="sm" color="inherit" />
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
           ) : null}
         </section>
 
-        <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+        <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
           <div className="flex flex-col gap-2">
             <Typography
               variant="overline"
@@ -194,9 +201,9 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
 
           <div className="mt-8 flex flex-col gap-6">
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                 Project Title
-              </label>
+              </Label>
               <Input
                 className="mt-2 rounded-lg border-0 bg-background px-6 py-4"
                 value={form.projectTitle}
@@ -205,9 +212,9 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+              <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                 Detailed Description
-              </label>
+              </Label>
               <Textarea
                 className="mt-2 min-h-36 rounded-lg border-0 bg-background px-6 py-4"
                 value={form.projectDescription}
@@ -221,7 +228,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
         </section>
       </div>
 
-      <aside className="w-full shrink-0 rounded-xl bg-card p-8 shadow-sm lg:max-w-sm lg:p-8">
+      <aside className="w-full shrink-0 rounded-xl border border-border bg-card p-8 shadow-sm lg:max-w-sm lg:p-8">
         <div className="flex flex-col gap-10">
           <div>
             <Typography
@@ -276,7 +283,8 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
               {MATERIAL_SUGGESTIONS.map((m) => {
                 const on = form.materialTags.includes(m);
                 return (
-                  <button
+                  <Button
+                    variant="plain"
                     key={m}
                     type="button"
                     onClick={() => toggleMaterial(m)}
@@ -291,7 +299,7 @@ function StepUploadInspiration({ form, onChange }: StepUploadInspirationProps) {
                     {on ? (
                       <Icon icon={X} size="xs" className="text-primary" />
                     ) : null}
-                  </button>
+                  </Button>
                 );
               })}
             </div>

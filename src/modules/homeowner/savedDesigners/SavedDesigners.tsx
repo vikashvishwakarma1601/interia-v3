@@ -8,27 +8,29 @@ import {
   LayoutGrid,
   List,
   Plus,
-} from "lucide-react";
+} from "@/icons/lucide";
 import Link from "next/link";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
+import {
+  HOMEOWNER_SAVED_DESIGNERS_DISPLAY,
+  HOMEOWNER_SAVED_DESIGNERS_TOTAL,
+} from "@/mocks/homeowner-saved-designers";
 import {
   FILTER_PRICE_OPTIONS,
   FILTER_SORT_OPTIONS,
   FILTER_SPECIALIZATION_OPTIONS,
   HOMEOWNER_SAVED_DESIGNERS_COPY,
-  HOMEOWNER_SAVED_DESIGNERS_DISPLAY,
-  HOMEOWNER_SAVED_DESIGNERS_TOTAL,
-} from "@/mocks/homeowner-saved-designers";
+} from "@/modules/homeowner/savedDesigners/constants";
 import { HomeownerDashboardSelect } from "@/modules/homeowner/components/homeowner-dashboard-select/HomeownerDashboardSelect";
 import { HomeownerPageHeader } from "@/modules/homeowner/components/homeowner-hub/HomeownerPageHeader";
 import { SavedDesignerCard } from "@/modules/homeowner/savedDesigners/SavedDesignerCard";
 import { SavedDesignerListRow } from "@/modules/homeowner/savedDesigners/SavedDesignerListRow";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 type ViewMode = "grid" | "list";
 
@@ -65,13 +67,13 @@ function SavedDesigners() {
               >
                 <Link href="/designer">Compare All</Link>
               </Button>
-              <button
+              <Button variant="plain"
                 type="button"
                 className="rounded-lg bg-muted px-6 py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-muted"
                 onClick={() => toast.info("PDF export will be available soon.")}
               >
                 Export PDF
-              </button>
+              </Button>
             </div> */}
           </div>
 
@@ -118,7 +120,8 @@ function SavedDesigners() {
                 View Mode
               </Typography>
               <div className="flex rounded-lg bg-muted/50 p-1">
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   onClick={() => setViewMode("grid")}
                   className={cn(
@@ -136,8 +139,9 @@ function SavedDesigners() {
                     size="sm"
                     className={viewMode === "grid" ? "text-foreground" : ""}
                   />
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="plain"
                   type="button"
                   onClick={() => setViewMode("list")}
                   className={cn(
@@ -155,7 +159,7 @@ function SavedDesigners() {
                     size="sm"
                     className={viewMode === "list" ? "text-foreground" : ""}
                   />
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -175,20 +179,26 @@ function SavedDesigners() {
           )}
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-border/80 pt-8 sm:flex-row">
-            <Typography variant="bodySmall" className="text-muted-foreground" as="p">
+            <Typography
+              variant="bodySmall"
+              className="text-muted-foreground"
+              as="p"
+            >
               Showing {shown} of {total} saved designers
             </Typography>
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground"
                 disabled
                 aria-label="Previous page"
               >
                 <Icon icon={ChevronLeft} iconVariant="lucide" size="sm" />
-              </button>
+              </Button>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                <button
+                <Button
+                  variant="plain"
                   key={n}
                   type="button"
                   onClick={() => {
@@ -205,9 +215,10 @@ function SavedDesigners() {
                   )}
                 >
                   {n}
-                </button>
+                </Button>
               ))}
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground"
                 onClick={() =>
@@ -218,7 +229,7 @@ function SavedDesigners() {
                 aria-label="Next page"
               >
                 <Icon icon={ChevronRight} iconVariant="lucide" size="sm" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>

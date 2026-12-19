@@ -1,4 +1,13 @@
 import {
+  DESIGNER_PROFILE_DEFAULT_PACKAGES,
+  DESIGNER_PROFILE_REVIEW_DISPLAY_NAMES,
+  DESIGNER_PROFILE_SHOWCASE_PORTFOLIO,
+  DESIGNER_PROFILE_SHOWCASE_REVIEWS,
+  DESIGNER_PROFILE_SHOWCASE_SERVICES,
+  DESIGNER_PROFILE_SHOWCASE_STYLES,
+  DESIGNER_PROFILE_SHOWCASE_TAGLINE,
+} from "@/mocks/designer-profile";
+import {
   MOCK_DESIGNERS,
   MOCK_PROJECTS,
   MOCK_REVIEWS,
@@ -30,23 +39,6 @@ function buildGallery(cover: string, extras: string[]): string[] {
 
   return urls;
 }
-
-function unsplash(photoId: string): string {
-  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=1600&q=80`;
-}
-
-const GALLERY = {
-  living: unsplash("photo-1618221195710-dd6b41faaea6"),
-  dining: unsplash("photo-1616486338812-3dadae4b4ace"),
-  coast: unsplash("photo-1600210492486-724fe5c67fb0"),
-  wood: unsplash("photo-1631679706909-1844bbd07221"),
-  lounge: unsplash("photo-1586023492125-27b2c045efd7"),
-  house: unsplash("photo-1600585154340-be6161a56a0c"),
-  livingRoom: unsplash("photo-1600607687939-ce8a6c25118c"),
-  kitchen: unsplash("photo-1600566753190-17f0baa2a6c3"),
-  loungeDetail: unsplash("photo-1600210491892-03d54c0aaf87"),
-  studio: unsplash("photo-1497366216548-37526070297c"),
-} as const;
 
 function buildPortfolioItems(): DesignerProfileViewModel["portfolioItems"] {
   const pool = MOCK_PROJECTS.flatMap((project) => [
@@ -95,132 +87,6 @@ function buildReviewsSummary(
   };
 }
 
-const SHOWCASE_TAGLINE =
-  "Architectural residential interiors grounded in natural travertine, warm European oak, and quiet Mediterranean light.";
-
-const SHOWCASE_STYLES = ["Modern", "Minimalist", "Residential"];
-
-const SHOWCASE_SERVICES = [
-  "Full-home interior architecture & spatial planning",
-  "Custom millwork, stone, and artisan sourcing",
-  "3D lighting & material visualization",
-  "End-to-end contractor coordination & styling",
-];
-
-const SHOWCASE_PORTFOLIO: DesignerProfileViewModel["portfolioItems"] = [
-  {
-    id: "eixample",
-    title: "Eixample Penthouse",
-    imageUrl: MOCK_PROJECTS[2]?.imageUrl ?? "",
-    imageAlt: "Eixample Penthouse sunlit dining room",
-    category: "Residential",
-    location: "Barcelona",
-    priceLabel: "",
-    materials: "",
-    style: "Modern",
-    summary: "Barcelona · 2,100 sq ft · 2025",
-    galleryUrls: [
-      GALLERY.coast,
-      GALLERY.kitchen,
-      GALLERY.livingRoom,
-      GALLERY.dining,
-      GALLERY.lounge,
-    ],
-  },
-  {
-    id: "sarria",
-    title: "Sarrià Residence",
-    imageUrl: MOCK_PROJECTS[0]?.imageUrl ?? "",
-    imageAlt: "Sarrià Residence limestone kitchen",
-    category: "Residential",
-    location: "Barcelona",
-    priceLabel: "",
-    materials: "",
-    style: "Minimalist",
-    summary: "Barcelona · 1,650 sq ft · 2025",
-    galleryUrls: [
-      GALLERY.living,
-      GALLERY.wood,
-      GALLERY.house,
-      GALLERY.loungeDetail,
-      GALLERY.kitchen,
-    ],
-  },
-  {
-    id: "gracia",
-    title: "Gràcia Townhouse",
-    imageUrl: MOCK_PROJECTS[1]?.imageUrl ?? "",
-    imageAlt: "Gràcia Townhouse primary suite",
-    category: "Residential",
-    location: "Barcelona",
-    priceLabel: "",
-    materials: "",
-    style: "Residential",
-    summary: "Barcelona · 1,400 sq ft · 2024",
-    galleryUrls: [
-      GALLERY.dining,
-      GALLERY.studio,
-      GALLERY.livingRoom,
-      GALLERY.lounge,
-      GALLERY.house,
-    ],
-  },
-];
-
-const SHOWCASE_REVIEWS: DesignerProfileViewModel["reviews"] = [
-  {
-    id: "clara",
-    reviewerName: "Clara M.",
-    reviewerInitials: "CM",
-    rating: 5,
-    dateLabel: "",
-    projectName: "Full Apartment",
-    comment:
-      "They transformed our Eixample apartment into a calm, sunlit home while staying transparent on every budget milestone.",
-  },
-  {
-    id: "daniel",
-    reviewerName: "Daniel R.",
-    reviewerInitials: "DR",
-    rating: 4.9,
-    dateLabel: "",
-    projectName: "Kitchen & Living",
-    comment:
-      "Exceptional attention to natural stone and oak joinery. The timeline was respected down to the final styling week.",
-  },
-];
-
-const DEFAULT_PACKAGES: DesignerProfileViewModel["packages"] = [
-  {
-    id: "virtual",
-    title: "Virtual Consultation",
-    priceLabel: "$199",
-    descriptionLines: ["1-hour video call, mood board, and", "shopping list."],
-    ctaLabel: "Select",
-    variant: "default",
-  },
-  {
-    id: "pro",
-    title: "Full Room Redesign",
-    priceLabel: "$899",
-    descriptionLines: [
-      "Full 3D rendering, site visits, and project",
-      "management.",
-    ],
-    ctaLabel: "Select",
-    variant: "featured",
-    badge: "Most Popular",
-  },
-  {
-    id: "whole",
-    title: "The Whole Home",
-    priceLabel: "Custom",
-    descriptionLines: ["Complete renovation management from A", "to Z."],
-    ctaLabel: "Inquire",
-    variant: "inquire",
-  },
-];
-
 export function getDesignerProfileView(
   designerId: string,
 ): DesignerProfileViewModel | null {
@@ -245,12 +111,8 @@ export function getDesignerProfileView(
         .join("")
         .slice(0, 2)
         .toUpperCase();
-    const displayNames = [
-      "Sarah Jenkins",
-      "David Miller",
-      "Michael Ross",
-    ] as const;
-    const name0 = i < 3 ? displayNames[i]! : r.reviewerName;
+    const name0 =
+      i < 3 ? DESIGNER_PROFILE_REVIEW_DISPLAY_NAMES[i]! : r.reviewerName;
     const imageUrls =
       i === 0 ? images.slice(0, 3) : i === 1 ? images.slice(2, 4) : undefined;
     return {
@@ -295,14 +157,16 @@ export function getDesignerProfileView(
   const isShowcase =
     designerId === "1" || designer.studioName.includes("Interia");
 
-  const tagline = isShowcase ? SHOWCASE_TAGLINE : designer.bio;
+  const tagline = isShowcase ? DESIGNER_PROFILE_SHOWCASE_TAGLINE : designer.bio;
   const styleTags = isShowcase
-    ? SHOWCASE_STYLES
+    ? [...DESIGNER_PROFILE_SHOWCASE_STYLES]
     : designer.specialties.slice(0, 3);
   const portfolioItems = isShowcase
-    ? SHOWCASE_PORTFOLIO
+    ? DESIGNER_PROFILE_SHOWCASE_PORTFOLIO
     : buildPortfolioItems().slice(0, 3);
-  const reviews = isShowcase ? SHOWCASE_REVIEWS : reviewsFromMock;
+  const reviews = isShowcase
+    ? DESIGNER_PROFILE_SHOWCASE_REVIEWS
+    : reviewsFromMock;
   const city = designer.location.split(",")[0] ?? designer.location;
 
   return {
@@ -317,7 +181,9 @@ export function getDesignerProfileView(
     heroImageAlt: isShowcase
       ? "Interia Design Studio signature living room in Barcelona"
       : `${designer.studioName} signature project`,
-    services: isShowcase ? SHOWCASE_SERVICES : designer.services,
+    services: isShowcase
+      ? [...DESIGNER_PROFILE_SHOWCASE_SERVICES]
+      : designer.services,
     portfolioDescription: isShowcase
       ? "Recent residential commissions completed across Barcelona."
       : `Recent commissions completed in ${city}.`,
@@ -344,7 +210,7 @@ export function getDesignerProfileView(
       designer.rating,
       isShowcase ? 48 : designer.reviewCount,
     ),
-    packages: DEFAULT_PACKAGES,
+    packages: DESIGNER_PROFILE_DEFAULT_PACKAGES,
     serviceAreaCaptionLines: [`Serving ${designer.location}.`],
   };
 }

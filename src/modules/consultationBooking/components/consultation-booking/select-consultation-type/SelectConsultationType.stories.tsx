@@ -8,7 +8,7 @@ import { fn } from "storybook/test";
 import {
   CONSULTATION_TYPE_ICONS,
   CONSULTATION_TYPE_OPTIONS,
-} from "@/mocks/consultation-booking";
+} from "@/modules/consultationBooking/constants";
 import { ConsultationBookingStepHeader } from "@/modules/consultationBooking/components/consultation-booking/common/consultation-booking-step-header/ConsultationBookingStepHeader";
 import { ConsultationBookingSecureNote } from "@/modules/consultationBooking/components/consultation-booking/select-consultation-type/consultation-booking-secure-note/ConsultationBookingSecureNote";
 import { ConsultationTypeOptionCard } from "@/modules/consultationBooking/components/consultation-booking/select-consultation-type/consultation-type-option-card/ConsultationTypeOptionCard";

@@ -2,11 +2,18 @@
 
 import * as React from "react";
 
-import { CheckCircle, X } from "@phosphor-icons/react";
+import { CheckCircle, X } from "@/icons/phosphor";
 import { Dialog as RadixDialog } from "radix-ui";
 
+import {
+  DESIGNER_ENQUIRY_ACCEPTED_PICTURE_TYPES,
+  DESIGNER_ENQUIRY_BUDGET_OPTIONS,
+  DESIGNER_ENQUIRY_MAX_PICTURE_BYTES,
+  DESIGNER_ENQUIRY_PROJECT_OPTIONS,
+} from "@/modules/designer/designerProfile/constants";
+
 import { FileUploadZone } from "@/components/shared/file-upload-zone/FileUploadZone";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button } from "@/components/ui/button/button";
 import { Input } from "@/components/ui/input/input";
 import { Label } from "@/components/ui/label";
@@ -14,20 +21,9 @@ import { Select } from "@/components/ui/select/select";
 import { Textarea } from "@/components/ui/textarea/textarea";
 import { Typography } from "@/components/ui/typography/typography";
 
-const PROJECT_OPTIONS = [
-  { value: "full-home", label: "Full Home Renovation" },
-  { value: "living-kitchen", label: "Living & Kitchen Styling" },
-  { value: "fit-out", label: "New Apartment Fit-Out" },
-] as const;
-
-const BUDGET_OPTIONS = [
-  { value: "38-60", label: "₹38,000 – ₹60,000" },
-  { value: "60-100", label: "₹60,000 – ₹1,00,000" },
-  { value: "100-plus", label: "₹1,00,000+" },
-] as const;
-
-const MAX_PICTURE_BYTES = 10 * 1024 * 1024;
-const ACCEPTED_PICTURE_TYPES = new Set(["image/jpeg", "image/png"]);
+const ACCEPTED_PICTURE_TYPES = new Set<string>(
+  DESIGNER_ENQUIRY_ACCEPTED_PICTURE_TYPES,
+);
 
 const fieldLabelClassName =
   "px-0 text-[0.6875rem] font-medium uppercase tracking-[0.04em] text-muted-foreground";
@@ -44,9 +40,11 @@ function DesignerEnquiryDialog({
   studioName,
 }: DesignerEnquiryDialogProps) {
   const [projectType, setProjectType] = React.useState<string>(
-    PROJECT_OPTIONS[0].value,
+    DESIGNER_ENQUIRY_PROJECT_OPTIONS[0].value,
   );
-  const [budget, setBudget] = React.useState<string>(BUDGET_OPTIONS[0].value);
+  const [budget, setBudget] = React.useState<string>(
+    DESIGNER_ENQUIRY_BUDGET_OPTIONS[0].value,
+  );
   const [email, setEmail] = React.useState("");
   const [message, setMessage] = React.useState("");
   const [pictures, setPictures] = React.useState<File[]>([]);
@@ -58,8 +56,8 @@ function DesignerEnquiryDialog({
 
   React.useEffect(() => {
     if (!open) return;
-    setProjectType(PROJECT_OPTIONS[0].value);
-    setBudget(BUDGET_OPTIONS[0].value);
+    setProjectType(DESIGNER_ENQUIRY_PROJECT_OPTIONS[0].value);
+    setBudget(DESIGNER_ENQUIRY_BUDGET_OPTIONS[0].value);
     setEmail("");
     setMessage("");
     setPictures([]);
@@ -79,7 +77,7 @@ function DesignerEnquiryDialog({
         nextError = "Only JPG and PNG images can be attached.";
         continue;
       }
-      if (file.size > MAX_PICTURE_BYTES) {
+      if (file.size > DESIGNER_ENQUIRY_MAX_PICTURE_BYTES) {
         nextError = "Each image must be 10 MB or smaller.";
         continue;
       }
@@ -143,8 +141,8 @@ function DesignerEnquiryDialog({
               </RadixDialog.Title>
               <RadixDialog.Description asChild>
                 <Typography as="p" variant="bodySmall" color="muted">
-                  {studioName} has received your project brief and will reply
-                  to your email shortly.
+                  {studioName} has received your project brief and will reply to
+                  your email shortly.
                 </Typography>
               </RadixDialog.Description>
               <Button
@@ -183,18 +181,22 @@ function DesignerEnquiryDialog({
                 </RadixDialog.Close>
               </div>
 
-              <form className="flex flex-col gap-4" noValidate onSubmit={handleSubmit}>
+              <form
+                className="flex flex-col gap-4"
+                noValidate
+                onSubmit={handleSubmit}
+              >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Select
                     label="Project Type"
-                    options={[...PROJECT_OPTIONS]}
+                    options={[...DESIGNER_ENQUIRY_PROJECT_OPTIONS]}
                     value={projectType}
                     onValueChange={setProjectType}
                     fullWidth
                   />
                   <Select
                     label="Estimated Budget"
-                    options={[...BUDGET_OPTIONS]}
+                    options={[...DESIGNER_ENQUIRY_BUDGET_OPTIONS]}
                     value={budget}
                     onValueChange={setBudget}
                     fullWidth
@@ -212,7 +214,10 @@ function DesignerEnquiryDialog({
                 />
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-3 px-1">
-                    <Label htmlFor={descriptionId} className={fieldLabelClassName}>
+                    <Label
+                      htmlFor={descriptionId}
+                      className={fieldLabelClassName}
+                    >
                       Project Description
                     </Label>
                     <Typography variant="caption" color="muted">

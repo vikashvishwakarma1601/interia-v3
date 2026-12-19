@@ -2,27 +2,23 @@
 
 import * as React from "react";
 
-import { ChartBar, MapPin, Plus } from "lucide-react";
+import { ChartBar, MapPin, Plus } from "@/icons/lucide";
 import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
 import {
   HOMEOWNER_REQUIREMENT_PROJECTS,
   type HomeownerRequirementProject,
   type RequirementTab,
 } from "@/mocks/homeowner-requirements";
 import { HomeownerPageHeader } from "@/modules/homeowner/components/homeowner-hub/HomeownerPageHeader";
+import { HOMEOWNER_REQUIREMENT_TABS } from "@/modules/homeowner/requirements/constants";
 import { RequirementsProcessSection } from "@/modules/homeowner/requirements/RequirementsProcessSection";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
-
-const TABS: { id: RequirementTab; label: string }[] = [
-  { id: "active", label: "Active Projects" },
-  { id: "archived", label: "Old Projects" },
-];
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 function RequirementProjectCard({
   project,
@@ -32,7 +28,7 @@ function RequirementProjectCard({
   const badgeDark = project.statusBadge === "receiving-bids-dark";
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <div className="relative h-64 w-full overflow-hidden bg-muted">
         <Image
           src={project.imageUrl}
@@ -143,10 +139,11 @@ function Requirements() {
             className="mt-4 flex gap-10 border-b border-border/80"
             aria-label="Requirement projects"
           >
-            {TABS.map((t) => {
+            {HOMEOWNER_REQUIREMENT_TABS.map((t) => {
               const active = t.id === tab;
               return (
-                <button
+                <Button
+                  variant="plain"
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
@@ -158,7 +155,7 @@ function Requirements() {
                   )}
                 >
                   {t.label}
-                </button>
+                </Button>
               );
             })}
           </nav>

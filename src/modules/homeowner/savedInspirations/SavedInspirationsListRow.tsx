@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { Share2 } from "lucide-react";
+import { Share2 } from "@/icons/lucide";
 import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import type { SavedInspirationEntry } from "@/mocks/homeowner-saved-inspirations";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 export interface SavedInspirationsListRowProps {
@@ -46,7 +46,7 @@ function SavedInspirationsListRow({
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-xl bg-card p-4 shadow-md sm:flex-row sm:items-stretch",
+        "flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-stretch",
         className,
       )}
     >

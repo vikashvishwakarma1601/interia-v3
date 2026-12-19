@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Icon, type IconProps } from "@/components/shared/icon/icon";
+import { Icon, type IconProps } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface OnboardingCalloutProps {

@@ -1,5 +1,9 @@
 "use client";
 
+import Image from "next/image";
+
+import { DESIGNER_ONBOARDING_PANEL_IMAGE } from "@/mocks/designer-onboarding";
+
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { Typography } from "@/components/ui";
 
@@ -7,10 +11,13 @@ export function CreateAccountLeftPanel() {
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
-      <img
-        src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80"
+      <Image
+        src={DESIGNER_ONBOARDING_PANEL_IMAGE}
         alt="Modern interior design"
-        className="absolute inset-0 size-full object-cover"
+        fill
+        className="object-cover"
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        priority
       />
 
       <div className="relative z-10 flex flex-col gap-2 p-10 pt-12">

@@ -92,7 +92,10 @@ function LegalDocument({
                 <ul className="flex flex-col gap-4">
                   {section.listItems.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span className="mt-[0.7em] size-1 shrink-0 rounded-full bg-foreground" aria-hidden />
+                      <span
+                        className="mt-[0.7em] size-1 shrink-0 rounded-full bg-foreground"
+                        aria-hidden
+                      />
                       <span>{item}</span>
                     </li>
                   ))}

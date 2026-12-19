@@ -1,19 +1,12 @@
 "use client";
 
-import { Trash } from "@phosphor-icons/react";
+import { Trash } from "@/icons/phosphor";
+
+import { DESIGNER_ONBOARDING_STYLE_OPTIONS } from "@/modules/designer/onboarding/constants";
 
 import { FileUploadZone } from "@/components/shared/file-upload-zone/FileUploadZone";
-import { Icon } from "@/components/shared/icon/icon";
-import { Input, Select, Badge, Typography } from "@/components/ui";
-
-const STYLE_OPTIONS = [
-  { value: "minimalist", label: "Minimalist" },
-  { value: "contemporary", label: "Contemporary" },
-  { value: "scandinavian", label: "Scandinavian" },
-  { value: "industrial", label: "Industrial" },
-  { value: "bohemian", label: "Bohemian" },
-  { value: "mid-century", label: "Mid-Century Modern" },
-];
+import { Icon } from "@/icons/Icon";
+import { Input, Select, Badge, Typography, Button } from "@/components/ui";
 
 interface PortfolioProjectCardProps {
   index: number;
@@ -35,13 +28,14 @@ export function PortfolioProjectCard({
           Project {index + 1}
         </Typography>
         {showRemove && (
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={onRemove}
             className="cursor-pointer text-muted-foreground hover:text-red-500"
           >
             <Icon icon={Trash} size="md" color="inherit" />
-          </button>
+          </Button>
         )}
       </div>
 
@@ -50,7 +44,7 @@ export function PortfolioProjectCard({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Select
           label="Style Category"
-          options={STYLE_OPTIONS}
+          options={[...DESIGNER_ONBOARDING_STYLE_OPTIONS]}
           placeholder="Minimalist"
           fullWidth
         />

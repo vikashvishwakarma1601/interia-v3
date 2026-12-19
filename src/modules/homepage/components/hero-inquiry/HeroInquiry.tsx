@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { X } from "@phosphor-icons/react";
+import { X } from "@/icons/phosphor";
 import { Dialog as RadixDialog } from "radix-ui";
 
-import { createHeroLead } from "@/modules/homepage/actions/createHeroLead";
-import { HOMEPAGE_HERO_INQUIRY } from "@/modules/homepage/data/HomepageConstants";
+import { createHeroLead } from "@/modules/homepage/lib/createHeroLead";
+import { HOMEPAGE_HERO_INQUIRY } from "@/modules/homepage/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Input, Select, Typography } from "@/components/ui";
 import type { SelectOption } from "@/components/ui";
 
@@ -35,8 +35,7 @@ function labelFor(options: SelectOption[], value: string | undefined) {
   return options.find((option) => option.value === value)?.label ?? "";
 }
 
-const heroSelectLabelClass =
-  "text-[0.6875rem] font-medium tracking-[0.04em]";
+const heroSelectLabelClass = "text-[0.6875rem] font-medium tracking-[0.04em]";
 
 const heroSelectTriggerClass =
   "h-12 w-full rounded-full border border-transparent bg-input px-5 text-base font-normal shadow-soft hover:border-border hover:bg-input focus:border-foreground focus:bg-card data-[state=open]:rounded-full data-[state=open]:border-foreground data-[state=open]:bg-card";
@@ -55,7 +54,8 @@ function HeroInquiry() {
     lookingFor: attempted && !lookingFor ? "Choose a service." : undefined,
     location:
       attempted && locationInvalid ? "Add a city or neighbourhood." : undefined,
-    projectType: attempted && !projectType ? "Choose a project type." : undefined,
+    projectType:
+      attempted && !projectType ? "Choose a project type." : undefined,
     budget: attempted && !budget ? "Choose a budget." : undefined,
   };
 
@@ -195,8 +195,7 @@ function HeroLeadDialog({
     event.preventDefault();
     const nextName = name.trim();
     const digits = mobile.replace(/\D/g, "");
-    const nextNameError =
-      nextName.length < 2 ? "Enter your name." : undefined;
+    const nextNameError = nextName.length < 2 ? "Enter your name." : undefined;
     const nextMobileError =
       digits.length < 10 || digits.length > 15
         ? "Enter a valid mobile number."
@@ -208,7 +207,7 @@ function HeroLeadDialog({
     if (nextNameError || nextMobileError) return;
 
     setSubmitting(true);
-    const result = await createHeroLead({
+    const result = createHeroLead({
       lookingFor: lookingForValue,
       location,
       projectType: projectTypeValue,

@@ -1,8 +1,8 @@
 "use client";
 
-import { Image as ImageIcon } from "@phosphor-icons/react";
+import { Image as ImageIcon } from "@/icons/phosphor";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 const showcaseItems = [

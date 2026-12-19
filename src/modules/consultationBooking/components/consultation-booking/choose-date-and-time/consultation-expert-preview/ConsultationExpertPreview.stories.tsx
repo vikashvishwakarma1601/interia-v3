@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
+import { EXPERT } from "@/mocks/consultation-booking";
 import { ConsultationExpertPreview } from "@/modules/consultationBooking/components/consultation-booking/choose-date-and-time/consultation-expert-preview/ConsultationExpertPreview";
 
 const meta = {
@@ -8,11 +9,10 @@ const meta = {
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   args: {
-    name: "Sarah Jenkins",
-    title: "Senior interior architect",
-    imageSrc:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-    imageAlt: "Sarah Jenkins",
+    name: EXPERT.name,
+    title: EXPERT.title,
+    imageSrc: EXPERT.imageSrc,
+    imageAlt: EXPERT.name,
   },
 } satisfies Meta<typeof ConsultationExpertPreview>;
 

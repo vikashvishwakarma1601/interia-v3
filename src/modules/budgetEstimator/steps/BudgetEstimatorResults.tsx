@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
+import { DEFAULT_DESIGNERS } from "@/mocks/budget-estimator";
 import {
   BREADCRUMB_ESTIMATOR,
   BREADCRUMB_HOME,
-  DEFAULT_DESIGNERS,
   DESIGNER_PREVIEW_HEADING,
   PROJECT_BADGE_LABEL,
   RESULTS_HERO_LABEL,
-} from "@/mocks/budget-estimator-constants";
+} from "@/modules/budgetEstimator/constants";
 import {
   BudgetAllocationBar,
   BudgetBreakdownGrid,

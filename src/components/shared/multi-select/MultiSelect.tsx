@@ -2,9 +2,10 @@
 
 import * as React from "react";
 
-import { X } from "@phosphor-icons/react";
+import { X } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
+import { Button, Input, Label } from "@/components/ui";
 
 interface MultiSelectOption {
   value: string;
@@ -88,12 +89,12 @@ function MultiSelect({
       className={cn("flex flex-col gap-2", fullWidth && "w-full", className)}
     >
       {label && (
-        <label
+        <Label
           htmlFor={id}
           className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-muted-foreground"
         >
           {label}
-        </label>
+        </Label>
       )}
 
       <div className="relative">
@@ -118,7 +119,8 @@ function MultiSelect({
               )}
             >
               {option.label}
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -128,11 +130,12 @@ function MultiSelect({
                 aria-label={`Remove ${option.label}`}
               >
                 <X className="size-2" weight="bold" />
-              </button>
+              </Button>
             </span>
           ))}
 
-          <input
+          <Input
+            appearance="plain"
             ref={inputRef}
             id={id}
             value={inputValue}
@@ -164,7 +167,8 @@ function MultiSelect({
             )}
           >
             {availableOptions.map((option) => (
-              <button
+              <Button
+                variant="plain"
                 key={option.value}
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
@@ -177,7 +181,7 @@ function MultiSelect({
                 )}
               >
                 {option.label}
-              </button>
+              </Button>
             ))}
           </div>
         )}

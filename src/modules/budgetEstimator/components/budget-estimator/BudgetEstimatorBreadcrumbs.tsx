@@ -1,11 +1,11 @@
 import * as React from "react";
 
-import { CaretRight } from "@phosphor-icons/react";
+import { CaretRight } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface BreadcrumbItem {

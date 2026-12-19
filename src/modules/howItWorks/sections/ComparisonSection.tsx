@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { CheckCircle, XCircle } from "lucide-react";
+import { CheckCircle, XCircle } from "@/icons/lucide";
 
-import { comparisonRows } from "@/mocks/how-it-works";
+import { comparisonRows } from "@/modules/howItWorks/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 function ComparisonSection() {
@@ -44,7 +44,10 @@ function ComparisonSection() {
               <th className="p-6 font-semibold text-primary" scope="col">
                 Interia platform
               </th>
-              <th className="p-6 font-semibold text-muted-foreground" scope="col">
+              <th
+                className="p-6 font-semibold text-muted-foreground"
+                scope="col"
+              >
                 Traditional freelancing
               </th>
             </tr>

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 import type { Role } from "@/lib/rbac/roles";
 
@@ -16,15 +17,24 @@ export interface AuthState {
   logout: () => void;
 }
 
-/**
- * Client auth store stub.
- * TODO: hydrate from session cookie / API on app load.
- * TODO: persist session across refreshes.
- */
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  role: null,
-  isAuthenticated: false,
-  setUser: (user, role) => set({ user, role, isAuthenticated: user !== null }),
-  logout: () => set({ user: null, role: null, isAuthenticated: false }),
-}));
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: null,
+      role: null,
+      isAuthenticated: false,
+      setUser: (user, role) =>
+        set({ user, role, isAuthenticated: user !== null }),
+      logout: () => set({ user: null, role: null, isAuthenticated: false }),
+    }),
+    {
+      name: "interia-auth",
+      skipHydration: true,
+      partialize: (state) => ({
+        user: state.user,
+        role: state.role,
+        isAuthenticated: state.isAuthenticated,
+      }),
+    },
+  ),
+);

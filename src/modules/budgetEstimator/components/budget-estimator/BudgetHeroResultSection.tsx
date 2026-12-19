@@ -1,8 +1,8 @@
-import { Tag } from "@phosphor-icons/react";
+import { Tag } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface BudgetHeroResultSectionProps {

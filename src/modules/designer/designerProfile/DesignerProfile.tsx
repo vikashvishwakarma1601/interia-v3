@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { ArrowLeft, CheckCircle } from "@phosphor-icons/react";
+import { ArrowLeft, CheckCircle } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { DesignerEnquiryDialog } from "@/modules/designer/designerProfile/components/designer-enquiry-dialog/DesignerEnquiryDialog";
@@ -11,7 +11,7 @@ import { DesignerProfileHero } from "@/modules/designer/designerProfile/componen
 import { DesignerReviewCard } from "@/modules/designer/designerProfile/components/designer-review-card/DesignerReviewCard";
 import { getDesignerProfileView } from "@/modules/designer/designerProfile/GetProfileView";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Navbar } from "@/components/shared/navbar/navbar";
 import { Button } from "@/components/ui/button/button";
 import { Card, CardContent } from "@/components/ui/card";

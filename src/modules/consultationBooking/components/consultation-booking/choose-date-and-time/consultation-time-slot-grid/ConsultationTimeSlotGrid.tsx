@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { Clock } from "@phosphor-icons/react";
+import { Clock } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 export interface ConsultationTimeSlotGridProps {
   /** Heading for the column, e.g. weekday label. */
@@ -53,7 +53,8 @@ function ConsultationTimeSlotGrid({
           const selected = value === slot;
           return (
             <li key={slot} role="none">
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 role="option"
                 aria-selected={selected}
@@ -71,13 +72,15 @@ function ConsultationTimeSlotGrid({
                     icon={Clock}
                     size="sm"
                     color="inherit"
-                    className={selected ? "text-primary" : "text-muted-foreground"}
+                    className={
+                      selected ? "text-primary" : "text-muted-foreground"
+                    }
                   />
                   <Typography variant="bodySmallBold" as="span">
                     {slot}
                   </Typography>
                 </span>
-              </button>
+              </Button>
             </li>
           );
         })}

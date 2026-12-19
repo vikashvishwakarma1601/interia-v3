@@ -5,10 +5,10 @@ import * as React from "react";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
-import { PROJECT_TYPE_OPTIONS } from "@/modules/homeowner/postRequirement/data/PostRequirementOptions";
+import { PROJECT_TYPE_OPTIONS } from "@/modules/homeowner/postRequirement/constants";
 import type { PostRequirementFormState } from "@/modules/homeowner/postRequirement/types";
 
-import { Typography } from "@/components/ui";
+import { Typography, Button } from "@/components/ui";
 
 export interface StepProjectTypeProps {
   form: PostRequirementFormState;
@@ -21,7 +21,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <Typography
           variant="overline"
           color="primary"
@@ -50,13 +50,14 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
         </Typography>
       </section>
 
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={() => onSelectType(hero.id)}
             className={cn(
-              "group relative col-span-12 overflow-hidden rounded-2xl text-left shadow-sm md:col-span-8",
+              "group relative col-span-12 overflow-hidden rounded-2xl border border-border text-left shadow-sm md:col-span-8",
               "min-h-[280px] md:aspect-[16/10] md:min-h-0",
               form.projectTypeId === hero.id &&
                 "ring-2 ring-primary ring-offset-2 ring-offset-white",
@@ -78,13 +79,14 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
                 {hero.title}
               </p>
             </div>
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={() => onSelectType(rest[0].id)}
             className={cn(
-              "relative col-span-12 overflow-hidden rounded-2xl text-left shadow-sm md:col-span-4",
+              "relative col-span-12 overflow-hidden rounded-2xl border border-border text-left shadow-sm md:col-span-4",
               "min-h-[220px] aspect-square md:min-h-0",
               form.projectTypeId === rest[0].id &&
                 "ring-2 ring-primary ring-offset-2 ring-offset-white",
@@ -103,15 +105,16 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
                 {rest[0].title}
               </p>
             </div>
-          </button>
+          </Button>
 
           {rest.slice(1).map((opt) => (
-            <button
+            <Button
+              variant="plain"
               key={opt.id}
               type="button"
               onClick={() => onSelectType(opt.id)}
               className={cn(
-                "relative col-span-12 overflow-hidden rounded-2xl text-left shadow-sm md:col-span-4",
+                "relative col-span-12 overflow-hidden rounded-2xl border border-border text-left shadow-sm md:col-span-4",
                 "min-h-[200px] aspect-square md:min-h-0",
                 form.projectTypeId === opt.id &&
                   "ring-2 ring-primary ring-offset-2 ring-offset-white",
@@ -130,7 +133,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
                   {opt.title}
                 </p>
               </div>
-            </button>
+            </Button>
           ))}
         </div>
       </section>

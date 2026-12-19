@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import type { DesignerProfileReviewItem } from "@/modules/designer/designerProfile/types";
 
 import { Avatar } from "@/components/shared/avatar/avatar";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface DesignerFeedbackExpandedCardProps {

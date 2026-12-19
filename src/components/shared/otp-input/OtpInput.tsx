@@ -20,9 +20,7 @@ function Slot({ char, hasFakeCaret, isActive }: SlotProps) {
       className={cn(
         "flex size-12 items-center justify-center rounded-xl border-2 text-lg font-bold sm:size-14 sm:text-xl",
         "transition-all duration-200",
-        isActive
-          ? "border-primary bg-card shadow-sm"
-          : "border-border bg-card",
+        isActive ? "border-primary bg-card shadow-sm" : "border-border bg-card",
         !isActive && !char && "border-border",
       )}
     >

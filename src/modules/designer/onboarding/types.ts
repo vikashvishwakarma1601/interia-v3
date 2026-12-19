@@ -30,8 +30,6 @@ export interface PortfolioProject {
   dateRange: string;
 }
 
-export const TOTAL_STEPS = 6;
-
 export const INITIAL_ONBOARDING_DATA: DesignerOnboardingData = {
   fullName: "",
   email: "",

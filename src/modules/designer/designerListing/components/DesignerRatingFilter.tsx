@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 type DesignerRatingFilterProps = {
   value: number;
@@ -25,7 +25,8 @@ function DesignerRatingFilter({
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       {ratingOptions.map((optionValue) => (
-        <button
+        <Button
+          variant="plain"
           key={optionValue}
           type="button"
           className={cn(
@@ -52,7 +53,7 @@ function DesignerRatingFilter({
           >
             {optionValue.toFixed(1)}+
           </Typography>
-        </button>
+        </Button>
       ))}
     </div>
   );

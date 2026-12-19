@@ -96,7 +96,9 @@ function ConnectionHubContent() {
                 </p>
                 {CONTACT_NETWORK.directLines.items.map((item) => (
                   <div key={item.label} className="flex flex-col gap-1">
-                    <span className="text-sm text-foreground/60">{item.label}</span>
+                    <span className="text-sm text-foreground/60">
+                      {item.label}
+                    </span>
                     <Link
                       href={item.href}
                       className="text-[1.125rem] leading-[1.6] text-foreground transition-colors duration-500 ease-decore hover:text-foreground/70"

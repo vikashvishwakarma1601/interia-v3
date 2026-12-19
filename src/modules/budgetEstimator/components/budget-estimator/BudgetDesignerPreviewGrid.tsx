@@ -1,10 +1,10 @@
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight } from "@/icons/phosphor";
 import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { StarRating } from "@/components/shared/star-rating/StarRating";
 import { Typography } from "@/components/ui";
 

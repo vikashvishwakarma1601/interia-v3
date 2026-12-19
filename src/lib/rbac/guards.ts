@@ -43,7 +43,7 @@ export function canAccessRoute(role: AuthRole, pathname: string): boolean {
 }
 
 /**
- * Higher-order guard stub for future server/client usage.
+ * Returns true when the current role is allowed.
  */
 export function withRole<T extends Role>(
   role: AuthRole,

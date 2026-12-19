@@ -2,18 +2,19 @@
 
 import * as React from "react";
 
-import { ArrowRight, MagnifyingGlass, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight, MagnifyingGlass, Sparkle } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
+import { FEATURED_STUDIOS } from "@/mocks/designer-listing";
 import {
   DESIGNER_LISTING_META,
   DESIGNER_QUICK_FILTER_PILLS,
-  FEATURED_STUDIOS,
-} from "@/mocks/designer-listing";
+} from "@/modules/designer/designerListing/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Input } from "@/components/ui";
+import Link from "next/link";
 
 interface DesignerListingHeroProps {
   searchQuery: string;
@@ -63,10 +64,9 @@ function DesignerListingHero({
 
         <div className="grid w-full min-w-0 grid-cols-2 items-stretch gap-3.5 lg:grid-cols-4">
           {FEATURED_STUDIOS.map((studio) => (
-            <button
+            <Link
               key={studio.id}
-              type="button"
-              onClick={() => onFeaturedStudioSelect(studio.name)}
+              href={`/designer/${studio.id}`}
               className="group flex h-full min-w-0 flex-col rounded-[20px] border border-border bg-card p-2 text-left shadow-sm transition-[border-color,box-shadow] duration-150 hover:border-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-muted">
@@ -101,7 +101,7 @@ function DesignerListingHero({
                   />
                 </span>
               </span>
-            </button>
+            </Link>
           ))}
         </div>
       </div>
@@ -157,7 +157,7 @@ function DesignerListingHero({
               className={cn(
                 "h-9 shrink-0 px-4 text-xs tracking-[0.05em]",
                 !isActive &&
-                "border-border bg-card text-foreground hover:bg-muted",
+                  "border-border bg-card text-foreground hover:bg-muted",
               )}
             >
               {pill.label}

@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { Heart, Share2 } from "lucide-react";
+import { Heart, Share2 } from "@/icons/lucide";
 import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import type { SavedInspirationEntry } from "@/mocks/homeowner-saved-inspirations";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 export interface SavedInspirationsGalleryCardProps {
@@ -46,7 +46,7 @@ function SavedInspirationsGalleryCard({
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-card shadow-md",
+        "flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm",
         className,
       )}
     >
@@ -100,7 +100,8 @@ function SavedInspirationsGalleryCard({
           </div>
         </Link>
 
-        <button
+        <Button
+          variant="plain"
           type="button"
           className="absolute right-5 top-5 z-10 flex size-10 items-center justify-center rounded-full bg-card/10 text-white shadow-md backdrop-blur-md transition-colors hover:bg-card/20"
           aria-label="Saved"
@@ -111,7 +112,7 @@ function SavedInspirationsGalleryCard({
             size="sm"
             className="fill-white text-white"
           />
-        </button>
+        </Button>
       </div>
 
       <div className="flex flex-col gap-3.5 p-6">

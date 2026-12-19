@@ -2,23 +2,19 @@
 
 import { useState } from "react";
 
-import { Eye, EyeSlash, Phone, User } from "@phosphor-icons/react";
-import { AxiosError } from "axios";
+import { Eye, EyeSlash, Phone, User } from "@/icons/phosphor";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Controller, FormProvider } from "react-hook-form";
-import { toast } from "sonner";
 
-import { SignIn } from "@/lib/AuthSession";
-import { persistSessionTokens } from "@/lib/SessionTokens";
-import { SIGN_DEFAULT_VALUES } from "@/modules/auth/constants";
+import { SIGN_DEFAULT_VALUES } from "@/mocks/auth";
 import { LoginLeftPanel } from "@/modules/auth/login/LeftPanel";
 import { SIGN_SCHEMA } from "@/modules/auth/schemas";
-import { GoogleIcon } from "@/modules/auth/shared/GoogleIcon";
+import { GoogleIcon } from "@/icons/GoogleIcon";
 
 import { AuthLayout } from "@/components/shared/auth-layout/AuthLayout";
 import { DividerWithText } from "@/components/shared/divider-with-text/DividerWithText";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { SocialButton } from "@/components/shared/social-button/SocialButton";
 import { Button, Input, Checkbox, Typography } from "@/components/ui";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -39,29 +35,16 @@ export default function Login() {
 
   const { control, handleSubmit } = form;
 
-  const onSubmit = async (body: { email: string; password: string }) => {
-    try {
-      const result = await SignIn(body);
-      if (result.status == 200) {
-        router.replace(`/`);
-        setUser(
-          {
-            id: "1234",
-            email: body.email,
-            name: "John Doe",
-          },
-          "homeowner",
-        );
-        persistSessionTokens(result.data.accessToken, result.data.refreshToken);
-      }
-    } catch (err: unknown) {
-      if (err instanceof AxiosError) {
-        toast.error(
-          err.response?.data?.message ||
-            "Sign in failed. Please try again in few minute.",
-        );
-      }
-    }
+  const onSubmit = (body: { email: string; password: string }) => {
+    setUser(
+      {
+        id: "1234",
+        email: body.email,
+        name: "John Doe",
+      },
+      "homeowner",
+    );
+    router.replace("/");
   };
 
   return (
@@ -157,7 +140,8 @@ export default function Login() {
                       type={showPassword ? "text" : "password"}
                       placeholder="••••••••"
                       rightElement={
-                        <button
+                        <Button
+                          variant="plain"
                           type="button"
                           onClick={() => setShowPassword((v) => !v)}
                           className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
@@ -170,7 +154,7 @@ export default function Login() {
                             size="md"
                             color="inherit"
                           />
-                        </button>
+                        </Button>
                       }
                       aria-invalid={fieldState.invalid}
                     />

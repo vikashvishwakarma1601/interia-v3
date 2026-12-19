@@ -6,7 +6,7 @@ import {
   HERO_WORKSPACE_IMAGE,
   homeownerHero,
   professionalHero,
-} from "@/mocks/how-it-works";
+} from "@/modules/howItWorks/constants";
 import type { HowItWorksAudience } from "@/modules/howItWorks/components/how-it-works-audience-toggle/HowItWorksAudienceToggle";
 import { HowItWorksAudienceToggle } from "@/modules/howItWorks/components/how-it-works-audience-toggle/HowItWorksAudienceToggle";
 import { ComparisonSection } from "@/modules/howItWorks/sections/ComparisonSection";

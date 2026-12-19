@@ -1,29 +1,15 @@
 import {
   BUDGET_ALLOCATION_SLICES,
+  BUDGET_MATERIAL_BASE,
+  BUDGET_ROOM_MULTIPLIER,
+  BUDGET_SQFT_BASE,
   RESULTS_DISCLAIMER,
-} from "@/mocks/budget-estimator-constants";
+} from "@/modules/budgetEstimator/constants";
 import type {
   BudgetAllocationSlice,
   BudgetEstimateResult,
   BudgetEstimatorFormState,
-  MaterialQualityId,
-  RoomTypeId,
 } from "@/modules/budgetEstimator/types";
-
-const ROOM_MULTIPLIER: Record<RoomTypeId, number> = {
-  bedroom: 1,
-  "living-room": 1.15,
-  kitchen: 1.25,
-  "home-office": 0.95,
-};
-
-const MATERIAL_BASE: Record<MaterialQualityId, { min: number; max: number }> = {
-  essential: { min: 45_000, max: 110_000 },
-  premium: { min: 80_000, max: 200_000 },
-  luxury: { min: 140_000, max: 380_000 },
-};
-
-const SQFT_BASE = 450;
 
 function formatInr(value: number): string {
   return `₹${value.toLocaleString("en-IN")}`;
@@ -37,9 +23,9 @@ export function computeBudgetEstimate(
   form: BudgetEstimatorFormState,
 ): BudgetEstimateResult {
   const { roomTypeId, sqFt, materialQualityId } = form;
-  const base = MATERIAL_BASE[materialQualityId];
-  const areaFactor = sqFt / SQFT_BASE;
-  const roomFactor = ROOM_MULTIPLIER[roomTypeId];
+  const base = BUDGET_MATERIAL_BASE[materialQualityId];
+  const areaFactor = sqFt / BUDGET_SQFT_BASE;
+  const roomFactor = BUDGET_ROOM_MULTIPLIER[roomTypeId];
 
   const min = Math.round(base.min * areaFactor * roomFactor);
   const max = Math.round(base.max * areaFactor * roomFactor);

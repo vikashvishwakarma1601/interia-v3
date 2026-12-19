@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 
-import { Dashboard } from "@/modules/homeowner/dashboard/Dashboard";
+import { HomeownerCrmProvider } from "@/modules/homeowner/crm/HomeownerCrmProvider";
+import { HomeownerCrmShell } from "@/modules/homeowner/crm/HomeownerCrmShell";
 
 export default function HomeownerLayout({ children }: { children: ReactNode }) {
-  return <Dashboard>{children}</Dashboard>;
+  return (
+    <HomeownerCrmProvider>
+      <HomeownerCrmShell>{children}</HomeownerCrmShell>
+    </HomeownerCrmProvider>
+  );
 }

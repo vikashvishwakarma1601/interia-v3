@@ -1,12 +1,13 @@
 "use client";
 
-import { BookmarkSimple, Heart } from "@phosphor-icons/react";
+import { BookmarkSimple, Heart } from "@/icons/phosphor";
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 import { Avatar } from "@/components/shared/avatar/avatar";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 export interface InspirationFeedCardProps {
@@ -46,10 +47,12 @@ function InspirationFeedCard({
         )}
         aria-labelledby={`inspiration-card-title-${id}`}
       >
-        <img
+        <Image
           src={imageUrl}
           alt={title}
-          className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 360px"
         />
         <div
           className={cn(

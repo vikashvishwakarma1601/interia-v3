@@ -8,31 +8,32 @@ import {
   LayoutGrid,
   List,
   Plus,
-} from "lucide-react";
+} from "@/icons/lucide";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
 import {
   HOMEOWNER_SAVED_INSPIRATION_ENTRIES,
-  HOMEOWNER_SAVED_INSPIRATIONS_COPY,
-  ROOM_FILTER_OPTIONS,
-  SORT_FILTER_OPTIONS,
-  STYLE_FILTER_OPTIONS,
   filterSavedInspirationEntries,
   type InspirationRoomFilter,
   type InspirationSortFilter,
   type InspirationStyleFilter,
 } from "@/mocks/homeowner-saved-inspirations";
+import {
+  HOMEOWNER_SAVED_INSPIRATIONS_COPY,
+  HOMEOWNER_SAVED_INSPIRATIONS_PAGE_SIZE,
+  ROOM_FILTER_OPTIONS,
+  SORT_FILTER_OPTIONS,
+  STYLE_FILTER_OPTIONS,
+} from "@/modules/homeowner/savedInspirations/constants";
 import { HomeownerDashboardSelect } from "@/modules/homeowner/components/homeowner-dashboard-select/HomeownerDashboardSelect";
 import { HomeownerPageHeader } from "@/modules/homeowner/components/homeowner-hub/HomeownerPageHeader";
 import { SavedInspirationsGalleryCard } from "@/modules/homeowner/savedInspirations/SavedInspirationsGalleryCard";
 import { SavedInspirationsListRow } from "@/modules/homeowner/savedInspirations/SavedInspirationsListRow";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
-
-const PAGE_SIZE = 6;
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 function SavedInspirations() {
   const [room, setRoom] = React.useState<InspirationRoomFilter>("all");
@@ -52,7 +53,10 @@ function SavedInspirations() {
     [room, style, sort],
   );
 
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pageCount = Math.max(
+    1,
+    Math.ceil(filtered.length / HOMEOWNER_SAVED_INSPIRATIONS_PAGE_SIZE),
+  );
 
   React.useEffect(() => {
     setPage(1);
@@ -63,12 +67,22 @@ function SavedInspirations() {
   }, [pageCount]);
 
   const paginated = React.useMemo(
-    () => filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    () =>
+      filtered.slice(
+        (page - 1) * HOMEOWNER_SAVED_INSPIRATIONS_PAGE_SIZE,
+        page * HOMEOWNER_SAVED_INSPIRATIONS_PAGE_SIZE,
+      ),
     [filtered, page],
   );
 
-  const rangeStart = filtered.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const rangeEnd = Math.min(page * PAGE_SIZE, filtered.length);
+  const rangeStart =
+    filtered.length === 0
+      ? 0
+      : (page - 1) * HOMEOWNER_SAVED_INSPIRATIONS_PAGE_SIZE + 1;
+  const rangeEnd = Math.min(
+    page * HOMEOWNER_SAVED_INSPIRATIONS_PAGE_SIZE,
+    filtered.length,
+  );
   const hub = HOMEOWNER_HUB_HEADER.savedInspirations;
 
   return (
@@ -152,7 +166,8 @@ function SavedInspirations() {
                 View Mode
               </span>
               <div className="flex rounded-lg bg-muted/50 p-1">
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   onClick={() => setView("grid")}
                   className={cn(
@@ -170,8 +185,9 @@ function SavedInspirations() {
                     size="sm"
                     color="inherit"
                   />
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="plain"
                   type="button"
                   onClick={() => setView("list")}
                   className={cn(
@@ -189,7 +205,7 @@ function SavedInspirations() {
                     size="sm"
                     color="inherit"
                   />
-                </button>
+                </Button>
               </div>
             </div>
           </section>
@@ -226,7 +242,8 @@ function SavedInspirations() {
                 inspirations
               </Typography>
               <div className="flex items-center gap-2">
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted disabled:opacity-40"
                   disabled={page <= 1}
@@ -234,9 +251,10 @@ function SavedInspirations() {
                   aria-label="Previous page"
                 >
                   <Icon icon={ChevronLeft} iconVariant="lucide" size="sm" />
-                </button>
+                </Button>
                 {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-                  <button
+                  <Button
+                    variant="plain"
                     key={n}
                     type="button"
                     onClick={() => setPage(n)}
@@ -248,9 +266,10 @@ function SavedInspirations() {
                     )}
                   >
                     {n}
-                  </button>
+                  </Button>
                 ))}
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted disabled:opacity-40"
                   disabled={page >= pageCount}
@@ -258,7 +277,7 @@ function SavedInspirations() {
                   aria-label="Next page"
                 >
                   <Icon icon={ChevronRight} iconVariant="lucide" size="sm" />
-                </button>
+                </Button>
               </div>
             </div>
           ) : null}

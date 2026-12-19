@@ -3,14 +3,11 @@
 import * as React from "react";
 import { useState } from "react";
 
-import { ArrowsClockwise } from "@phosphor-icons/react";
-import { AxiosError } from "axios";
+import { ArrowsClockwise } from "@/icons/phosphor";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
-import { verifyOTPCode } from "@/lib/AuthSession";
-
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { NeedHelpCard } from "@/components/shared/need-help-card/NeedHelpCard";
 import { OtpInput } from "@/components/shared/otp-input/OtpInput";
 import { SecureAuthLayout } from "@/components/shared/secure-auth-layout/SecureAuthLayout";
@@ -30,30 +27,17 @@ function PhoneOtpVerificationPage() {
 
   const email = decodeURIComponent(searchParams.get("email") ?? "");
 
-  const handleVerification = async () => {
-    try {
-      const result = await verifyOTPCode({ email, otp });
-      if (result.status === 200) {
-        router.replace(`/`);
-        setUser(
-          {
-            id: "1234",
-            email: email,
-            name: "Vikash Vishwakarma",
-          },
-          "homeowner",
-        );
-        toast.success("Email verified successfully! Please login to continue.");
-        router.replace(`/auth/login`);
-      }
-    } catch (err: unknown) {
-      if (err instanceof AxiosError) {
-        toast.error(
-          err.response?.data?.message ??
-            "Someting went wrong! Please try again in few minute.",
-        );
-      }
-    }
+  const handleVerification = () => {
+    setUser(
+      {
+        id: "1234",
+        email: email,
+        name: "Vikash Vishwakarma",
+      },
+      "homeowner",
+    );
+    toast.success("Email verified successfully.");
+    router.replace("/");
   };
 
   return (
@@ -90,7 +74,9 @@ function PhoneOtpVerificationPage() {
                 </span>
                 <span className="text-xs text-muted-foreground">Min</span>
               </div>
-              <span className="text-lg font-bold text-muted-foreground/60">:</span>
+              <span className="text-lg font-bold text-muted-foreground/60">
+                :
+              </span>
               <div className="flex flex-col items-center rounded-lg bg-muted px-2.5 py-1.5">
                 <span className="text-lg font-bold text-primary">
                   {String(countdown.seconds).padStart(2, "0")}

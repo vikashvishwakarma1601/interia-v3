@@ -1,6 +1,6 @@
 "use client";
 
-import { faqHomeowner, faqProfessional } from "@/mocks/how-it-works";
+import { faqHomeowner, faqProfessional } from "@/modules/howItWorks/constants";
 import type { HowItWorksAudience } from "@/modules/howItWorks/components/how-it-works-audience-toggle/HowItWorksAudienceToggle";
 
 import { Accordion } from "@/components/shared/accordion/accordion";

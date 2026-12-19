@@ -2,48 +2,31 @@
 
 import * as React from "react";
 
-import { GlobeSimple, Info, Lock, Sparkle } from "@phosphor-icons/react";
-import { ArrowLeft } from "lucide-react";
+import { GlobeSimple, Info, Lock, Sparkle } from "@/icons/phosphor";
+import { ArrowLeft } from "@/icons/lucide";
 
 import { OnboardingCallout } from "@/modules/designer/onboarding/components/onboarding-callout/OnboardingCallout";
 import { OnboardingFormField } from "@/modules/designer/onboarding/components/onboarding-form-field/OnboardingFormField";
 import { OnboardingInput } from "@/modules/designer/onboarding/components/onboarding-input/OnboardingInput";
 import { OnboardingSelect } from "@/modules/designer/onboarding/components/onboarding-select/OnboardingSelect";
+import {
+  DESIGNER_ONBOARDING_EXPERIENCE_OPTIONS,
+  DESIGNER_ONBOARDING_SPECIALTY_OPTIONS,
+  DESIGNER_ONBOARDING_TEAM_SIZE_OPTIONS,
+  DESIGNER_ONBOARDING_TOTAL_STEPS,
+} from "@/modules/designer/onboarding/constants";
 import { getDesignerOnboardingSubtitle } from "@/modules/designer/onboarding/StepMeta";
 import type { StepProps } from "@/modules/designer/onboarding/types";
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { OnboardingLayout } from "@/components/shared/onboarding-layout/OnboardingLayout";
 import { Button, Typography } from "@/components/ui";
-
-const SPECIALTY_OPTIONS = [
-  { value: "residential", label: "Residential Interior Design" },
-  { value: "commercial", label: "Commercial Interior Design" },
-  { value: "hospitality", label: "Hospitality Design" },
-  { value: "sustainable", label: "Sustainable Design" },
-  { value: "landscape", label: "Landscape Architecture" },
-];
-
-const EXPERIENCE_OPTIONS = [
-  { value: "0-2", label: "0-2 Years" },
-  { value: "3-5", label: "3-5 Years" },
-  { value: "6-10", label: "6-10 Years" },
-  { value: "10+", label: "10+ Years" },
-];
-
-const TEAM_SIZE_OPTIONS = [
-  { value: "solo", label: "Solo Practitioner" },
-  { value: "small", label: "Small Team (2-5)" },
-  { value: "medium", label: "Medium Team (6-15)" },
-  { value: "large", label: "Large Team (16+)" },
-];
 
 export function BusinessInfoStep({ onNext, onBack, onClose }: StepProps) {
   return (
     <OnboardingLayout
       currentStep={2}
-      totalSteps={TOTAL_STEPS}
+      totalSteps={DESIGNER_ONBOARDING_TOTAL_STEPS}
       stepDescription={getDesignerOnboardingSubtitle(2)}
       onClose={onClose}
     >
@@ -89,14 +72,14 @@ export function BusinessInfoStep({ onNext, onBack, onClose }: StepProps) {
 
           <OnboardingFormField label="Designer Specialty">
             <OnboardingSelect
-              options={SPECIALTY_OPTIONS}
+              options={[...DESIGNER_ONBOARDING_SPECIALTY_OPTIONS]}
               placeholder="Residential Interior Design"
             />
           </OnboardingFormField>
 
           <OnboardingFormField label="Years of Experience">
             <OnboardingSelect
-              options={EXPERIENCE_OPTIONS}
+              options={[...DESIGNER_ONBOARDING_EXPERIENCE_OPTIONS]}
               placeholder="Select Experience Level"
             />
           </OnboardingFormField>
@@ -118,7 +101,7 @@ export function BusinessInfoStep({ onNext, onBack, onClose }: StepProps) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4">
             <OnboardingFormField label="Team Size">
               <OnboardingSelect
-                options={TEAM_SIZE_OPTIONS}
+                options={[...DESIGNER_ONBOARDING_TEAM_SIZE_OPTIONS]}
                 placeholder="Solo Practitioner"
               />
             </OnboardingFormField>

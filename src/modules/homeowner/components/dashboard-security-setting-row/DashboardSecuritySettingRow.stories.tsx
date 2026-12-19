@@ -1,10 +1,10 @@
-import { Lock } from "@phosphor-icons/react";
+import { Lock } from "@/icons/phosphor";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { DashboardSecuritySettingRow } from "@/modules/homeowner/components/dashboard-security-setting-row/DashboardSecuritySettingRow";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 const meta = {
   title: "Shared/DashboardSecuritySettingRow",
@@ -13,12 +13,17 @@ const meta = {
   tags: ["autodocs"],
   args: {
     icon: (
-      <Icon icon={Lock} size="md" color="inherit" className="text-primary-foreground" />
+      <Icon
+        icon={Lock}
+        size="md"
+        color="inherit"
+        className="text-primary-foreground"
+      />
     ),
     title: "Password",
     subtitle: "Last changed 4 months ago",
     action: (
-      <button type="button" className="text-primary">
+      <Button variant="plain" type="button" className="text-primary">
         <Typography
           variant="overline"
           color="primary"
@@ -27,7 +32,7 @@ const meta = {
         >
           Update
         </Typography>
-      </button>
+      </Button>
     ),
   },
 } satisfies Meta<typeof DashboardSecuritySettingRow>;

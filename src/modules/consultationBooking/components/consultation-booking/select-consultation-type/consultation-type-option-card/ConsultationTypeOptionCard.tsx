@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import type { Icon as PhosphorIcon } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 export interface ConsultationTypeOptionCardProps {
   id: string;
@@ -33,7 +33,8 @@ function ConsultationTypeOptionCard({
   className,
 }: ConsultationTypeOptionCardProps) {
   return (
-    <button
+    <Button
+      variant="plain"
       type="button"
       role="radio"
       aria-checked={selected}
@@ -103,7 +104,7 @@ function ConsultationTypeOptionCard({
       >
         {selected ? <span className="size-2.5 rounded-full bg-card" /> : null}
       </span>
-    </button>
+    </Button>
   );
 }
 

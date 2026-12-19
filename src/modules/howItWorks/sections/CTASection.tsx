@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { ctaHomeowner, ctaProfessional } from "@/mocks/how-it-works";
+import { ctaHomeowner, ctaProfessional } from "@/modules/howItWorks/constants";
 import type { HowItWorksAudience } from "@/modules/howItWorks/components/how-it-works-audience-toggle/HowItWorksAudienceToggle";
 
 import { SplitLink } from "@/components/shared/split-link/SplitLink";

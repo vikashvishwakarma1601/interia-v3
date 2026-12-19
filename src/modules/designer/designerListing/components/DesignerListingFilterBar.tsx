@@ -2,20 +2,17 @@
 
 import * as React from "react";
 
-import {
-  Buildings,
-  CurrencyInr,
-  MapPin,
-  Star,
-} from "@phosphor-icons/react";
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { Buildings, CurrencyInr, MapPin, Star } from "@/icons/phosphor";
+import type { Icon as PhosphorIcon } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import {
+  DESIGNER_LISTING_BUDGET_OPTIONS,
+  DESIGNER_LISTING_PROJECT_FILTER_OPTIONS,
+  DESIGNER_LISTING_RATING_OPTIONS,
   LOCATION_OPTIONS,
-  PROJECT_TYPE_OPTIONS,
   SORT_OPTIONS,
-} from "@/mocks/designer-listing";
+} from "@/modules/designer/designerListing/constants";
 import {
   BUDGET_PRESET_RANGES,
   budgetPresetFromRange,
@@ -26,26 +23,8 @@ import type {
   DesignerListingSortValue,
 } from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Select, Typography } from "@/components/ui";
-
-const BUDGET_OPTIONS: { value: BudgetPreset; label: string }[] = [
-  { value: "all", label: "Any Budget" },
-  { value: "under-25", label: "Under ₹25,000" },
-  { value: "15-45", label: "₹15,000 – ₹45,000" },
-  { value: "45-plus", label: "₹45,000+" },
-];
-
-const RATING_OPTIONS = [
-  { value: "0", label: "Any Rating" },
-  { value: "4.5", label: "4.5+ Stars" },
-  { value: "4.8", label: "4.8+ Stars" },
-] as const;
-
-const PROJECT_OPTIONS = [
-  { value: "all", label: "All Projects" },
-  ...PROJECT_TYPE_OPTIONS,
-];
 
 interface DesignerListingFilterBarProps {
   filters: DesignerListingFilters;
@@ -63,9 +42,7 @@ function DesignerListingFilterBar({
   className,
 }: DesignerListingFilterBarProps) {
   const resultsLabel =
-    totalResults === 1
-      ? "1 Designer Found"
-      : `${totalResults} Designers Found`;
+    totalResults === 1 ? "1 Designer Found" : `${totalResults} Designers Found`;
 
   return (
     <section
@@ -89,7 +66,7 @@ function DesignerListingFilterBar({
           label="Project type"
           icon={Buildings}
           value={filters.projectTypes[0] ?? "all"}
-          options={PROJECT_OPTIONS}
+          options={[...DESIGNER_LISTING_PROJECT_FILTER_OPTIONS]}
           onChange={(projectType) =>
             onFiltersChange({
               projectTypes: projectType === "all" ? [] : [projectType],
@@ -101,12 +78,13 @@ function DesignerListingFilterBar({
           label="Budget range"
           icon={CurrencyInr}
           value={budgetPresetFromRange(filters.budget)}
-          options={BUDGET_OPTIONS}
+          options={[...DESIGNER_LISTING_BUDGET_OPTIONS]}
           onChange={(preset) =>
             onFiltersChange({
-              budget: [
-                ...BUDGET_PRESET_RANGES[preset as BudgetPreset],
-              ] as [number, number],
+              budget: [...BUDGET_PRESET_RANGES[preset as BudgetPreset]] as [
+                number,
+                number,
+              ],
             })
           }
           selectClassName="tabular-nums"
@@ -117,7 +95,7 @@ function DesignerListingFilterBar({
           icon={Star}
           iconWeight="fill"
           value={String(filters.minimumRating)}
-          options={RATING_OPTIONS}
+          options={[...DESIGNER_LISTING_RATING_OPTIONS]}
           onChange={(rating) =>
             onFiltersChange({ minimumRating: Number(rating) })
           }

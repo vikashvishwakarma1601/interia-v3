@@ -1,8 +1,8 @@
 "use client";
 
-import { Play } from "@phosphor-icons/react";
+import { Play } from "@/icons/phosphor";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 export function HelpAndVideoSection() {

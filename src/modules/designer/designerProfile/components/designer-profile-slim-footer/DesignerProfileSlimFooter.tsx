@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { InstagramLogo, LinkedinLogo } from "@phosphor-icons/react";
+import { InstagramLogo, LinkedinLogo } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 
 interface DesignerProfileSlimFooterProps {
   className?: string;

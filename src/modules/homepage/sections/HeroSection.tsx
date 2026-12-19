@@ -4,7 +4,7 @@ import { HeroInquiry } from "@/modules/homepage/components/hero-inquiry/HeroInqu
 import {
   HOMEPAGE_HERO,
   HOMEPAGE_SECTION_IDS,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 function HeroSection() {
   const { badge, titleLines, description, collage } = HOMEPAGE_HERO;

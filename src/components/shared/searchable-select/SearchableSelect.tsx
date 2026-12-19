@@ -2,10 +2,11 @@
 
 import * as React from "react";
 
-import { MagnifyingGlass, Check } from "@phosphor-icons/react";
+import { MagnifyingGlass, Check } from "@/icons/phosphor";
 import { Popover } from "radix-ui";
 
 import { cn } from "@/lib/utils";
+import { Button, Input, Label } from "@/components/ui";
 
 interface SearchableSelectOption {
   value: string;
@@ -77,17 +78,18 @@ function SearchableSelect({
       className={cn("flex flex-col gap-2", fullWidth && "w-full", className)}
     >
       {label && (
-        <label
+        <Label
           htmlFor={id}
           className="px-1 text-[10px] font-bold uppercase tracking-[1px] text-muted-foreground"
         >
           {label}
-        </label>
+        </Label>
       )}
 
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger asChild disabled={disabled}>
-          <button
+          <Button
+            variant="plain"
             id={id}
             type="button"
             className={cn(
@@ -106,7 +108,7 @@ function SearchableSelect({
               {selectedLabel || placeholder}
             </span>
             <MagnifyingGlass className="size-[18px] shrink-0 text-muted-foreground" />
-          </button>
+          </Button>
         </Popover.Trigger>
 
         <Popover.Portal>
@@ -122,7 +124,8 @@ function SearchableSelect({
             )}
           >
             <div className="border-b border-border px-3 pb-3 pt-3">
-              <input
+              <Input
+                appearance="plain"
                 ref={inputRef}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -144,7 +147,8 @@ function SearchableSelect({
                 filtered.map((option) => {
                   const isSelected = value === option.value;
                   return (
-                    <button
+                    <Button
+                      variant="plain"
                       key={option.value}
                       type="button"
                       disabled={option.disabled}
@@ -154,8 +158,7 @@ function SearchableSelect({
                         "text-left text-sm text-foreground",
                         "outline-none transition-colors duration-100",
                         "hover:bg-primary/5",
-                        isSelected &&
-                          "bg-primary/5 font-bold text-primary",
+                        isSelected && "bg-primary/5 font-bold text-primary",
                         "disabled:pointer-events-none disabled:opacity-50",
                       )}
                     >
@@ -163,7 +166,7 @@ function SearchableSelect({
                       {isSelected && (
                         <Check className="size-3 text-primary" weight="bold" />
                       )}
-                    </button>
+                    </Button>
                   );
                 })
               )}

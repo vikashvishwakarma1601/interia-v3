@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { Calendar, Clock, Phone, Star, Video } from "lucide-react";
+import { Calendar, Clock, Phone, Star, Video } from "@/icons/lucide";
 
 import { cn } from "@/lib/utils";
-import type { HomeownerConsultationItem } from "@/modules/homeowner/consultation/constants";
+import type { HomeownerConsultationItem } from "@/mocks/homeowner-consultation";
 
 import { Avatar } from "@/components/shared/avatar/avatar";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 function modeIcon(mode: string) {
@@ -35,7 +35,7 @@ function ConsultationCard({ item }: ConsultationCardProps) {
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-card p-6 shadow-sm",
+        "relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm",
         variant === "rescheduled" && "shadow-sm",
         isCompleted &&
           "opacity-60 border border-dashed border-border bg-muted/50 p-6",
@@ -252,20 +252,22 @@ function ConsultationCard({ item }: ConsultationCardProps) {
           </>
         ) : (
           <>
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-muted-foreground transition-colors hover:bg-muted"
             >
               <Icon icon={Star} iconVariant="lucide" size="sm" />
               Leave a Review
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="plain"
               type="button"
               className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-muted-foreground transition-colors hover:bg-muted"
             >
               <Icon icon={Calendar} iconVariant="lucide" size="sm" />
               View Notes
-            </button>
+            </Button>
           </>
         )}
       </div>

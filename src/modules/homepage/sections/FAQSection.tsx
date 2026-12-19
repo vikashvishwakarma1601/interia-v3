@@ -1,7 +1,7 @@
 import {
   HOMEPAGE_FAQ_ITEMS,
   HOMEPAGE_SECTION_IDS,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 import { Accordion } from "@/components/shared/accordion/accordion";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
@@ -23,8 +23,8 @@ function FaqSection() {
           </h2>
           <div className="flex w-full max-w-[460px] flex-col items-start gap-8">
             <p className="text-base leading-[1.6] text-foreground">
-              Quick answers about our process, timelines and pricing, so you
-              can start your project with confidence.
+              Quick answers about our process, timelines and pricing, so you can
+              start your project with confidence.
             </p>
             <SplitLink href="/contact-support" label="Ask a Question" />
           </div>

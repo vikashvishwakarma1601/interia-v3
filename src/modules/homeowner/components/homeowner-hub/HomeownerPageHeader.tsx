@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { Bell, Plus } from "lucide-react";
+import { Bell, Plus } from "@/icons/lucide";
 import Link from "next/link";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 export type HomeownerPageHeaderProps = {
@@ -52,7 +52,8 @@ function HomeownerPageHeader({
         <Typography variant="headline3">{heading}</Typography>
       </div>
       <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-        <button
+        <Button
+          variant="plain"
           type="button"
           onClick={() => toast.info("You have no new notifications.")}
           className="relative flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -68,7 +69,7 @@ function HomeownerPageHeader({
             className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary"
             aria-hidden
           />
-        </button>
+        </Button>
         <Button
           variant="primary"
           size="md"

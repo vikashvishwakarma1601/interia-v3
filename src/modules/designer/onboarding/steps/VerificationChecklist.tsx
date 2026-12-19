@@ -1,7 +1,7 @@
 "use client";
 
 import { VerificationChecklistItem } from "@/components/shared/verification-checklist-item/VerificationChecklistItem";
-import { Typography } from "@/components/ui";
+import { Typography, Button } from "@/components/ui";
 
 export function VerificationChecklist() {
   return (
@@ -10,12 +10,13 @@ export function VerificationChecklist() {
         <Typography variant="headline4" color="default">
           Verification Checklist
         </Typography>
-        <button
+        <Button
+          variant="plain"
           type="button"
           className="cursor-pointer text-xs font-semibold text-success hover:underline"
         >
           Edit & Download
-        </button>
+        </Button>
       </div>
 
       <div className="flex flex-col gap-2">

@@ -20,7 +20,7 @@ import {
   ROOM_SECTION_DESCRIPTION,
   ROOM_SECTION_TITLE,
   ROOM_TYPE_OPTIONS,
-} from "@/mocks/budget-estimator-constants";
+} from "@/modules/budgetEstimator/constants";
 import {
   BudgetAreaSliderCard,
   BudgetEstimatorAppHeader,

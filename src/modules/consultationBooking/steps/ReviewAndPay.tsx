@@ -2,10 +2,14 @@
 
 import * as React from "react";
 
-import { Lock } from "@phosphor-icons/react";
+import { Lock } from "@/icons/phosphor";
 import { format } from "date-fns";
 
-import { EXPERT, SERVICE_CHARGE } from "@/mocks/consultation-booking";
+import {
+  CONSULTATION_REVIEW_IMAGE,
+  EXPERT,
+} from "@/mocks/consultation-booking";
+import { SERVICE_CHARGE } from "@/modules/consultationBooking/constants";
 import {
   ConsultationOrderSummary,
   ConsultationPaymentMethodToggle,
@@ -15,7 +19,7 @@ import {
 import { CONSULTATION_SCREEN_PHASES } from "@/modules/consultationBooking/StepMeta";
 import type { ConsultationTypeOption } from "@/modules/consultationBooking/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Input, Typography } from "@/components/ui";
 
 export interface ReviewAndPayProps {
@@ -69,7 +73,7 @@ function ReviewAndPay({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:items-start">
         <div className="flex flex-col gap-8">
           <ConsultationReviewBookingCard
-            imageSrc="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=640&q=80"
+            imageSrc={CONSULTATION_REVIEW_IMAGE}
             imageAlt="Consultation preview"
             dateTimeLabel={dateTimeLabel}
             expertName={`Dr. ${EXPERT.name}`}

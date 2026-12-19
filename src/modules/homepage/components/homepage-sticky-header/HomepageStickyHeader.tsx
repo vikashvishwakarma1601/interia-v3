@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { List, X } from "@phosphor-icons/react";
+import { List, X } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -12,7 +12,8 @@ import {
 } from "@/modules/homepage/components/homepage-audience-pill-toggle/HomepageAudiencePillToggle";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
+import { Button } from "@/components/ui";
 
 export interface HomepageStickyNavItem {
   label: string;
@@ -87,14 +88,15 @@ function HomepageStickyHeader({
           </Link>
         </div>
 
-        <button
+        <Button
+          variant="plain"
           type="button"
           className="rounded-lg p-2 text-foreground lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
           <Icon icon={open ? X : List} size="lg" color="inherit" />
-        </button>
+        </Button>
       </div>
 
       {open ? (

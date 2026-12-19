@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Typography } from "@/components/ui";
+import { Typography, Button } from "@/components/ui";
 
 type DesignerStyleChipsProps = {
   options: readonly string[];
@@ -25,7 +25,8 @@ function DesignerStyleChips({
         const isOn = selectedValues.includes(option);
 
         return (
-          <button
+          <Button
+            variant="plain"
             key={option}
             type="button"
             onClick={() => onToggle(option)}
@@ -45,7 +46,7 @@ function DesignerStyleChips({
             >
               {option}
             </Typography>
-          </button>
+          </Button>
         );
       })}
     </div>

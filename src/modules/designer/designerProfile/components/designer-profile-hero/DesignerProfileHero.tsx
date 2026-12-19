@@ -7,14 +7,14 @@ import {
   EnvelopeSimple,
   MapPin,
   SealCheck,
-} from "@phosphor-icons/react";
+} from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import { DesignerProfileQuickStats } from "@/modules/designer/designerProfile/components/designer-profile-quick-stats/DesignerProfileQuickStats";
 import type { DesignerProfileStatBlock } from "@/modules/designer/designerProfile/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Badge } from "@/components/ui/badge/badge";
 import { Button } from "@/components/ui/button/button";
 import { Card } from "@/components/ui/card";
@@ -65,7 +65,12 @@ function DesignerProfileHero({
               size="md"
               className="uppercase tracking-[0.06em]"
               leftIcon={
-                <Icon icon={SealCheck} size="xs" weight="fill" color="inherit" />
+                <Icon
+                  icon={SealCheck}
+                  size="xs"
+                  weight="fill"
+                  color="inherit"
+                />
               }
             >
               Verified Studio
@@ -120,9 +125,7 @@ function DesignerProfileHero({
             type="button"
             variant="primary"
             size="lg"
-            leftIcon={
-              <Icon icon={EnvelopeSimple} size="sm" color="inherit" />
-            }
+            leftIcon={<Icon icon={EnvelopeSimple} size="sm" color="inherit" />}
             onClick={onEnquire}
           >
             Make an Enquiry

@@ -1,4 +1,4 @@
-import { Users, PuzzlePiece } from "@phosphor-icons/react";
+import { Users, PuzzlePiece } from "@/icons/phosphor";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
 

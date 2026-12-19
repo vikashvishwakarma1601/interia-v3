@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui";
 
 interface SocialButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon: React.ReactNode;
@@ -12,7 +13,8 @@ interface SocialButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement
 const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(
   ({ icon, children, className, ...props }, ref) => {
     return (
-      <button
+      <Button
+        variant="plain"
         ref={ref}
         type="button"
         className={cn(
@@ -31,7 +33,7 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(
           {icon}
         </span>
         {children}
-      </button>
+      </Button>
     );
   },
 );

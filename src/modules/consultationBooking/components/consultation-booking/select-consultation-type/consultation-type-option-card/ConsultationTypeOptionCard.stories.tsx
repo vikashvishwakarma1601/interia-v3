@@ -1,4 +1,4 @@
-import { Phone, VideoCamera } from "@phosphor-icons/react";
+import { Phone, VideoCamera } from "@/icons/phosphor";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn } from "storybook/test";
 

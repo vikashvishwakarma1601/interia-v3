@@ -2,9 +2,10 @@
 
 import * as React from "react";
 
-import { Check, CaretRight } from "@phosphor-icons/react";
+import { Check, CaretRight } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui";
 
 interface DropdownMenuItem {
   value: string;
@@ -48,7 +49,8 @@ function DropdownMenu({
           {group.items.map((item) => {
             const isSelected = value === item.value;
             return (
-              <button
+              <Button
+                variant="plain"
                 key={item.value}
                 type="button"
                 role="option"
@@ -77,7 +79,7 @@ function DropdownMenu({
                     <CaretRight className="size-2.5 text-muted-foreground/30" />
                   )}
                 </span>
-              </button>
+              </Button>
             );
           })}
         </React.Fragment>

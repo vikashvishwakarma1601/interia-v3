@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { MapPin, PaintBrush, Star } from "@phosphor-icons/react";
+import { MapPin, PaintBrush, Star } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import {
   DESIGN_STYLE_OPTIONS,
   LOCATION_OPTIONS,
   PROJECT_TYPE_OPTIONS,
-} from "@/mocks/designer-listing";
+} from "@/modules/designer/designerListing/constants";
 import { DesignerBudgetRangeSlider } from "@/modules/designer/designerListing/components/DesignerBudgetRangeSlider";
 import { DesignerFilterSectionLabel } from "@/modules/designer/designerListing/components/DesignerFilterSectionLabel";
 import { DesignerListingSelect } from "@/modules/designer/designerListing/components/DesignerListingSelect";
@@ -18,7 +18,7 @@ import { DesignerStyleChips } from "@/modules/designer/designerListing/component
 import { formatBudgetLabel } from "@/modules/designer/designerListing/lib/utils";
 import type { DesignerListingFilters } from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Checkbox, Typography } from "@/components/ui";
 
 const checkboxRootClass =

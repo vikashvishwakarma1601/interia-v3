@@ -2,15 +2,16 @@
 
 import * as React from "react";
 
-import { ArrowsOut } from "@phosphor-icons/react";
+import { ArrowsOut } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import type { DesignerProfilePortfolioItem } from "@/modules/designer/designerProfile/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Card, CardContent } from "@/components/ui/card";
 import { Typography } from "@/components/ui/typography/typography";
+import { Button } from "@/components/ui";
 
 interface DesignerPortfolioProjectCardProps {
   project: DesignerProfilePortfolioItem;
@@ -64,14 +65,15 @@ function DesignerPortfolioProjectCard({
   if (!onSelect) return card;
 
   return (
-    <button
+    <Button
+      variant="plain"
       type="button"
       onClick={onSelect}
       aria-label={`Open ${project.title} gallery`}
       className="group w-full cursor-pointer appearance-none bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       {card}
-    </button>
+    </Button>
   );
 }
 

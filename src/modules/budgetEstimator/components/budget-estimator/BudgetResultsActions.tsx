@@ -1,8 +1,8 @@
-import { FloppyDisk, MagnifyingGlass } from "@phosphor-icons/react";
+import { FloppyDisk, MagnifyingGlass } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button } from "@/components/ui";
 
 interface BudgetResultsActionsProps {

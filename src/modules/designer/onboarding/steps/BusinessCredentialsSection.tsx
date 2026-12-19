@@ -1,14 +1,8 @@
 "use client";
 
-import { Input, Select, Typography } from "@/components/ui";
+import { DESIGNER_ONBOARDING_CREDENTIAL_OPTIONS } from "@/modules/designer/onboarding/constants";
 
-const CREDENTIAL_OPTIONS = [
-  { value: "cid", label: "CID Membership" },
-  { value: "asid", label: "ASID Membership" },
-  { value: "iida", label: "IIDA Membership" },
-  { value: "ncidq", label: "NCIDQ Certificate" },
-  { value: "other", label: "Other" },
-];
+import { Input, Select, Typography } from "@/components/ui";
 
 export function BusinessCredentialsSection() {
   return (
@@ -25,7 +19,7 @@ export function BusinessCredentialsSection() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Select
           label="Credential Type"
-          options={CREDENTIAL_OPTIONS}
+          options={[...DESIGNER_ONBOARDING_CREDENTIAL_OPTIONS]}
           placeholder="CID Membership"
           fullWidth
         />

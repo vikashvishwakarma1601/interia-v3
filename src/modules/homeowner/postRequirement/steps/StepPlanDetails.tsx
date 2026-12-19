@@ -2,31 +2,29 @@
 
 import * as React from "react";
 
-import { MapPin, Coins, Clock } from "@phosphor-icons/react";
+import { MapPin, Coins, Clock } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
+import { POST_REQUIREMENT_MAP_IMAGE } from "@/mocks/post-requirement";
 import {
   BUDGET_TIER_OPTIONS,
   TIMELINE_OPTIONS,
-} from "@/modules/homeowner/postRequirement/data/PostRequirementOptions";
+} from "@/modules/homeowner/postRequirement/constants";
 import type { PostRequirementFormState } from "@/modules/homeowner/postRequirement/types";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Input, Select, Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Input, Select, Typography, Button, Label } from "@/components/ui";
 
 export interface StepPlanDetailsProps {
   form: PostRequirementFormState;
   onChange: (patch: Partial<PostRequirementFormState>) => void;
 }
 
-const MAP_IMAGE =
-  "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=600&fit=crop&q=80";
-
 function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <div className="flex items-center gap-4">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent">
             <Icon
@@ -46,9 +44,9 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
         </div>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Project City or Neighborhood
-            </label>
+            </Label>
             <Input
               value={form.location}
               onChange={(e) => onChange({ location: e.target.value })}
@@ -67,12 +65,11 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
           </div>
           <div
             className={cn(
-              "relative min-h-[192px] overflow-hidden rounded-xl shadow-sm",
-              "ring-1 ring-black/5",
+              "relative min-h-[192px] overflow-hidden rounded-xl border border-border shadow-sm",
             )}
           >
             <Image
-              src={MAP_IMAGE}
+              src={POST_REQUIREMENT_MAP_IMAGE}
               alt=""
               fill
               className="object-cover"
@@ -96,7 +93,7 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
         </div>
       </section>
 
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <div className="flex items-center gap-4">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent">
             <Icon
@@ -118,7 +115,8 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
           {BUDGET_TIER_OPTIONS.map((opt) => {
             const selected = form.budgetTierId === opt.id;
             return (
-              <button
+              <Button
+                variant="plain"
                 key={opt.id}
                 type="button"
                 onClick={() => onChange({ budgetTierId: opt.id })}
@@ -126,7 +124,7 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
                   "flex flex-col items-center gap-1 rounded-xl border-2 p-6 text-center shadow-sm transition-colors",
                   selected
                     ? "border-primary bg-[rgba(255,219,208,0.05)]"
-                    : "border-transparent bg-card ring-1 ring-black/5",
+                    : "border-border bg-card",
                 )}
               >
                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
@@ -135,13 +133,13 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
                 <span className="text-lg font-bold text-foreground">
                   {opt.rangeLabel}
                 </span>
-              </button>
+              </Button>
             );
           })}
         </div>
       </section>
 
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <div className="flex items-center gap-4">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent">
             <Icon
@@ -160,9 +158,9 @@ function StepPlanDetails({ form, onChange }: StepPlanDetailsProps) {
           </Typography>
         </div>
         <div className="mt-8 max-w-md">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+          <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             Desired Project Duration
-          </label>
+          </Label>
           <div className="mt-2">
             <Select
               options={TIMELINE_OPTIONS.map((t) => ({

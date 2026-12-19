@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { Star } from "@phosphor-icons/react";
+import { Star } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import type { DesignerProfileStatBlock } from "@/modules/designer/designerProfile/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui/typography/typography";
 
 interface DesignerProfileQuickStatsProps {

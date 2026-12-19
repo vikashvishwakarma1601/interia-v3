@@ -2,16 +2,16 @@
 
 import * as React from "react";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/icons/lucide";
 
 import { getDesignerOnboardingSubtitle } from "@/modules/designer/onboarding/StepMeta";
 import { PortfolioGuidelines } from "@/modules/designer/onboarding/steps/PortfolioGuidelines";
 import { PortfolioProjectCard } from "@/modules/designer/onboarding/steps/PortfolioProjectCard";
 import { PortfolioShowcase } from "@/modules/designer/onboarding/steps/PortfolioShowcase";
 import type { StepProps } from "@/modules/designer/onboarding/types";
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
+import { DESIGNER_ONBOARDING_TOTAL_STEPS } from "@/modules/designer/onboarding/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { OnboardingLayout } from "@/components/shared/onboarding-layout/OnboardingLayout";
 import { Button, Typography } from "@/components/ui";
 
@@ -36,7 +36,7 @@ export function PortfolioUpdateStep({ onNext, onBack, onClose }: StepProps) {
   return (
     <OnboardingLayout
       currentStep={3}
-      totalSteps={TOTAL_STEPS}
+      totalSteps={DESIGNER_ONBOARDING_TOTAL_STEPS}
       stepDescription={getDesignerOnboardingSubtitle(3)}
       onClose={onClose}
     >
@@ -63,13 +63,14 @@ export function PortfolioUpdateStep({ onNext, onBack, onClose }: StepProps) {
           />
         ))}
 
-        <button
+        <Button
+          variant="plain"
           type="button"
           onClick={addProject}
           className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border py-4 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
         >
           + Add Another Project
-        </button>
+        </Button>
 
         <PortfolioShowcase />
 

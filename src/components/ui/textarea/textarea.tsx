@@ -44,16 +44,29 @@ type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> &
     label?: string;
     hint?: string;
     error?: string;
+    /** `plain` keeps the native field chrome so custom layouts do not shift. */
+    appearance?: "default" | "plain";
   };
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   (
-    { textareaSize, isInvalid, label, hint, error, className, id, ...props },
+    {
+      textareaSize,
+      isInvalid,
+      label,
+      hint,
+      error,
+      className,
+      id,
+      appearance = "default",
+      ...props
+    },
     ref,
   ) => {
     const generatedId = React.useId();
     const textareaId = id || generatedId;
     const hasError = isInvalid || !!error;
+    const isPlain = appearance === "plain";
 
     const describedBy = [
       error ? `${textareaId}-error` : null,
@@ -61,6 +74,31 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     ]
       .filter(Boolean)
       .join(" ");
+
+    const field = (
+      <textarea
+        ref={ref}
+        id={textareaId}
+        aria-invalid={hasError || undefined}
+        aria-describedby={describedBy || undefined}
+        className={
+          isPlain
+            ? className
+            : cn(
+              textareaVariants({
+                textareaSize,
+                isInvalid: hasError,
+                className,
+              }),
+            )
+        }
+        {...props}
+      />
+    );
+
+    if (isPlain && !label && !hint && !error) {
+      return field;
+    }
 
     return (
       <div className="flex flex-col gap-2">
@@ -73,16 +111,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           </label>
         )}
 
-        <textarea
-          ref={ref}
-          id={textareaId}
-          aria-invalid={hasError || undefined}
-          aria-describedby={describedBy || undefined}
-          className={cn(
-            textareaVariants({ textareaSize, isInvalid: hasError, className }),
-          )}
-          {...props}
-        />
+        {field}
 
         {error && (
           <div

@@ -3,29 +3,9 @@
 import * as React from "react";
 
 import { DashboardSettingsSection } from "@/modules/homeowner/components/dashboard-settings-section/DashboardSettingsSection";
+import { HOMEOWNER_SETTINGS_NOTIFICATION_ROWS } from "@/modules/homeowner/settings/constants";
 
 import { Switch, Typography } from "@/components/ui";
-
-const ROWS = [
-  {
-    id: "email",
-    title: "Email Notifications",
-    description: "Weekly project digests and direct message alerts.",
-    defaultChecked: true,
-  },
-  {
-    id: "sms",
-    title: "SMS Alerts",
-    description: "Instant alerts for urgent designer consultations.",
-    defaultChecked: false,
-  },
-  {
-    id: "push",
-    title: "Push Notifications",
-    description: "Real-time browser notifications for new inspirations.",
-    defaultChecked: true,
-  },
-] as const;
 
 function NotificationsSection() {
   return (
@@ -34,7 +14,7 @@ function NotificationsSection() {
       description="Choose how you want to be alerted about project updates and designer messages."
     >
       <div className="flex flex-col gap-4">
-        {ROWS.map((row) => (
+        {HOMEOWNER_SETTINGS_NOTIFICATION_ROWS.map((row) => (
           <div
             key={row.id}
             className="flex items-center justify-between gap-4 border-b border-border py-2 last:border-b-0"

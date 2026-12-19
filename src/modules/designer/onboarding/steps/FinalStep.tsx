@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/icons/lucide";
 
 import { getDesignerOnboardingSubtitle } from "@/modules/designer/onboarding/StepMeta";
 import { FinalStepTestimonials } from "@/modules/designer/onboarding/steps/FinalStepTestimonials";
 import { SecureIdentitySection } from "@/modules/designer/onboarding/steps/SecureIdentitySection";
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
+import { DESIGNER_ONBOARDING_TOTAL_STEPS } from "@/modules/designer/onboarding/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { OnboardingLayout } from "@/components/shared/onboarding-layout/OnboardingLayout";
 import { PricingCard } from "@/components/shared/pricing-card/PricingCard";
 import { Button, Typography } from "@/components/ui";
@@ -26,7 +26,7 @@ export function FinalStep({ onBack, onComplete, onClose }: FinalStepProps) {
   return (
     <OnboardingLayout
       currentStep={6}
-      totalSteps={TOTAL_STEPS}
+      totalSteps={DESIGNER_ONBOARDING_TOTAL_STEPS}
       stepDescription={getDesignerOnboardingSubtitle(6)}
       onClose={onClose}
     >

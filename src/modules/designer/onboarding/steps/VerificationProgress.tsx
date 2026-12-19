@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/icons/lucide";
 
 import { getDesignerOnboardingSubtitle } from "@/modules/designer/onboarding/StepMeta";
 import { HelpAndVideoSection } from "@/modules/designer/onboarding/steps/HelpAndVideoSection";
@@ -8,9 +8,9 @@ import { ReviewCards } from "@/modules/designer/onboarding/steps/ReviewCards";
 import { VerificationChecklist } from "@/modules/designer/onboarding/steps/VerificationChecklist";
 import { VerificationStats } from "@/modules/designer/onboarding/steps/VerificationStats";
 import type { StepProps } from "@/modules/designer/onboarding/types";
-import { TOTAL_STEPS } from "@/modules/designer/onboarding/types";
+import { DESIGNER_ONBOARDING_TOTAL_STEPS } from "@/modules/designer/onboarding/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { OnboardingLayout } from "@/components/shared/onboarding-layout/OnboardingLayout";
 import { Button, Typography } from "@/components/ui";
 
@@ -22,7 +22,7 @@ export function VerificationProgressStep({
   return (
     <OnboardingLayout
       currentStep={5}
-      totalSteps={TOTAL_STEPS}
+      totalSteps={DESIGNER_ONBOARDING_TOTAL_STEPS}
       stepDescription={getDesignerOnboardingSubtitle(5)}
       onClose={onClose}
     >

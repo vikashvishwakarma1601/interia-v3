@@ -1,8 +1,8 @@
 "use client";
 
-import { Check } from "@phosphor-icons/react";
+import { Check } from "@/icons/phosphor";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 const guidelines = [

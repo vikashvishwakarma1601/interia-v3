@@ -46,6 +46,8 @@ type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> &
     error?: string;
     leftElement?: React.ReactNode;
     rightElement?: React.ReactNode;
+    /** `plain` keeps the native field chrome so custom layouts do not shift. */
+    appearance?: "default" | "plain";
   };
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -60,6 +62,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       rightElement,
       className,
       id,
+      appearance = "default",
       ...props
     },
     ref,
@@ -67,6 +70,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const generatedId = React.useId();
     const inputId = id || generatedId;
     const hasError = isInvalid || !!error;
+    const isPlain = appearance === "plain";
 
     const describedBy = [
       error ? `${inputId}-error` : null,
@@ -74,6 +78,58 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     ]
       .filter(Boolean)
       .join(" ");
+
+    const inputElement = (
+      <input
+        ref={ref}
+        id={inputId}
+        aria-invalid={hasError || undefined}
+        aria-describedby={describedBy || undefined}
+        className={
+          isPlain
+            ? className
+            : cn(
+              inputVariants({ inputSize, isInvalid: hasError }),
+              leftElement && "pl-12 focus:pl-[46px]",
+              rightElement && "pr-12 focus:pr-[46px]",
+              className,
+            )
+        }
+        {...props}
+      />
+    );
+
+    if (isPlain && !label && !hint && !error && !leftElement && !rightElement) {
+      return inputElement;
+    }
+
+    const field = (
+      <div className="relative">
+        {leftElement && (
+          <div
+            className={cn(
+              "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2",
+              "text-muted-foreground [&_svg]:size-5",
+            )}
+          >
+            {leftElement}
+          </div>
+        )}
+
+        {inputElement}
+
+        {rightElement && (
+          <div
+            className={cn(
+              "absolute right-4 top-1/2 -translate-y-1/2",
+              "text-muted-foreground [&_svg]:size-5",
+            )}
+          >
+            {rightElement}
+          </div>
+        )}
+      </div>
+    );
 
     return (
       <div className="flex flex-col gap-2">
@@ -86,43 +142,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
 
-        <div className="relative">
-          {leftElement && (
-            <div
-              className={cn(
-                "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2",
-                "text-muted-foreground [&_svg]:size-5",
-              )}
-            >
-              {leftElement}
-            </div>
-          )}
-
-          <input
-            ref={ref}
-            id={inputId}
-            aria-invalid={hasError || undefined}
-            aria-describedby={describedBy || undefined}
-            className={cn(
-              inputVariants({ inputSize, isInvalid: hasError }),
-              leftElement && "pl-12 focus:pl-[46px]",
-              rightElement && "pr-12 focus:pr-[46px]",
-              className,
-            )}
-            {...props}
-          />
-
-          {rightElement && (
-            <div
-              className={cn(
-                "absolute right-4 top-1/2 -translate-y-1/2",
-                "text-muted-foreground [&_svg]:size-5",
-              )}
-            >
-              {rightElement}
-            </div>
-          )}
-        </div>
+        {field}
 
         {error && (
           <div

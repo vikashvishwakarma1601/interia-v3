@@ -1,8 +1,8 @@
-import { CircleQuestionMark } from "lucide-react";
+import { CircleQuestionMark } from "@/icons/lucide";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface NeedHelpCardProps {

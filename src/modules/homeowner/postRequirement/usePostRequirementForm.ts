@@ -7,8 +7,7 @@ import {
   type PostRequirementFormState,
   PostRequirementStep,
 } from "@/modules/homeowner/postRequirement/types";
-
-const DRAFT_KEY = "interia:post-requirement-draft-v1";
+import { POST_REQUIREMENT_DRAFT_KEY } from "@/modules/homeowner/postRequirement/constants";
 
 function parseDraft(
   raw: string | null,
@@ -58,7 +57,10 @@ export function usePostRequirementForm() {
   const saveDraft = React.useCallback(() => {
     try {
       const { inspirationItems: _items, ...rest } = form;
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ step, form: rest }));
+      localStorage.setItem(
+        POST_REQUIREMENT_DRAFT_KEY,
+        JSON.stringify({ step, form: rest }),
+      );
     } catch {
       /* quota / private mode */
     }
@@ -66,7 +68,7 @@ export function usePostRequirementForm() {
 
   const loadDraft = React.useCallback(() => {
     if (typeof window === "undefined") return;
-    const loaded = parseDraft(localStorage.getItem(DRAFT_KEY));
+    const loaded = parseDraft(localStorage.getItem(POST_REQUIREMENT_DRAFT_KEY));
     if (loaded) {
       setStep(loaded.step);
       setForm(loaded.form);

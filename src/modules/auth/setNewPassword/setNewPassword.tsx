@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { Eye, EyeSlash, LockKey, Check, X } from "@phosphor-icons/react";
+import { Eye, EyeSlash, LockKey, Check, X } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { SecureAuthLayout } from "@/components/shared/secure-auth-layout/SecureAuthLayout";
 import { Button, Input, Typography } from "@/components/ui";
 
@@ -85,7 +85,8 @@ function SetNewPasswordPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 rightElement={
-                  <button
+                  <Button
+                    variant="plain"
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
@@ -98,7 +99,7 @@ function SetNewPasswordPage() {
                       size="md"
                       color="inherit"
                     />
-                  </button>
+                  </Button>
                 }
                 hint="Must be at least 8 characters."
               />
@@ -114,7 +115,8 @@ function SetNewPasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 rightElement={
-                  <button
+                  <Button
+                    variant="plain"
                     type="button"
                     onClick={() => setShowConfirmPassword((v) => !v)}
                     className="cursor-pointer text-muted-foreground hover:text-muted-foreground"
@@ -127,7 +129,7 @@ function SetNewPasswordPage() {
                       size="md"
                       color="inherit"
                     />
-                  </button>
+                  </Button>
                 }
               />
             </div>

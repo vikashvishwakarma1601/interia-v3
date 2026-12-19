@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { CaretLeft, CaretRight, ChatCircle } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, ChatCircle } from "@/icons/phosphor";
 import {
   addMonths,
   eachDayOfInterval,
@@ -21,21 +21,14 @@ import { cn } from "@/lib/utils";
 import {
   CONSULTATION_CALENDAR_MONTH,
   CONSULTATION_CALENDAR_SELECTED_DAY,
+} from "@/mocks/homeowner-consultation";
+import {
   CONSULTATION_PRO_TIP,
+  CONSULTATION_WEEKDAY_LABELS,
 } from "@/modules/homeowner/consultation/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
-
-const WEEKDAY_LABELS = [
-  "SUN",
-  "MON",
-  "TUE",
-  "WED",
-  "THU",
-  "FRI",
-  "SAT",
-] as const;
 
 function useCalendarDays(cursor: Date) {
   return React.useMemo(() => {
@@ -78,29 +71,35 @@ function ConsultationSidebar() {
     <aside className="flex flex-col gap-6 lg:max-w-sm">
       <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
         <div className="flex items-center justify-between gap-2">
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
             aria-label="Previous month"
             onClick={() => setMonthCursor((d) => subMonths(d, 1))}
           >
             <Icon icon={CaretLeft} size="sm" />
-          </button>
-          <Typography variant="bodySmallBold" className="text-foreground" as="p">
+          </Button>
+          <Typography
+            variant="bodySmallBold"
+            className="text-foreground"
+            as="p"
+          >
             {format(monthCursor, "MMMM yyyy")}
           </Typography>
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
             aria-label="Next month"
             onClick={() => setMonthCursor((d) => addMonths(d, 1))}
           >
             <Icon icon={CaretRight} size="sm" />
-          </button>
+          </Button>
         </div>
 
         <div className="mt-4 grid grid-cols-7 gap-y-1 text-center">
-          {WEEKDAY_LABELS.map((d) => (
+          {CONSULTATION_WEEKDAY_LABELS.map((d) => (
             <div
               key={d}
               className="pb-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
@@ -117,7 +116,8 @@ function ConsultationSidebar() {
                 const inMonth = isSameMonth(day, monthCursor);
                 const isSelected = isSameDay(day, selectedDate);
                 return (
-                  <button
+                  <Button
+                    variant="plain"
                     key={day.toISOString()}
                     type="button"
                     onClick={() => {
@@ -134,7 +134,7 @@ function ConsultationSidebar() {
                     )}
                   >
                     {format(day, "d")}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -142,7 +142,7 @@ function ConsultationSidebar() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-primary/15 bg-primary/6 p-5">
+      <div className="rounded-2xl border border-border bg-primary/6 p-5 shadow-sm">
         <Typography variant="bodySmallBold" className="text-primary" as="p">
           Pro tip
         </Typography>
@@ -158,7 +158,7 @@ function ConsultationSidebar() {
         </Typography>
       </div>
 
-      <div className="rounded-2xl bg-primary p-6 text-white shadow-md">
+      <div className="rounded-2xl border border-border bg-primary p-6 text-white shadow-sm">
         <div className="flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-card/10 text-sm font-bold">
             G

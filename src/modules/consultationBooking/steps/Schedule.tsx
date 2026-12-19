@@ -2,10 +2,11 @@
 
 import * as React from "react";
 
-import { ArrowRight, Globe, MapPin, Timer } from "@phosphor-icons/react";
+import { ArrowRight, Globe, MapPin, Timer } from "@/icons/phosphor";
 import { format } from "date-fns";
 
-import { DEFAULT_TIME_SLOTS, EXPERT } from "@/mocks/consultation-booking";
+import { EXPERT } from "@/mocks/consultation-booking";
+import { DEFAULT_TIME_SLOTS } from "@/modules/consultationBooking/constants";
 import {
   ConsultationBookingCalendar,
   ConsultationExpertPreview,
@@ -16,7 +17,7 @@ import {
 import { CONSULTATION_SCREEN_PHASES } from "@/modules/consultationBooking/StepMeta";
 import type { ConsultationTypeOption } from "@/modules/consultationBooking/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 export interface ScheduleProps {

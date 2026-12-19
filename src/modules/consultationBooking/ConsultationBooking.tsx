@@ -2,15 +2,16 @@
 
 import * as React from "react";
 
-import { CONSULTATION_TYPE_OPTIONS } from "@/mocks/consultation-booking";
+import {
+  CONSULTATION_BOOKING_TOTAL_STEPS,
+  CONSULTATION_TYPE_OPTIONS,
+} from "@/modules/consultationBooking/constants";
 import { ConsultationBookingStepHeader } from "@/modules/consultationBooking/components/consultation-booking";
 import { getConsultationPhaseLabel } from "@/modules/consultationBooking/StepMeta";
 import { ReviewAndPay } from "@/modules/consultationBooking/steps/ReviewAndPay";
 import { Schedule } from "@/modules/consultationBooking/steps/Schedule";
 import { SelectType } from "@/modules/consultationBooking/steps/SelectType";
 import type { ConsultationPaymentMethod } from "@/modules/consultationBooking/types";
-
-const TOTAL_STEPS = 3;
 
 export default function ConsultationBooking() {
   const [step, setStep] = React.useState(1);
@@ -31,7 +32,8 @@ export default function ConsultationBooking() {
     [selectedTypeId],
   );
 
-  const goNext = () => setStep((s) => Math.min(s + 1, TOTAL_STEPS));
+  const goNext = () =>
+    setStep((s) => Math.min(s + 1, CONSULTATION_BOOKING_TOTAL_STEPS));
   const goBack = () => setStep((s) => Math.max(s - 1, 1));
 
   return (
@@ -39,7 +41,7 @@ export default function ConsultationBooking() {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-10 md:px-10">
         <ConsultationBookingStepHeader
           currentStep={step}
-          totalSteps={TOTAL_STEPS}
+          totalSteps={CONSULTATION_BOOKING_TOTAL_STEPS}
           phaseLabel={getConsultationPhaseLabel(step)}
         />
 

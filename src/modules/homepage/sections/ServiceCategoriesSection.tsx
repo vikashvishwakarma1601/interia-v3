@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { HOMEPAGE_SERVICES } from "@/modules/homepage/data/HomepageConstants";
+import { HOMEPAGE_SERVICES } from "@/modules/homepage/constants";
 
 import { ArrowSlide } from "@/components/shared/arrow-slide/ArrowSlide";
 import { Reveal } from "@/components/shared/motion/Reveal";
@@ -24,9 +24,7 @@ function ServiceCategoriesSection({
   const tileHref = cardHref ?? cta.href;
 
   return (
-    <section
-      className="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-12 lg:py-32"
-    >
+    <section className="scroll-mt-24 px-4 py-24 sm:px-6 lg:px-12 lg:py-32">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-16">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal className="max-w-2xl">
@@ -65,7 +63,10 @@ function ServiceCategoriesSection({
                     <h3 className="font-sans text-[1.5rem] leading-none font-semibold tracking-[-0.02em] text-foreground">
                       {tile.title}
                     </h3>
-                    <span className="hidden h-5 w-px bg-border sm:block" aria-hidden />
+                    <span
+                      className="hidden h-5 w-px bg-border sm:block"
+                      aria-hidden
+                    />
                     <p className="text-[0.8125rem] tracking-[0.04em] text-muted-foreground uppercase">
                       {tile.badge}
                     </p>

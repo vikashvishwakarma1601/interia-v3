@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { Camera, MapPin } from "lucide-react";
+import { Camera, MapPin } from "@/icons/lucide";
 
 import { DashboardSettingsSection } from "@/modules/homeowner/components/dashboard-settings-section/DashboardSettingsSection";
 
 import { Avatar } from "@/components/shared/avatar/avatar";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Input, Typography } from "@/components/ui";
 
 interface PersonalSectionProps {

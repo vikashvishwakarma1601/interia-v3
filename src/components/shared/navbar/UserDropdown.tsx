@@ -6,11 +6,16 @@ import {
   LogOut,
   MessageSquareDot,
   UserRound,
-} from "lucide-react";
+} from "@/icons/lucide";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
+import {
+  USER_DROPDOWN_AVATAR_SRC,
+  USER_DROPDOWN_LINKS,
+} from "@/components/shared/navbar/constants";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -28,23 +33,16 @@ const DROPDOWN_ITEM_CLASS_NAME = cn(
   "[&_svg]:transition-colors [&_svg]:duration-200",
 );
 
-const DROPDOWN_OPTIONS = [
-  { label: "Dashboard", href: "/homeowner", icon: <LayoutDashboard /> },
-  { label: "My Profile", href: "/homeowner/settings", icon: <UserRound /> },
-  {
-    label: "Saved Designer",
-    href: "/homeowner/saved-designers",
-    icon: <Heart />,
-  },
-  {
-    label: "Messages",
-    href: "/homeowner/messages",
-    icon: <MessageSquareDot />,
-  },
-];
+const DROPDOWN_ICONS = {
+  dashboard: <LayoutDashboard />,
+  profile: <UserRound />,
+  saved: <Heart />,
+  messages: <MessageSquareDot />,
+} as const;
 
 function UserDropdown() {
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, logout } = useAuth();
 
   return (
     <div className="hidden lg:block">
@@ -52,7 +50,7 @@ function UserDropdown() {
         <DropdownMenuTrigger>
           <Avatar>
             <AvatarImage
-              src="https://github.com/shadcn.png"
+              src={USER_DROPDOWN_AVATAR_SRC}
               alt="User"
               className="hidden lg:flex"
             />
@@ -60,19 +58,25 @@ function UserDropdown() {
           </Avatar>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="rounded-lg">
-          {DROPDOWN_OPTIONS.map((item) => (
+          {USER_DROPDOWN_LINKS.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               className="flex w-full items-center gap-2"
             >
               <DropdownMenuItem className={DROPDOWN_ITEM_CLASS_NAME}>
-                {item.icon}
+                {DROPDOWN_ICONS[item.icon]}
                 {item.label}
               </DropdownMenuItem>
             </Link>
           ))}
-          <DropdownMenuItem className={DROPDOWN_ITEM_CLASS_NAME}>
+          <DropdownMenuItem
+            className={DROPDOWN_ITEM_CLASS_NAME}
+            onClick={() => {
+              logout();
+              router.push("/");
+            }}
+          >
             <LogOut />
             Log out
           </DropdownMenuItem>

@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Select, type SelectOption } from "@/components/ui";
+import { Select, type SelectOption, Label } from "@/components/ui";
 
 export type HomeownerDashboardSelectProps = {
   id: string;
@@ -30,9 +30,9 @@ function HomeownerDashboardSelect({
 }: HomeownerDashboardSelectProps) {
   return (
     <div className={cn("w-full sm:w-auto", className)}>
-      <label htmlFor={id} className="sr-only">
+      <Label htmlFor={id} className="sr-only">
         {label}
-      </label>
+      </Label>
       <Select
         id={id}
         options={options as SelectOption[]}

@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { FunnelSimple } from "@phosphor-icons/react";
+import { FunnelSimple } from "@/icons/phosphor";
 
-import { SORT_OPTIONS } from "@/mocks/designer-listing";
+import { SORT_OPTIONS } from "@/modules/designer/designerListing/constants";
 import { DesignerListingSelect } from "@/modules/designer/designerListing/components/DesignerListingSelect";
 import type { DesignerListingSortValue } from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 interface DesignerListingToolbarProps {

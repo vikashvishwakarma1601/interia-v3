@@ -5,13 +5,7 @@ import * as React from "react";
 import { Tabs as RadixTabs } from "radix-ui";
 
 import { cn } from "@/lib/utils";
-
-const TAB_ITEMS = [
-  { value: "about", label: "About" },
-  { value: "portfolio", label: "Portfolio" },
-  { value: "reviews", label: "Reviews" },
-  // { value: 'pricing', label: 'Pricing' },
-] as const;
+import { DESIGNER_PROFILE_TAB_ITEMS } from "@/modules/designer/designerProfile/constants";
 
 interface DesignerProfileTabStripProps {
   className?: string;
@@ -25,7 +19,7 @@ function DesignerProfileTabStrip({ className }: DesignerProfileTabStripProps) {
         className,
       )}
     >
-      {TAB_ITEMS.map((item) => (
+      {DESIGNER_PROFILE_TAB_ITEMS.map((item) => (
         <RadixTabs.Trigger
           key={item.value}
           value={item.value}
@@ -47,5 +41,5 @@ function DesignerProfileTabStrip({ className }: DesignerProfileTabStripProps) {
 
 DesignerProfileTabStrip.displayName = "DesignerProfileTabStrip";
 
-export { DesignerProfileTabStrip, TAB_ITEMS };
+export { DesignerProfileTabStrip };
 export type { DesignerProfileTabStripProps };

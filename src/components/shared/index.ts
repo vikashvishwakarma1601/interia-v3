@@ -1,7 +1,7 @@
-export { Icon, iconSizes, iconColors } from "@/components/shared/icon/icon";
-export type { IconProps } from "@/components/shared/icon/icon";
+export { Icon, iconSizes, iconColors } from "@/icons/Icon";
+export type { IconProps } from "@/icons/Icon";
 
-export * from "@/components/shared/icons/icons";
+export * from "@/icons/custom/icons";
 
 export { DropdownMenu } from "@/components/shared/dropdown-menu/DropdownMenu";
 export type {

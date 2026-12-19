@@ -5,6 +5,7 @@ import * as React from "react";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
+import { DESIGNER_PROFILE_MAP_FALLBACK } from "@/mocks/designer-profile";
 
 import { Button, Typography } from "@/components/ui";
 
@@ -25,13 +26,10 @@ interface DesignerServicePackagesPanelProps {
   className?: string;
 }
 
-const MAP_FALLBACK =
-  "https://images.unsplash.com/photo-1524661135-423995f22d0f?w=800&q=80";
-
 function DesignerServicePackagesPanel({
   packages,
   serviceAreaLines,
-  mapImageUrl = MAP_FALLBACK,
+  mapImageUrl = DESIGNER_PROFILE_MAP_FALLBACK,
   className,
 }: DesignerServicePackagesPanelProps) {
   return (

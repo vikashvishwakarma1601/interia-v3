@@ -2,23 +2,20 @@
 
 import * as React from "react";
 
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import { DesignerFeedbackExpandedCard } from "@/modules/designer/designerProfile/components/designer-reviews-tab/DesignerFeedbackExpandedCard";
 import { DesignerReviewsPerformanceMetrics } from "@/modules/designer/designerProfile/components/designer-reviews-tab/DesignerReviewsPerformanceMetrics";
 import { DesignerReviewsRatingOverview } from "@/modules/designer/designerProfile/components/designer-reviews-tab/DesignerReviewsRatingOverview";
+import {
+  DESIGNER_PROFILE_REVIEW_SORT_OPTIONS,
+  DESIGNER_PROFILE_REVIEWS_PAGE_SIZE,
+} from "@/modules/designer/designerProfile/constants";
 import type { DesignerProfileViewModel } from "@/modules/designer/designerProfile/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Select, Button, Typography } from "@/components/ui";
-
-const SORT_OPTIONS = [
-  { value: "newest", label: "Sort: Newest" },
-  { value: "oldest", label: "Sort: Oldest" },
-] as const;
-
-const PAGE_SIZE = 3;
 
 interface DesignerProfileReviewsTabPanelProps {
   view: DesignerProfileViewModel;
@@ -40,11 +37,14 @@ function DesignerProfileReviewsTabPanel({
     return list;
   }, [view.reviews, sort]);
 
-  const totalPages = Math.max(1, Math.ceil(sortedReviews.length / PAGE_SIZE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(sortedReviews.length / DESIGNER_PROFILE_REVIEWS_PAGE_SIZE),
+  );
   const safePage = Math.min(page, totalPages);
   const pageItems = sortedReviews.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE,
+    (safePage - 1) * DESIGNER_PROFILE_REVIEWS_PAGE_SIZE,
+    safePage * DESIGNER_PROFILE_REVIEWS_PAGE_SIZE,
   );
 
   React.useEffect(() => {
@@ -77,7 +77,7 @@ function DesignerProfileReviewsTabPanel({
           Client Feedback
         </Typography>
         <Select
-          options={[...SORT_OPTIONS]}
+          options={[...DESIGNER_PROFILE_REVIEW_SORT_OPTIONS]}
           value={sort}
           onValueChange={setSort}
           className="w-full sm:w-52"

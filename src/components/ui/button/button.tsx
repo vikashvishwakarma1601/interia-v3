@@ -55,6 +55,8 @@ const buttonVariants = cva(
           "hover:underline",
           "disabled:text-muted-foreground",
         ),
+        /** Preserves caller classNames for custom controls (tabs, chips, icon hits). */
+        plain: "",
       },
       size: {
         sm: "h-10 px-5 text-[0.6875rem] [&_svg:not([class*=size-])]:size-3.5",
@@ -100,6 +102,31 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    if (variant === "plain") {
+      if (asChild) {
+        return (
+          <Slot.Root ref={ref} className={className} {...props}>
+            {children}
+          </Slot.Root>
+        );
+      }
+
+      return (
+        <button
+          ref={ref}
+          type="button"
+          disabled={disabled || isLoading}
+          aria-busy={isLoading || undefined}
+          className={className}
+          {...props}
+        >
+          {leftIcon}
+          {children}
+          {rightIcon}
+        </button>
+      );
+    }
+
     const classes = cn(buttonVariants({ variant, size, fullWidth, className }));
 
     if (asChild) {

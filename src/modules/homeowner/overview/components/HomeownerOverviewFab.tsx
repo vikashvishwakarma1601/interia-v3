@@ -2,10 +2,10 @@
 
 import * as React from "react";
 
-import { Plus } from "lucide-react";
+import { Plus } from "@/icons/lucide";
 import Link from "next/link";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 
 function HomeownerOverviewFab() {
   return (

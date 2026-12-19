@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { ChartLineUp } from "@phosphor-icons/react";
+import { ChartLineUp } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import type { DesignerPerformanceMetricItem } from "@/modules/designer/designerProfile/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface DesignerReviewsPerformanceMetricsProps {

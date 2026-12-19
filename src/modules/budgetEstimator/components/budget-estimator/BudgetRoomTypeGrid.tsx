@@ -1,10 +1,10 @@
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
-import { HouseLine } from "@phosphor-icons/react";
+import type { Icon as PhosphorIcon } from "@/icons/phosphor";
+import { HouseLine } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 interface RoomOption {
   id: string;
@@ -59,7 +59,8 @@ function BudgetRoomTypeGrid({
         {options.map((opt) => {
           const selected = opt.id === selectedId;
           return (
-            <button
+            <Button
+              variant="plain"
               key={opt.id}
               type="button"
               onClick={() => onSelect(opt.id)}
@@ -91,7 +92,7 @@ function BudgetRoomTypeGrid({
                   {opt.subtitle}
                 </Typography>
               </div>
-            </button>
+            </Button>
           );
         })}
       </div>

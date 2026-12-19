@@ -1,11 +1,11 @@
 import * as React from "react";
 
-import { SealCheck } from "@phosphor-icons/react";
+import { SealCheck } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 type TileVariant = "tall" | "wide" | "square";

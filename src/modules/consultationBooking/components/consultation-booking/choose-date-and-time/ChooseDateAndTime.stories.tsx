@@ -2,16 +2,16 @@
 
 import * as React from "react";
 
-import { ArrowRight, Globe, MapPin, Timer } from "@phosphor-icons/react";
+import { ArrowRight, Globe, MapPin, Timer } from "@/icons/phosphor";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { format } from "date-fns";
 import { fn } from "storybook/test";
 
+import { EXPERT } from "@/mocks/consultation-booking";
 import {
   CONSULTATION_TYPE_OPTIONS,
   DEFAULT_TIME_SLOTS,
-  EXPERT,
-} from "@/mocks/consultation-booking";
+} from "@/modules/consultationBooking/constants";
 import { ConsultationBookingCalendar } from "@/modules/consultationBooking/components/consultation-booking/choose-date-and-time/consultation-booking-calendar/ConsultationBookingCalendar";
 import { ConsultationExpertPreview } from "@/modules/consultationBooking/components/consultation-booking/choose-date-and-time/consultation-expert-preview/ConsultationExpertPreview";
 import { ConsultationInfoStrip } from "@/modules/consultationBooking/components/consultation-booking/choose-date-and-time/consultation-info-strip/ConsultationInfoStrip";
@@ -20,7 +20,7 @@ import { ConsultationTimeSlotGrid } from "@/modules/consultationBooking/componen
 import { ConsultationBookingStepHeader } from "@/modules/consultationBooking/components/consultation-booking/common/consultation-booking-step-header/ConsultationBookingStepHeader";
 import { CONSULTATION_SCREEN_PHASES } from "@/modules/consultationBooking/StepMeta";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 const meta = {

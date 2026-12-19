@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "@/icons/lucide";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ import {
 } from "@/mocks/homeowner-overview";
 
 import { Avatar } from "@/components/shared/avatar/avatar";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 function OverviewBudgetMessagesSuggestRow() {
@@ -55,9 +55,7 @@ function OverviewBudgetMessagesSuggestRow() {
                 <div
                   className={cn(
                     "h-full rounded-full",
-                    row.label.includes("Materials")
-                      ? "bg-primary"
-                      : "bg-muted",
+                    row.label.includes("Materials") ? "bg-primary" : "bg-muted",
                   )}
                   style={{ width: `${row.progress}%` }}
                 />
@@ -142,7 +140,7 @@ function OverviewBudgetMessagesSuggestRow() {
 
       <section className="flex flex-col items-center rounded-2xl border border-dashed border-primary/25 bg-primary/5 p-6 text-center sm:p-8 lg:col-span-3">
         <div className="flex justify-center">
-          <div className="rounded-2xl bg-card p-4 shadow-md">
+          <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
             <Icon
               icon={Sparkles}
               iconVariant="lucide"

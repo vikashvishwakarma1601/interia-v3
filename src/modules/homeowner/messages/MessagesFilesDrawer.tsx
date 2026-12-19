@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { Download, ListFilter, X } from "lucide-react";
+import { Download, ListFilter, X } from "@/icons/lucide";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -11,16 +11,10 @@ import {
   MESSAGE_SHARED_IMAGES,
   type MessageFilesTab,
 } from "@/mocks/homeowner-messages-files";
+import { HOMEOWNER_MESSAGE_FILE_TABS } from "@/modules/homeowner/messages/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
-
-const TABS: { id: MessageFilesTab; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "images", label: "Images" },
-  { id: "docs", label: "Docs" },
-  { id: "drafts", label: "Drafts" },
-];
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 export interface MessagesFilesDrawerProps {
   open: boolean;
@@ -45,7 +39,8 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
 
   return (
     <>
-      <button
+      <Button
+        variant="plain"
         type="button"
         aria-hidden={!open}
         className={cn(
@@ -74,22 +69,24 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
           >
             Shared files
           </Typography>
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
             onClick={onClose}
             aria-label="Close files"
           >
             <Icon icon={X} iconVariant="lucide" size="sm" />
-          </button>
+          </Button>
         </div>
 
         <div className="border-b border-border px-3 pb-3 pt-3">
           <div className="flex gap-1 rounded-xl bg-muted p-1">
-            {TABS.map((t) => {
+            {HOMEOWNER_MESSAGE_FILE_TABS.map((t) => {
               const active = tab === t.id;
               return (
-                <button
+                <Button
+                  variant="plain"
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
@@ -101,7 +98,7 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                   )}
                 >
                   {t.label}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -129,12 +126,13 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                 >
                   Images
                 </Typography>
-                <button
+                <Button
+                  variant="plain"
                   type="button"
                   className="text-xs font-semibold text-primary hover:underline"
                 >
                   View All
-                </button>
+                </Button>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {MESSAGE_SHARED_IMAGES.map((img) => (
@@ -195,18 +193,22 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                         <p className="truncate text-sm font-semibold text-foreground">
                           {doc.name}
                         </p>
-                        <p className="text-xs text-muted-foreground">{doc.meta}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {doc.meta}
+                        </p>
                       </div>
                     </div>
                     <div className="flex shrink-0 gap-1">
-                      <button
+                      <Button
+                        variant="plain"
                         type="button"
                         className="rounded-lg p-1.5 text-muted-foreground hover:bg-card"
                         aria-label="Download"
                       >
                         <Icon icon={Download} iconVariant="lucide" size="sm" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button
+                        variant="plain"
                         type="button"
                         className="rounded-lg p-1.5 text-muted-foreground hover:bg-card"
                         aria-label="More"
@@ -216,7 +218,7 @@ function MessagesFilesDrawer({ open, onClose }: MessagesFilesDrawerProps) {
                           iconVariant="lucide"
                           size="sm"
                         />
-                      </button>
+                      </Button>
                     </div>
                   </li>
                 ))}

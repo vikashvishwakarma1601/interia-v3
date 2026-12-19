@@ -3,13 +3,15 @@
 import * as React from "react";
 
 import {
-  FEATURED_EDITORIAL,
-  FOLLOW_CTA_AVATARS,
   INSPIRATION_FEED_ITEMS,
-  INSPIRATION_FILTER_PILLS,
-  WORK_WITH_BEST_AVATARS,
   matchesInspirationFilter,
 } from "@/mocks/inspiration-feed";
+import {
+  FEATURED_EDITORIAL,
+  FOLLOW_CTA_AVATARS,
+  INSPIRATION_FILTER_PILLS,
+  WORK_WITH_BEST_AVATARS,
+} from "@/modules/inspirationFeed/constants";
 import { FeaturedEditorialCard } from "@/modules/inspirationFeed/components/featured-editorial-card/FeaturedEditorialCard";
 import { FollowDesignersCta } from "@/modules/inspirationFeed/components/follow-designers-cta/FollowDesignersCta";
 import {

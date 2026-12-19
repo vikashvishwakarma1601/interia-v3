@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { ArrowLeft } from "@phosphor-icons/react";
-import { EyeOff } from "lucide-react";
+import { ArrowLeft } from "@/icons/phosphor";
+import { EyeOff } from "@/icons/lucide";
 import Link from "next/link";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { NeedHelpCard } from "@/components/shared/need-help-card/NeedHelpCard";
 import { SecureAuthLayout } from "@/components/shared/secure-auth-layout/SecureAuthLayout";
 import { Button, Input, Typography } from "@/components/ui";
@@ -49,7 +49,8 @@ export default function ForgotPassword() {
             </Button>
           </Link>
 
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={() => window.history.back()}
             className="flex cursor-pointer items-center justify-center gap-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -61,7 +62,7 @@ export default function ForgotPassword() {
               className="text-muted-foreground"
             />
             Back to log in
-          </button>
+          </Button>
         </form>
       </div>
       <NeedHelpCard />

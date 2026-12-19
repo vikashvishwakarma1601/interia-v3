@@ -1,7 +1,7 @@
 import {
   HOMEPAGE_PROFESSIONALS,
   HOMEPAGE_SERVICES,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 import { Navbar } from "@/components/shared/navbar/navbar";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
@@ -77,7 +77,10 @@ function ServicesPage() {
                 </div>
                 <div className="h-px w-full bg-foreground/15" />
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 px-4 py-[9px] text-[0.6875rem] font-semibold tracking-[0.04em]">
-                  <span className="size-1 rounded-full bg-foreground" aria-hidden />
+                  <span
+                    className="size-1 rounded-full bg-foreground"
+                    aria-hidden
+                  />
                   {tile.badge}
                 </span>
               </article>

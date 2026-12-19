@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
 import {
   HOMEOWNER_CHAT_MESSAGES,
   HOMEOWNER_CHAT_THREADS,
@@ -78,7 +78,9 @@ function MessagesInner() {
 function Messages() {
   return (
     <React.Suspense
-      fallback={<div className="min-h-[320px] flex-1 bg-background" aria-hidden />}
+      fallback={
+        <div className="min-h-[320px] flex-1 bg-background" aria-hidden />
+      }
     >
       <MessagesInner />
     </React.Suspense>

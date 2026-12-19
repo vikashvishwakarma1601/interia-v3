@@ -1,7 +1,7 @@
 import {
   HOMEPAGE_SERVICES,
   HOMEPAGE_TRUST_STRIP,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 function HomepageMarquee() {
   const items = [

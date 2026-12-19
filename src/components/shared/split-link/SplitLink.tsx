@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { ArrowSlide } from "@/components/shared/arrow-slide/ArrowSlide";
 import { CharSwap } from "@/components/shared/char-swap/CharSwap";
+import { Button } from "@/components/ui";
 
 interface SplitLinkProps {
   label: string;
@@ -70,14 +71,18 @@ function SplitLink({
   }
 
   return (
-    <button
+    <Button
+      variant="plain"
       type={type}
       aria-label={label}
       disabled={disabled}
-      className={cn(classes, "cursor-pointer disabled:cursor-not-allowed disabled:opacity-60")}
+      className={cn(
+        classes,
+        "cursor-pointer disabled:cursor-not-allowed disabled:opacity-60",
+      )}
     >
       {content}
-    </button>
+    </Button>
   );
 }
 

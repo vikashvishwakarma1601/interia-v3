@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { Lock } from "lucide-react";
+import { Lock } from "@/icons/lucide";
 
-import { GoogleIcon } from "@/modules/auth/shared/GoogleIcon";
+import { GoogleIcon } from "@/icons/GoogleIcon";
 import { DashboardSecuritySettingRow } from "@/modules/homeowner/components/dashboard-security-setting-row/DashboardSecuritySettingRow";
 import { DashboardSettingsSection } from "@/modules/homeowner/components/dashboard-settings-section/DashboardSettingsSection";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 function SecuritySection() {
   return (
@@ -31,7 +31,7 @@ function SecuritySection() {
           title="Password"
           subtitle="Last changed 4 months ago"
           action={
-            <button type="button" className="shrink-0">
+            <Button variant="plain" type="button" className="shrink-0">
               <Typography
                 variant="overline"
                 color="primary"
@@ -40,7 +40,7 @@ function SecuritySection() {
               >
                 Update
               </Typography>
-            </button>
+            </Button>
           }
         />
         <DashboardSecuritySettingRow
@@ -48,7 +48,7 @@ function SecuritySection() {
           title="Google Account"
           subtitle="Connected to julian.t@gmail.com"
           action={
-            <button type="button" className="shrink-0">
+            <Button variant="plain" type="button" className="shrink-0">
               <Typography
                 variant="overline"
                 color="muted"
@@ -57,7 +57,7 @@ function SecuritySection() {
               >
                 Disconnect
               </Typography>
-            </button>
+            </Button>
           }
         />
       </div>

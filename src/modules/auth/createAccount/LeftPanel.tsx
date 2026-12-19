@@ -1,8 +1,8 @@
-import { Handshake, ShieldCheck } from "lucide-react";
+import { Handshake, ShieldCheck } from "@/icons/lucide";
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui/typography/typography";
 
 export const CreateAccountLeftPanel = () => {

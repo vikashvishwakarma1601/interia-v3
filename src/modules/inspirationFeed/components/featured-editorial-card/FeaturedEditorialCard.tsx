@@ -2,12 +2,13 @@
 
 import * as React from "react";
 
-import { ArrowRight, Star } from "@phosphor-icons/react";
+import { ArrowRight, Star } from "@/icons/phosphor";
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography, buttonVariants } from "@/components/ui";
 
 interface FeaturedEditorialCardProps {
@@ -40,11 +41,13 @@ function FeaturedEditorialCard({
         className="pointer-events-none absolute inset-0 opacity-70"
         aria-hidden
       >
-        <img
+        <Image
           src={imageUrl}
           alt=""
-          className="absolute inset-0 size-full max-h-none min-h-full min-w-full object-cover"
+          fill
+          className="object-cover"
           style={{ objectPosition: "center top" }}
+          sizes="(max-width: 768px) 100vw, 1200px"
         />
       </div>
       <div

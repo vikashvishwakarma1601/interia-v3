@@ -18,7 +18,9 @@ declare module "@storybook/nextjs-vite" {
 }
 
 declare module "storybook/test" {
-  export function fn<T extends (...args: unknown[]) => unknown>(implementation?: T): T;
+  export function fn<T extends (...args: unknown[]) => unknown>(
+    implementation?: T,
+  ): T;
   export const expect: (value: unknown) => {
     toBeInTheDocument: () => void;
     toBeVisible: () => void;

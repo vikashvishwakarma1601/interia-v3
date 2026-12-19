@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { Bell, User, X } from "@phosphor-icons/react";
+import { Bell, User, X } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 type BudgetEstimatorAppHeaderMode = "questions" | "results";
 
@@ -44,31 +44,34 @@ function BudgetEstimatorAppHeader({
                 {draftLabel}
               </Typography>
             ) : null}
-            <button
+            <Button
+              variant="plain"
               type="button"
               onClick={onClose}
               className="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-primary/10 transition-colors hover:bg-primary/20"
               aria-label="Close"
             >
               <Icon icon={X} size="sm" color="primary" />
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex items-center gap-3">
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="flex size-10 items-center justify-center rounded-lg bg-primary/10 transition-colors hover:bg-primary/20"
               aria-label="Notifications"
             >
               <Icon icon={Bell} size="sm" color="primary" />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="plain"
               type="button"
               className="flex size-10 items-center justify-center rounded-lg bg-primary/10 transition-colors hover:bg-primary/20"
               aria-label="Account"
             >
               <Icon icon={User} size="sm" color="primary" />
-            </button>
+            </Button>
           </div>
         )}
       </div>

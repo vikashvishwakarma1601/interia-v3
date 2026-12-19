@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
+import { CONSULTATION_REVIEW_IMAGE } from "@/mocks/consultation-booking";
 import { ConsultationReviewBookingCard } from "@/modules/consultationBooking/components/consultation-booking/payment-and-confirmation/consultation-review-booking-card/ConsultationReviewBookingCard";
 
 const meta = {
@@ -8,8 +9,7 @@ const meta = {
   parameters: { layout: "padded" },
   tags: ["autodocs"],
   args: {
-    imageSrc:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=640&q=80",
+    imageSrc: CONSULTATION_REVIEW_IMAGE,
     imageAlt: "Living room interior",
     dateTimeLabel: "Oct 24, 2023 · 10:00 AM",
     expertName: "Dr. Sarah Jenkins",

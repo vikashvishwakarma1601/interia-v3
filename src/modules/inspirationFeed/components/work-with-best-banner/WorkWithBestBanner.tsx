@@ -40,7 +40,11 @@ function WorkWithBestBanner({
         <Typography variant="headline2" color="default" as="h2">
           {title}
         </Typography>
-        <Typography variant="body" color="muted" className="text-muted-foreground">
+        <Typography
+          variant="body"
+          color="muted"
+          className="text-muted-foreground"
+        >
           {description}
         </Typography>
         <div className="pt-1">

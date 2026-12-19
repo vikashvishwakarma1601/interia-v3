@@ -1,12 +1,12 @@
 import * as React from "react";
 
-import { ChartBar, MapPin } from "lucide-react";
+import { ChartBar, MapPin } from "@/icons/lucide";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
-import { HOMEOWNER_REQUIREMENTS_PROCESS_COPY } from "@/mocks/homeowner-requirements";
+import { HOMEOWNER_REQUIREMENTS_PROCESS_COPY } from "@/modules/homeowner/requirements/constants";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface RequirementsProcessSectionProps {

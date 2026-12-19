@@ -2,13 +2,11 @@ import type { ReactNode } from "react";
 
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
-import { SWRConfig } from "swr";
 import { Toaster } from "sonner";
 
-import { Footer } from "@/components/shared/footer";
-import { getTeamForUser, getUser } from "@/lib/db/queries";
+import { AuthHydrator } from "@/components/shared/auth-hydrator/AuthHydrator";
+import { SiteFooter } from "@/components/shared/footer/SiteFooter";
 import { cn } from "@/lib/utils";
-import { QueryProvider } from "@/providers/QueryProvider";
 
 import "@/app/globals.css";
 
@@ -31,20 +29,19 @@ export const metadata: Metadata = {
     default: "Interia",
     template: "%s | Interia",
   },
-  description: "Interior design marketplace with team billing and dashboards",
+  description:
+    "Interior design marketplace for finding designers and architects.",
 };
 
 export const viewport: Viewport = {
   maximumScale: 1,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const [user, team] = await Promise.all([getUser(), getTeamForUser()]);
-
   return (
     <html
       lang="en"
@@ -56,21 +53,18 @@ export default async function RootLayout({
         instrumentSans.className,
       )}
     >
+      <link
+        rel="preload"
+        href="/fonts/material-symbols-outlined.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
       <body className="flex min-h-full flex-col">
-        <QueryProvider>
-          <SWRConfig
-            value={{
-              fallback: {
-                "/api/user": user,
-                "/api/team": team,
-              },
-            }}
-          >
-            {children}
-          </SWRConfig>
-        </QueryProvider>
+        <AuthHydrator />
+        {children}
         <Toaster richColors position="top-center" />
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );

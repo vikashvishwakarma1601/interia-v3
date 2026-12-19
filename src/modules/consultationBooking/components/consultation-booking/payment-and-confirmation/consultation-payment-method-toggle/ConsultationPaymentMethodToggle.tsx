@@ -2,12 +2,12 @@
 
 import * as React from "react";
 
-import { CreditCard, Wallet } from "@phosphor-icons/react";
+import { CreditCard, Wallet } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 export type ConsultationPaymentMethod = "card" | "wallet";
 
@@ -38,7 +38,8 @@ function ConsultationPaymentMethodToggle({
       </Typography>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <button
+        <Button
+          variant="plain"
           type="button"
           role="radio"
           aria-checked={value === "card"}
@@ -75,9 +76,10 @@ function ConsultationPaymentMethodToggle({
           >
             Credit card
           </Typography>
-        </button>
+        </Button>
 
-        <button
+        <Button
+          variant="plain"
           type="button"
           role="radio"
           aria-checked={value === "wallet"}
@@ -114,7 +116,7 @@ function ConsultationPaymentMethodToggle({
           >
             Digital wallet
           </Typography>
-        </button>
+        </Button>
       </div>
     </div>
   );

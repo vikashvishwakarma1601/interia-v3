@@ -65,7 +65,10 @@ function HeroSection({
           {hero.description}
         </Typography>
         <div className="flex flex-wrap items-center gap-4">
-          <SplitLink href={hero.primaryCta.href} label={hero.primaryCta.label} />
+          <SplitLink
+            href={hero.primaryCta.href}
+            label={hero.primaryCta.label}
+          />
           <SplitLink
             href={hero.secondaryCta.href}
             label={hero.secondaryCta.label}

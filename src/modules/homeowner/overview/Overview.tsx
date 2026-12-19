@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
 import { HomeownerPageHeader } from "@/modules/homeowner/components/homeowner-hub/HomeownerPageHeader";
 import { HomeownerOverviewFab } from "@/modules/homeowner/overview/components/HomeownerOverviewFab";
 import { OverviewActiveProjectSection } from "@/modules/homeowner/overview/components/OverviewActiveProjectSection";

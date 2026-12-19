@@ -1,17 +1,13 @@
 "use client";
 
-import {
-  InstagramLogo,
-  LinkedinLogo,
-  TwitterLogo,
-} from "@phosphor-icons/react";
+import { InstagramLogo, LinkedinLogo, TwitterLogo } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
 import { HOMEPAGE_FOOTER } from "@/components/shared/footer/constants";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface FooterColumn {
@@ -44,10 +40,16 @@ function Footer({ layout = "default" }: FooterProps) {
         <div
           className={cn(
             "flex flex-col gap-6",
-            isEditorial ? "justify-self-stretch" : "md:col-span-2 lg:col-span-2",
+            isEditorial
+              ? "justify-self-stretch"
+              : "md:col-span-2 lg:col-span-2",
           )}
         >
-          <Link href="/" aria-label="Interia home" className="inline-flex w-fit">
+          <Link
+            href="/"
+            aria-label="Interia home"
+            className="inline-flex w-fit"
+          >
             <BrandLogo className="h-24 w-auto sm:h-28" />
           </Link>
           <Typography
@@ -93,11 +95,7 @@ function Footer({ layout = "default" }: FooterProps) {
 
         {columns.map((col) => (
           <div key={col.title} className="flex flex-col gap-5">
-            <Typography
-              as="p"
-              variant="overline"
-              className="text-foreground"
-            >
+            <Typography as="p" variant="overline" className="text-foreground">
               {col.title}
             </Typography>
             <ul className="flex flex-col gap-3">

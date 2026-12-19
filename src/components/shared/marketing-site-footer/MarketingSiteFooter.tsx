@@ -2,17 +2,13 @@
 
 import * as React from "react";
 
-import {
-  InstagramLogo,
-  LinkedinLogo,
-  TwitterLogo,
-} from "@phosphor-icons/react";
+import { InstagramLogo, LinkedinLogo, TwitterLogo } from "@/icons/phosphor";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "@/components/shared/brand-logo/BrandLogo";
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 interface FooterLink {

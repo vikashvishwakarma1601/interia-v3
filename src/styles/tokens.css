@@ -59,6 +59,24 @@
   --sidebar-accent-foreground: #401e00;
   --sidebar-border: #e4d5c5;
   --sidebar-ring: #401e0040;
+
+  --sage: #536252;
+  --sage-tint: #d6e7d3;
+  --on-sage-tint: #263426;
+  --sand: #dfcfaf;
+  --mist: #bfcfd8;
+  --periwinkle: #c1c0d8;
+  --trend-up: #e5f2e3;
+  --on-trend-up: #263426;
+  --trend-down: #f9e7e5;
+  --on-trend-down: #8c2d28;
+  --surface-container: #ebe8e2;
+  --surface-container-low: #f6f4ee;
+  --surface-container-high: #e2dfd8;
+  --outline: #757872;
+  --outline-variant: #e2dfd8;
+  --tertiary: #675877;
+  --on-tertiary: #ffffff;
 }
 
 .dark {
@@ -106,4 +124,90 @@
   --sidebar-accent-foreground: #f0ece8;
   --sidebar-border: #e4d5c533;
   --sidebar-ring: #f0ece866;
+}
+
+/**
+ * Professional CRM theme — Architect & Interior Studio dashboard.
+ * Scoped so the existing Decore / Interia tokens on :root stay unchanged.
+ * Applied only on `/professional` via `data-theme="professional"`.
+ */
+[data-theme="professional"] {
+  --background: #eceae4;
+  --foreground: #1c1c18;
+  --card: #ffffff;
+  --card-foreground: #1c1c18;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c18;
+  --primary: #1a1c19;
+  --primary-foreground: #ffffff;
+  --primary-hover: #2f312e;
+  --secondary: #536252;
+  --secondary-foreground: #ffffff;
+  --muted: #ebe8e2;
+  --muted-foreground: #5f5e5a;
+  --accent: #d6e7d3;
+  --accent-foreground: #263426;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --warning: #675877;
+  --warning-foreground: #ffffff;
+  --success: #536252;
+  --success-foreground: #ffffff;
+  --border: #e2dfd8;
+  --input: #f6f4ee;
+  --ring: #1a1c1940;
+  --overlay: #1c1c1866;
+  --overlay-contrast: #1c1c1840;
+  --border-soft: #e2dfd899;
+  --border-strong: #757872;
+  --surface-glass: #ffffff66;
+
+  --chart-1: #b6c6b3;
+  --chart-2: #dfcfaf;
+  --chart-3: #bfcfd8;
+  --chart-4: #c1c0d8;
+  --chart-5: #536252;
+
+  --sage: #536252;
+  --sage-tint: #d6e7d3;
+  --on-sage-tint: #263426;
+  --sand: #dfcfaf;
+  --mist: #bfcfd8;
+  --periwinkle: #c1c0d8;
+  --trend-up: #e5f2e3;
+  --on-trend-up: #263426;
+  --trend-down: #f9e7e5;
+  --on-trend-down: #8c2d28;
+  --surface-container: #ebe8e2;
+  --surface-container-low: #f6f4ee;
+  --surface-container-high: #e2dfd8;
+  --outline: #757872;
+  --outline-variant: #e2dfd8;
+  --tertiary: #675877;
+  --on-tertiary: #ffffff;
+  --donut-track: #ebe8e2;
+  --donut-sage: #b6c6b3;
+  --donut-sand: #dfcfaf;
+  --donut-mist: #bfcfd8;
+  --donut-periwinkle: #c1c0d8;
+
+  --radius: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1rem;
+
+  --shadow-soft: 0 1px 2px #1c1c1814, 0 8px 24px #1c1c180f;
+  --shadow-lift: 0 16px 40px #1c1c1814;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c1c18;
+  --sidebar-primary: #1a1c19;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ebe8e2;
+  --sidebar-accent-foreground: #1c1c18;
+  --sidebar-border: #e2dfd8;
+  --sidebar-ring: #1a1c1940;
+
+  --font-sans: var(--font-instrument-sans), sans-serif;
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Palatino, serif;
+  --font-heading: var(--font-display);
 }

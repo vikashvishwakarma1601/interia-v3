@@ -37,3 +37,5 @@ export {
 export type { TypographyProps } from "@/components/ui/typography/typography";
 
 export { Calendar, CalendarDayButton } from "@/components/ui/calendar";
+
+export { Label } from "@/components/ui/label";

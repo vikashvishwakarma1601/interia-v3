@@ -2,31 +2,26 @@
 
 import * as React from "react";
 
-import { PencilSimple } from "@phosphor-icons/react";
+import { PencilSimple } from "@/icons/phosphor";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
+import { POST_REQUIREMENT_FALLBACK_GALLERY } from "@/mocks/post-requirement";
 import {
   BUDGET_TIER_OPTIONS,
   getEstimatedValueLabel,
   getProjectTypeById,
   getTimelineShortLabel,
-} from "@/modules/homeowner/postRequirement/data/PostRequirementOptions";
+} from "@/modules/homeowner/postRequirement/constants";
 import type { PostRequirementFormState } from "@/modules/homeowner/postRequirement/types";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 export interface StepReviewSubmitProps {
   form: PostRequirementFormState;
   onEditGallery: () => void;
 }
-
-const FALLBACK_GALLERY = [
-  "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=1000&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop&q=80",
-  "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=600&h=800&fit=crop&q=80",
-];
 
 function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
   const project = getProjectTypeById(form.projectTypeId);
@@ -40,11 +35,11 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
   const gallery =
     form.inspirationItems.length > 0
       ? form.inspirationItems.map((i) => i.previewUrl)
-      : FALLBACK_GALLERY;
+      : POST_REQUIREMENT_FALLBACK_GALLERY;
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-4">
             <Typography
@@ -100,7 +95,7 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
         </div>
       </section>
 
-      <section className="rounded-xl bg-card p-8 shadow-sm md:p-10">
+      <section className="rounded-xl border border-border bg-card p-8 shadow-sm md:p-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Typography
@@ -119,18 +114,19 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
               Visual Aesthetic
             </Typography>
           </div>
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={onEditGallery}
             className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-primary"
           >
             <Icon icon={PencilSimple} size="sm" className="text-primary" />
             Edit Gallery
-          </button>
+          </Button>
         </div>
 
         <div className="mt-8 grid h-auto gap-4 md:h-[500px] md:grid-cols-4 md:grid-rows-2">
-          <div className="relative min-h-[240px] overflow-hidden rounded-xl shadow-lg md:col-span-2 md:row-span-2 md:min-h-0">
+          <div className="relative min-h-[240px] overflow-hidden rounded-xl border border-border shadow-sm md:col-span-2 md:row-span-2 md:min-h-0">
             <Image
               src={gallery[0]}
               alt=""
@@ -146,7 +142,7 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
               </span>
             </div>
           </div>
-          <div className="relative min-h-[200px] overflow-hidden rounded-xl md:col-span-2 md:min-h-0">
+          <div className="relative min-h-[200px] overflow-hidden rounded-xl border border-border shadow-sm md:col-span-2 md:min-h-0">
             <Image
               src={gallery[1] ?? gallery[0]}
               alt=""
@@ -156,7 +152,7 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
               sizes="(min-width: 768px) 40vw, 50vw"
             />
           </div>
-          <div className="relative min-h-[200px] overflow-hidden rounded-xl md:min-h-0">
+          <div className="relative min-h-[200px] overflow-hidden rounded-xl border border-border shadow-sm md:min-h-0">
             <Image
               src={gallery[2] ?? gallery[0]}
               alt=""
@@ -166,7 +162,8 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
               sizes="(min-width: 768px) 20vw, 50vw"
             />
           </div>
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={onEditGallery}
             className={cn(
@@ -174,17 +171,25 @@ function StepReviewSubmit({ form, onEditGallery }: StepReviewSubmitProps) {
               "hover:border-primary/50 hover:bg-background",
             )}
           >
-            <Icon icon={PencilSimple} size="lg" className="text-muted-foreground" />
+            <Icon
+              icon={PencilSimple}
+              size="lg"
+              className="text-muted-foreground"
+            />
             <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Add More
             </span>
-          </button>
+          </Button>
         </div>
       </section>
 
-      <section className="rounded-xl border border-primary/5 bg-background p-6 shadow-sm md:p-7">
+      <section className="rounded-xl border border-border bg-card p-6 shadow-sm md:p-7">
         <div className="flex items-center gap-2">
-          <Icon icon={PencilSimple} size="sm" className="text-muted-foreground" />
+          <Icon
+            icon={PencilSimple}
+            size="sm"
+            className="text-muted-foreground"
+          />
           <Typography
             variant="overline"
             className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground"

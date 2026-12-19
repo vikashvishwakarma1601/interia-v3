@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/icons/lucide";
+import Image from "next/image";
+
+import { Button } from "@/components/ui";
 
 interface BeforeAfterProps {
   beforeImage: string;
@@ -52,15 +55,19 @@ export default function BeforeAfter({
       ref={ref}
       className="relative h-[420px] w-full cursor-col-resize select-none overflow-hidden rounded-panel bg-muted md:h-[580px]"
     >
-      <img
+      <Image
         src={afterImage}
         alt={afterImageAlt}
-        className="absolute inset-0 w-full h-full object-cover"
+        fill
+        className="object-cover"
+        sizes="(max-width: 768px) 100vw, 1200px"
       />
-      <img
+      <Image
         src={beforeImage}
         alt={beforeImageAlt}
-        className="absolute inset-0 w-full h-full object-cover"
+        fill
+        className="object-cover"
+        sizes="(max-width: 768px) 100vw, 1200px"
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       />
       {/* Divider line + handle */}
@@ -69,7 +76,8 @@ export default function BeforeAfter({
         style={{ left: `${pos}%`, transform: "translateX(-50%)" }}
       >
         <div className="w-px flex-1 bg-card/75" />
-        <button
+        <Button
+          variant="plain"
           className="z-10 flex size-12 shrink-0 cursor-col-resize items-center justify-center rounded-full border border-border bg-background text-foreground shadow-lift transition-transform duration-500 ease-decore hover:scale-105"
           onMouseDown={(e) => {
             e.preventDefault();
@@ -84,7 +92,7 @@ export default function BeforeAfter({
             <ChevronLeft size={13} className="text-foreground/40" />
             <ChevronRight size={13} className="text-foreground/40" />
           </div>
-        </button>
+        </Button>
         <div className="w-px flex-1 bg-card/75" />
       </div>
       <span className="absolute top-5 left-5 rounded-full border border-primary-foreground/30 bg-overlay px-5 py-[9px] text-[0.6875rem] font-medium tracking-[0.04em] text-primary-foreground uppercase">

@@ -9,7 +9,7 @@ import {
   MapPin,
   SealCheck,
   Star,
-} from "@phosphor-icons/react";
+} from "@/icons/phosphor";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,7 +17,8 @@ import { cn } from "@/lib/utils";
 import type { DesignerCardData } from "@/mocks/designer-listing";
 import { formatBudgetLabel } from "@/modules/designer/designerListing/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
+import { Button } from "@/components/ui";
 
 type DesignerCardProps = {
   designer: DesignerCardData;
@@ -54,7 +55,8 @@ function DesignerCard({ designer, className }: DesignerCardProps) {
             {designer.promotionLabel}
           </span>
         ) : null}
-        <button
+        <Button
+          variant="plain"
           type="button"
           aria-pressed={isSaved}
           aria-label={
@@ -71,7 +73,7 @@ function DesignerCard({ designer, className }: DesignerCardProps) {
             weight={isSaved ? "fill" : "regular"}
             className={isSaved ? "text-primary" : "text-foreground"}
           />
-        </button>
+        </Button>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-1.5">
@@ -93,11 +95,7 @@ function DesignerCard({ designer, className }: DesignerCardProps) {
             ) : null}
           </div>
           <p className="inline-flex items-center gap-1 font-sans text-[13px] leading-[18px] text-muted-foreground">
-            <Icon
-              icon={MapPin}
-              size="xs"
-              className="text-muted-foreground"
-            />
+            <Icon icon={MapPin} size="xs" className="text-muted-foreground" />
             {designer.location}
           </p>
         </header>

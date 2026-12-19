@@ -2,12 +2,6 @@ import type { InspirationFeedItem } from "@/mocks/inspiration-feed";
 import { INSPIRATION_FEED_ITEMS } from "@/mocks/inspiration-feed";
 
 /** Layout pattern from [Figma Homeowner: Saved Designers / Curation Gallery](https://www.figma.com/design/IXMRZNGr8ytz3L2AuWYu9i/Interia?node-id=72-3185) — adapted for Saved Inspirations. */
-export const HOMEOWNER_SAVED_INSPIRATIONS_COPY = {
-  eyebrow: "Curation Gallery",
-  title: "Saved Inspirations",
-  description:
-    "Your personal moodboard of standout spaces and details-organized so you can compare, filter, and share as your project evolves.",
-} as const;
 
 export type InspirationRoomFilter = "all" | InspirationFeedItem["category"];
 
@@ -62,40 +56,6 @@ export const HOMEOWNER_SAVED_INSPIRATION_ENTRIES: SavedInspirationEntry[] =
     style: item.style,
   }));
 
-export const ROOM_FILTER_OPTIONS: {
-  value: InspirationRoomFilter;
-  label: string;
-}[] = [
-  { value: "all", label: "All Rooms" },
-  { value: "living-room", label: "Living Room" },
-  { value: "kitchen", label: "Kitchen" },
-  { value: "bedroom", label: "Bedroom" },
-  { value: "bathroom", label: "Bathroom" },
-  { value: "dining", label: "Dining" },
-  { value: "open-plan", label: "Open Plan" },
-  { value: "workplace", label: "Workplace" },
-  { value: "outdoor", label: "Outdoor" },
-];
-
-export const STYLE_FILTER_OPTIONS: {
-  value: InspirationStyleFilter;
-  label: string;
-}[] = [
-  { value: "all", label: "All Styles" },
-  { value: "modern-minimalist", label: "Modern Minimalist" },
-  { value: "japandi", label: "Japandi" },
-  { value: "industrial", label: "Industrial" },
-];
-
-export const SORT_FILTER_OPTIONS: {
-  value: InspirationSortFilter;
-  label: string;
-}[] = [
-  { value: "recommended", label: "Sort: Recommended" },
-  { value: "title-asc", label: "Sort: Title A–Z" },
-  { value: "title-desc", label: "Sort: Title Z–A" },
-];
-
 export function filterSavedInspirationEntries(
   entries: SavedInspirationEntry[],
   room: InspirationRoomFilter,
@@ -118,4 +78,5 @@ export function filterSavedInspirationEntries(
 }
 
 /** Total for pagination footer (demo total vs. loaded subset). */
+
 export const HOMEOWNER_SAVED_INSPIRATIONS_TOTAL = 12;

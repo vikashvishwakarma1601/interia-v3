@@ -2,17 +2,12 @@
 
 import * as React from "react";
 
-import {
-  ArrowLeft,
-  ShieldCheck,
-  Lock,
-  Certificate,
-} from "@phosphor-icons/react";
+import { ArrowLeft, ShieldCheck, Lock, Certificate } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 interface SecureAuthLayoutProps {
   children: React.ReactNode;
@@ -37,7 +32,8 @@ function SecureAuthLayout({
       <main className="flex flex-1 flex-col items-center px-4 py-6 sm:px-8 sm:py-10">
         <div className="flex w-full max-w-3xl flex-col items-center gap-2">
           <header className="flex w-full items-center justify-between">
-            <button
+            <Button
+              variant="plain"
               type="button"
               onClick={onBack}
               className="flex size-10 items-center justify-center rounded-full bg-muted transition-colors hover:bg-muted"
@@ -49,7 +45,7 @@ function SecureAuthLayout({
                 color="inherit"
                 className="text-muted-foreground"
               />
-            </button>
+            </Button>
 
             <div className="flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1.5">
               <Icon

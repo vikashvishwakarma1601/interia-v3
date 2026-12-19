@@ -5,7 +5,7 @@ import * as React from "react";
 import {
   CONSULTATION_TYPE_ICONS,
   CONSULTATION_TYPE_OPTIONS,
-} from "@/mocks/consultation-booking";
+} from "@/modules/consultationBooking/constants";
 import {
   ConsultationBookingSecureNote,
   ConsultationTypeOptionCard,

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { DESIGNER_QUICK_FILTER_PILLS } from "@/mocks/designer-listing";
+import { DESIGNER_QUICK_FILTER_PILLS } from "@/modules/designer/designerListing/constants";
 import { DesignerListingFilterBar } from "@/modules/designer/designerListing/components/DesignerListingFilterBar";
 import { DesignerListingHero } from "@/modules/designer/designerListing/components/DesignerListingHero";
 import { DesignerListingContent } from "@/modules/designer/designerListing/DesignerListingContent";

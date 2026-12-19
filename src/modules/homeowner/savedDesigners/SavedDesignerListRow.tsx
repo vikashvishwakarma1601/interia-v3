@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { MessageCircle, Star } from "lucide-react";
+import { MessageCircle, Star } from "@/icons/lucide";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import type { HomeownerSavedDesignerDisplay } from "@/mocks/homeowner-saved-designers";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 function formatUsd(n: number) {
@@ -30,7 +30,7 @@ function SavedDesignerListRow({ designer }: SavedDesignerListRowProps) {
   const { profileHref } = designer;
 
   return (
-    <article className="flex flex-col gap-6 overflow-hidden rounded-xl border border-border bg-card p-4 shadow-md sm:flex-row sm:items-center sm:gap-8">
+    <article className="flex flex-col gap-6 overflow-hidden rounded-xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:gap-8">
       <div className="relative mx-auto size-48 shrink-0 overflow-hidden rounded-lg sm:mx-0">
         <Image src={hero} alt="" fill className="object-cover" sizes="192px" />
       </div>

@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { HOMEOWNER_HUB_HEADER } from "@/mocks/homeowner-hub-headings";
+import { HOMEOWNER_HUB_HEADER } from "@/modules/homeowner/constants";
 import { HomeownerPageHeader } from "@/modules/homeowner/components/homeowner-hub/HomeownerPageHeader";
-import { HOMEOWNER_CONSULTATIONS } from "@/modules/homeowner/consultation/constants";
+import { HOMEOWNER_CONSULTATIONS } from "@/mocks/homeowner-consultation";
 import { ConsultationCard } from "@/modules/homeowner/consultation/ConsultationCard";
 import { ConsultationSidebar } from "@/modules/homeowner/consultation/ConsultationSidebar";
 
-import { Typography } from "@/components/ui";
+import { Typography, Button } from "@/components/ui";
 
 function Consultation() {
   const completedConsultations = HOMEOWNER_CONSULTATIONS.filter(
@@ -37,12 +37,13 @@ function Consultation() {
               >
                 Upcoming Meetings
               </Typography>
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 className="text-sm font-bold text-primary hover:text-primary/80"
               >
                 View History
-              </button>
+              </Button>
             </div>
 
             <div className="space-y-6">
@@ -59,12 +60,13 @@ function Consultation() {
               >
                 Past Meetings
               </Typography>
-              <button
+              <Button
+                variant="plain"
                 type="button"
                 className="text-sm font-bold text-primary hover:text-primary/80"
               >
                 View History
-              </button>
+              </Button>
             </div>
 
             <div className="space-y-6">

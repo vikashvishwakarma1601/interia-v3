@@ -1,7 +1,5 @@
-import {
-  DESIGNERS_PER_PAGE,
-  type DesignerCardData,
-} from "@/mocks/designer-listing";
+import { type DesignerCardData } from "@/mocks/designer-listing";
+import { DESIGNERS_PER_PAGE } from "@/modules/designer/designerListing/constants";
 import type {
   DesignerListingFilters,
   DesignerListingResultMeta,

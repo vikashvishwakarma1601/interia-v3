@@ -2,14 +2,14 @@
 
 import * as React from "react";
 
-import { X } from "@phosphor-icons/react";
+import { X } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import {
   DESIGN_STYLE_OPTIONS,
   LOCATION_OPTIONS,
   PROJECT_TYPE_OPTIONS,
-} from "@/mocks/designer-listing";
+} from "@/modules/designer/designerListing/constants";
 import {
   BUDGET_MAX,
   BUDGET_MIN,
@@ -17,7 +17,7 @@ import {
 } from "@/modules/designer/designerListing/lib/utils";
 import type { DesignerListingFilters } from "@/modules/designer/designerListing/types/DesignerListingFilters";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 interface DesignerActiveFilterChipsProps {
@@ -55,7 +55,8 @@ function DesignerActiveFilterChips({
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
       {chips.map((chip) => (
-        <button
+        <Button
+          variant="plain"
           key={chip.id}
           type="button"
           className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-primary hover:bg-primary/10"
@@ -70,7 +71,7 @@ function DesignerActiveFilterChips({
             {chip.label}
           </Typography>
           <Icon icon={X} size="xs" className="text-primary" />
-        </button>
+        </Button>
       ))}
 
       <Button

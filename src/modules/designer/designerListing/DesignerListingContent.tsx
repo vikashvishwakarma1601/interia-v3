@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { MagnifyingGlass } from "@phosphor-icons/react";
+import { MagnifyingGlass } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 import type { DesignerCardData } from "@/mocks/designer-listing";
 import { DesignerCard } from "@/modules/designer/designerListing/components/DesignerCard";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 type DesignerListingContentProps = {
@@ -31,11 +31,7 @@ function DesignerListingContent({
             size="xl"
             className="text-muted-foreground"
           />
-          <Typography
-            as="h2"
-            variant="headline3"
-            className="text-foreground"
-          >
+          <Typography as="h2" variant="headline3" className="text-foreground">
             No studios match your current filters
           </Typography>
           <Typography
@@ -59,10 +55,7 @@ function DesignerListingContent({
   }
 
   return (
-    <section
-      aria-label="Designer directory results"
-      className={cn(className)}
-    >
+    <section aria-label="Designer directory results" className={cn(className)}>
       <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
         {designers.map((designer) => (
           <DesignerCard key={designer.id} designer={designer} />

@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { Check } from "@phosphor-icons/react";
+import { Check } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Badge, Typography } from "@/components/ui";
 
 interface PricingCardProps {
@@ -71,13 +71,14 @@ function PricingCard({
       </div>
 
       {isPopular ? (
-        <button
+        <Button
+          variant="plain"
           type="button"
           onClick={onSelect}
           className="w-full cursor-pointer rounded-lg bg-success px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover"
         >
           {buttonLabel}
-        </button>
+        </Button>
       ) : (
         <Button variant="outline" fullWidth onClick={onSelect}>
           {buttonLabel}

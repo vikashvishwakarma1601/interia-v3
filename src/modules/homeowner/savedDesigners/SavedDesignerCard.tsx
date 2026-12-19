@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { MessageCircle, Heart, Star } from "lucide-react";
+import { MessageCircle, Heart, Star } from "@/icons/lucide";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { HomeownerSavedDesignerDisplay } from "@/mocks/homeowner-saved-designers";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button, Typography } from "@/components/ui";
 
 function formatUsd(n: number) {
@@ -34,7 +34,7 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-card shadow-md",
+        "flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm",
         className,
       )}
     >
@@ -52,7 +52,8 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
           aria-hidden
         />
 
-        <button
+        <Button
+          variant="plain"
           type="button"
           className="absolute right-5 top-5 z-10 flex size-10 items-center justify-center rounded-full bg-card/10 text-white shadow-md backdrop-blur-md transition-colors hover:bg-card/20"
           aria-label="Remove from saved"
@@ -63,7 +64,7 @@ function SavedDesignerCard({ designer, className }: SavedDesignerCardProps) {
             size="sm"
             className="fill-white text-white"
           />
-        </button>
+        </Button>
 
         <div className="absolute bottom-5 left-6 right-6 z-10 flex flex-col gap-2">
           <div className="flex flex-wrap gap-2">

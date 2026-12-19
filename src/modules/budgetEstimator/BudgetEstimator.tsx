@@ -8,7 +8,7 @@ import {
   BUDGET_SQFT_DEFAULT,
   MATERIAL_QUALITY_OPTIONS,
   ROOM_TYPE_OPTIONS,
-} from "@/mocks/budget-estimator-constants";
+} from "@/modules/budgetEstimator/constants";
 import { BudgetEstimatorQuestions } from "@/modules/budgetEstimator/steps/BudgetEstimatorQuestions";
 import { BudgetEstimatorResults } from "@/modules/budgetEstimator/steps/BudgetEstimatorResults";
 import type {

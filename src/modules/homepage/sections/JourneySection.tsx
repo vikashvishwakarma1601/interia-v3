@@ -1,7 +1,7 @@
 import {
   HOMEPAGE_JOURNEY,
   HOMEPAGE_SECTION_IDS,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 import { Reveal } from "@/components/shared/motion/Reveal";
 

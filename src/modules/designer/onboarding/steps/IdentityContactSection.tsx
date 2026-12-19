@@ -5,10 +5,10 @@ import {
   Envelope,
   IdentificationCard,
   CloudArrowUp,
-} from "@phosphor-icons/react";
+} from "@/icons/phosphor";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Typography, Button } from "@/components/ui";
 
 export function IdentityContactSection() {
   return (
@@ -36,12 +36,13 @@ export function IdentityContactSection() {
             </Typography>
           </div>
         </div>
-        <button
+        <Button
+          variant="plain"
           type="button"
           className="cursor-pointer rounded-lg bg-success px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover"
         >
           Verify Now
-        </button>
+        </Button>
       </div>
 
       <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3.5">
@@ -88,7 +89,8 @@ export function IdentityContactSection() {
           </div>
         </div>
         <div className="mt-3 flex items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted py-4 transition-colors hover:border-primary/40">
-          <button
+          <Button
+            variant="plain"
             type="button"
             className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary"
           >
@@ -99,7 +101,7 @@ export function IdentityContactSection() {
               className="text-primary"
             />
             Upload
-          </button>
+          </Button>
         </div>
       </div>
     </div>

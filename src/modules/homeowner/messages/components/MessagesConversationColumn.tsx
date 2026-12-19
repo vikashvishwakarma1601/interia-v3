@@ -9,7 +9,7 @@ import {
   Phone,
   Send,
   Video,
-} from "lucide-react";
+} from "@/icons/lucide";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -18,8 +18,8 @@ import type {
   HomeownerChatThread,
 } from "@/mocks/homeowner-messages";
 
-import { Icon } from "@/components/shared/icon/icon";
-import { Button, Typography } from "@/components/ui";
+import { Icon } from "@/icons/Icon";
+import { Button, Typography, Textarea, Label } from "@/components/ui";
 
 type MessagesConversationColumnProps = {
   active: HomeownerChatThread | undefined;
@@ -82,7 +82,8 @@ function MessagesConversationColumn({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={onOpenFiles}
             className={cn(
@@ -92,28 +93,31 @@ function MessagesConversationColumn({
             aria-label="Shared files"
           >
             <Icon icon={Paperclip} iconVariant="lucide" size="sm" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="plain"
             type="button"
             className="flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
             aria-label="Call"
           >
             <Icon icon={Phone} iconVariant="lucide" size="sm" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="plain"
             type="button"
             className="flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
             aria-label="Video call"
           >
             <Icon icon={Video} iconVariant="lucide" size="sm" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="plain"
             type="button"
             className="flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
             aria-label="More"
           >
             <Icon icon={MoreVertical} iconVariant="lucide" size="sm" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -148,27 +152,30 @@ function MessagesConversationColumn({
       <div className="border-t border-border bg-card px-4 pb-6 pt-4">
         <div className="mx-auto flex max-w-4xl items-end gap-2 sm:gap-3">
           <div className="flex shrink-0 gap-1 pb-1">
-            <button
+            <Button
+              variant="plain"
               type="button"
               className="flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
               aria-label="Attach file"
               onClick={onOpenFiles}
             >
               <Icon icon={Paperclip} iconVariant="lucide" size="sm" />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="plain"
               type="button"
               className="flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
               aria-label="Attach image"
             >
               <Icon icon={ImageIcon} iconVariant="lucide" size="sm" />
-            </button>
+            </Button>
           </div>
           <div className="min-w-0 flex-1">
-            <label htmlFor="homeowner-chat-input" className="sr-only">
+            <Label htmlFor="homeowner-chat-input" className="sr-only">
               Message
-            </label>
-            <textarea
+            </Label>
+            <Textarea
+              appearance="plain"
               id="homeowner-chat-input"
               name="message"
               value={draft}

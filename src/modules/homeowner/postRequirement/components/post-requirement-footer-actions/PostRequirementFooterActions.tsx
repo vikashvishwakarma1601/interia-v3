@@ -2,11 +2,11 @@
 
 import * as React from "react";
 
-import { ArrowLeft } from "@phosphor-icons/react";
+import { ArrowLeft } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button } from "@/components/ui";
 
 export interface PostRequirementFooterActionsProps {
@@ -37,7 +37,8 @@ function PostRequirementFooterActions({
     >
       <div className="min-h-[17px] sm:w-[70px]">
         {showBack ? (
-          <button
+          <Button
+            variant="plain"
             type="button"
             onClick={onBack}
             className="inline-flex items-center gap-2 text-[11px] font-normal uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:text-muted-foreground"
@@ -49,7 +50,7 @@ function PostRequirementFooterActions({
               aria-hidden
             />
             Back
-          </button>
+          </Button>
         ) : null}
       </div>
       <div className="flex flex-wrap items-center justify-end gap-4">

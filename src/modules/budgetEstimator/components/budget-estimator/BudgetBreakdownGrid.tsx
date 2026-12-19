@@ -1,8 +1,8 @@
-import { Armchair, Hammer, PaintBrush } from "@phosphor-icons/react";
+import { Armchair, Hammer, PaintBrush } from "@/icons/phosphor";
 
 import { cn } from "@/lib/utils";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Typography } from "@/components/ui";
 
 type BreakdownKey = "materials" | "furniture" | "labor";

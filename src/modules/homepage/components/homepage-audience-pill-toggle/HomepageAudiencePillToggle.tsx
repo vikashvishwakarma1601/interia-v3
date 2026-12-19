@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui";
 
 export type HomepageAudience = "homeowner" | "professional";
 
@@ -34,7 +35,8 @@ function HomepageAudiencePillToggle({
       ).map((opt) => {
         const selected = value === opt.id;
         return (
-          <button
+          <Button
+            variant="plain"
             key={opt.id}
             type="button"
             onClick={() => onChange(opt.id)}
@@ -46,7 +48,7 @@ function HomepageAudiencePillToggle({
             )}
           >
             {opt.label}
-          </button>
+          </Button>
         );
       })}
     </div>

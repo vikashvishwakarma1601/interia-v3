@@ -1,12 +1,13 @@
-import { TAB_ITEMS } from "@/modules/designer/designerProfile/components/designer-profile-tab-strip/DesignerProfileTabStrip";
+import { DESIGNER_PROFILE_TAB_ITEMS } from "@/modules/designer/designerProfile/constants";
 
-export type DesignerProfileTabSlug = (typeof TAB_ITEMS)[number]["value"];
+export type DesignerProfileTabSlug =
+  (typeof DESIGNER_PROFILE_TAB_ITEMS)[number]["value"];
 
 export function parseDesignerProfileTab(
   searchParams: URLSearchParams,
 ): DesignerProfileTabSlug {
   const raw = searchParams.get("tab");
-  const match = TAB_ITEMS.find((t) => t.value === raw);
+  const match = DESIGNER_PROFILE_TAB_ITEMS.find((t) => t.value === raw);
   return match ? match.value : "about";
 }
 

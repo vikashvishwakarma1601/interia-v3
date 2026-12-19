@@ -2,13 +2,13 @@
 
 import * as React from "react";
 
-import { X } from "@phosphor-icons/react";
+import { X } from "@/icons/phosphor";
 import Image from "next/image";
 import { Dialog as RadixDialog } from "radix-ui";
 
 import type { DesignerProfilePortfolioItem } from "@/modules/designer/designerProfile/types";
 
-import { Icon } from "@/components/shared/icon/icon";
+import { Icon } from "@/icons/Icon";
 import { Button } from "@/components/ui/button/button";
 import { Typography } from "@/components/ui/typography/typography";
 
@@ -76,7 +76,8 @@ function DesignerPortfolioLightbox({
                 {thumbnails.length > 0 ? (
                   <div className="grid flex-1 grid-cols-4 gap-3 sm:grid-cols-2">
                     {thumbnails.map((thumbnail) => (
-                      <button
+                      <Button
+                        variant="plain"
                         key={`${thumbnail.src}-${thumbnail.index}`}
                         type="button"
                         onClick={() => setActiveIndex(thumbnail.index)}
@@ -90,7 +91,7 @@ function DesignerPortfolioLightbox({
                           className="object-cover"
                           sizes="120px"
                         />
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 ) : (

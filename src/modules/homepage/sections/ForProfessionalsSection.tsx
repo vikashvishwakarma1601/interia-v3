@@ -4,7 +4,7 @@ import {
   HOMEPAGE_HERO,
   HOMEPAGE_PROFESSIONALS,
   HOMEPAGE_SECTION_IDS,
-} from "@/modules/homepage/data/HomepageConstants";
+} from "@/modules/homepage/constants";
 
 import { Reveal } from "@/components/shared/motion/Reveal";
 import { SplitLink } from "@/components/shared/split-link/SplitLink";
@@ -89,7 +89,9 @@ function ForProfessionalsSection() {
                   />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold">{s.quote.firm}</span>
+                  <span className="block text-sm font-semibold">
+                    {s.quote.firm}
+                  </span>
                   <span className="block text-sm text-muted-foreground">
                     {s.quote.meta}
                   </span>
