@@ -60,7 +60,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
               "group relative col-span-12 overflow-hidden rounded-2xl border border-border text-left shadow-sm md:col-span-8",
               "min-h-[280px] md:aspect-[16/10] md:min-h-0",
               form.projectTypeId === hero.id &&
-                "ring-2 ring-primary ring-offset-2 ring-offset-white",
+              "ring-2 ring-primary ring-offset-2 ring-offset-white",
             )}
           >
             <Image
@@ -89,7 +89,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
               "relative col-span-12 overflow-hidden rounded-2xl border border-border text-left shadow-sm md:col-span-4",
               "min-h-[220px] aspect-square md:min-h-0",
               form.projectTypeId === rest[0].id &&
-                "ring-2 ring-primary ring-offset-2 ring-offset-white",
+              "ring-2 ring-primary ring-offset-2 ring-offset-white",
             )}
           >
             <Image
@@ -117,7 +117,7 @@ function StepProjectType({ form, onSelectType }: StepProjectTypeProps) {
                 "relative col-span-12 overflow-hidden rounded-2xl border border-border text-left shadow-sm md:col-span-4",
                 "min-h-[200px] aspect-square md:min-h-0",
                 form.projectTypeId === opt.id &&
-                  "ring-2 ring-primary ring-offset-2 ring-offset-white",
+                "ring-2 ring-primary ring-offset-2 ring-offset-white",
               )}
             >
               <Image

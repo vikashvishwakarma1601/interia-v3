@@ -128,8 +128,8 @@ function ConsultationSidebar() {
                       "flex h-9 items-center justify-center rounded-full text-sm font-medium transition-colors",
                       !inMonth && "text-muted-foreground/60",
                       inMonth &&
-                        !isSelected &&
-                        "text-foreground hover:bg-muted",
+                      !isSelected &&
+                      "text-foreground hover:bg-muted",
                       isSelected && "bg-primary text-white shadow-sm",
                     )}
                   >
